@@ -1,0 +1,128 @@
+{
+  "root_folder_id": "1QJhgTUV1xJFXwEN8HOiIeI6eON80WCmu",
+  "subfolder_id": "1MlR9IDkwElO_ohTqSijS8zaF0zEktz8w",
+  "files": {
+    "attention-kv-cache-and-transformers-clean-writeup.md": {
+      "id": "1U4FTFIzEaUbVZnM3Gp62VoQqaLKG-Cu73-Vwxm3lcwo",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:00+00:00"
+    },
+    "attention-kv-cache-and-transformers-notebooklm-source.md": {
+      "id": "1PB3p4xEfm8YW68-67OC98Y5DkRNMirF3DeZDX2mJ0J0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:02+00:00"
+    },
+    "data-curation-inference-aware-scaling-and-contamination-free-eval-clean-writeup.md": {
+      "id": "1R8Yf4lNYywayEQHYl3NOlUV0_jcHdzIr8wZBKJcJAi8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:04+00:00"
+    },
+    "data-curation-inference-aware-scaling-and-contamination-free-eval-notebooklm-source.md": {
+      "id": "15NOdq2LpuWhIFYKj6b-X1FgsM3SvXPlGQZV1RSZ3ZYQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:06+00:00"
+    },
+    "diffusion-flow-matching-and-generative-transport-clean-writeup.md": {
+      "id": "18X9GcGKQVEATX_kz35g8o2vsViYlnMouwktbwFaaHek",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:07+00:00"
+    },
+    "diffusion-flow-matching-and-generative-transport-notebooklm-source.md": {
+      "id": "1UOuh1RofaDn2wrcJKDDCVOmvGrM5sKJXFmJt-YrXiLU",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:10+00:00"
+    },
+    "gradient-flow-and-inductive-bias-clean-writeup.md": {
+      "id": "1BBFIQS5nl7tqFewfkf7F33J7_8C-bREPqL-5QgLSY4A",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:13+00:00"
+    },
+    "gradient-flow-and-inductive-bias-notebooklm-source.md": {
+      "id": "1nJae9JPjVQpt3CX6h0dbhQJ2P53EVRlLCq5YdYPx0jg",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:14+00:00"
+    },
+    "hardware-roofline-sharding-and-disaggregated-serving-clean-writeup.md": {
+      "id": "1ofEYFIJT1V65oRETpkPn8DGaX5g1M1S-dzEU2CAcN4k",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:16+00:00"
+    },
+    "hardware-roofline-sharding-and-disaggregated-serving-notebooklm-source.md": {
+      "id": "1Jz2AyJCLbITtc2SgUs88HYZUYuXoHqnuGY_WN5o9zP4",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:19+00:00"
+    },
+    "modern-optimization-from-sgd-to-muon-clean-writeup.md": {
+      "id": "1QFUyOpDPOZkud3llldu6KuF2qpVwLXanExJiO5InC3U",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:21+00:00"
+    },
+    "modern-optimization-from-sgd-to-muon-notebooklm-source.md": {
+      "id": "1-ms6LnCTKfmxBRWqtssFloArhBhgI4DeBz-glJBH6o0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:23+00:00"
+    },
+    "reinforcement-learning-and-kl-regularized-alignment-clean-writeup.md": {
+      "id": "1rC_3uVNTWTYeFfZm5x7UcMaMilO9-NxVe-RUo5BU3zU",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:25+00:00"
+    },
+    "reinforcement-learning-and-kl-regularized-alignment-notebooklm-source.md": {
+      "id": "1qsZGwqr_WzzEz-eUBeYWCLDh7M5ukXqQwsgHVi6_wQQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:27+00:00"
+    },
+    "state-space-models-and-hybrid-memory-clean-writeup.md": {
+      "id": "1AnY5mhi2R_V3wofUt2YCeiiErPebQ7L-rlNSPcJLtQs",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:29+00:00"
+    },
+    "state-space-models-and-hybrid-memory-notebooklm-source.md": {
+      "id": "1Bp9QYUJvhxsyq3UpYH2p-tHbcCl0uZnNdLdO5L8N8IQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-01T21:26:31+00:00"
+    },
+    "attention-kv-cache-and-transformers-podcast-prompt.txt": {
+      "id": "1yUkPJBMDOWFA6yAxkWvnHDVNPsxHOVqY",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T21:26:32+00:00"
+    },
+    "data-curation-inference-aware-scaling-and-contamination-free-eval-podcast-prompt.txt": {
+      "id": "1uSnZjxlI0GKcbsQMq0Ju2_Wmo8GBv-Ns",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T21:26:32+00:00"
+    },
+    "diffusion-flow-matching-and-generative-transport-podcast-prompt.txt": {
+      "id": "15Ozr27A54wBT7ZgpX3Fvgf5ICQcBzK_f",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T21:26:33+00:00"
+    },
+    "gradient-flow-and-inductive-bias-podcast-prompt.txt": {
+      "id": "1OwHPoPpA3wFBE-sLMsdqGDDF1gRCKDbO",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T21:26:34+00:00"
+    },
+    "hardware-roofline-sharding-and-disaggregated-serving-podcast-prompt.txt": {
+      "id": "1kBrHnX_lwriOGuUSjsYvIM_23EKvzg4a",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T21:26:35+00:00"
+    },
+    "modern-optimization-from-sgd-to-muon-podcast-prompt.txt": {
+      "id": "1J1wo8av5JN4njq4a3m2UDFRvEQgKwgSd",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T21:26:35+00:00"
+    },
+    "reinforcement-learning-and-kl-regularized-alignment-podcast-prompt.txt": {
+      "id": "1Lpts_dfpV8qUtF6gWVt5cuVRFW2TdZ9H",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T21:26:36+00:00"
+    },
+    "state-space-models-and-hybrid-memory-podcast-prompt.txt": {
+      "id": "1RFcMXbpvmM1E2qVlLUnXsgAr2Ld2PwQN",
+      "as_gdoc": false,
+      "updated_at": "2026-12-01T21:26:37+00:00"
+    }
+  },
+  "subfolder_url": "https://drive.google.com/drive/folders/1MlR9IDkwElO_ohTqSijS8zaF0zEktz8w",
+  "updated_at": "2026-12-01T21:26:37+00:00"
+}
