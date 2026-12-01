@@ -1,15 +1,106 @@
 {
-  "generated_at": "2026-12-01T21:14:32+00:00",
+  "generated_at": "2026-12-01T21:25:44+00:00",
   "domain_id": "d2l-dive-into-deep-learning-concepts-research",
   "source_type": "course",
   "drive_subfolder": "d2l-dive-into-deep-learning-concepts-research",
-  "files_scanned": 0,
-  "new_files": 0,
+  "files_scanned": 34,
+  "new_files": 34,
   "changed_files": 0,
   "unchanged_files": 0,
-  "existing_mml_packets": 0,
-  "cluster_count": 0,
+  "existing_mml_packets": 8,
+  "cluster_count": 3,
   "wave_size": 4,
-  "waves": [],
-  "clusters": []
+  "waves": [
+    {
+      "wave": 1,
+      "clusters": [
+        "raw-material",
+        "research-deep-surveys",
+        "analysis"
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": "raw-material",
+      "file_count": 25,
+      "new_or_changed": 25,
+      "total_kb": 90429.6,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "raw-material/extracted/part1-basics-pytorch.txt",
+        "raw-material/extracted/part2-language-models-pytorch.txt",
+        "raw-material/extracted/part3-advanced-pytorch.txt",
+        "raw-material/extracted/part4-mathematics-pytorch.txt",
+        "raw-material/frontier-sources/arxiv-2401-00448-beyond-chinchilla.txt"
+      ],
+      "all_files": [
+        "raw-material/extracted/part1-basics-pytorch.txt",
+        "raw-material/extracted/part2-language-models-pytorch.txt",
+        "raw-material/extracted/part3-advanced-pytorch.txt",
+        "raw-material/extracted/part4-mathematics-pytorch.txt",
+        "raw-material/frontier-sources/arxiv-2401-00448-beyond-chinchilla.txt",
+        "raw-material/frontier-sources/arxiv-2401-09670-distserve.txt",
+        "raw-material/frontier-sources/arxiv-2402-01032-transformers-vs-ssm-copying.txt",
+        "raw-material/frontier-sources/arxiv-2403-07974-livecodebench.txt",
+        "raw-material/frontier-sources/arxiv-2407-08608-flashattention3.txt",
+        "raw-material/frontier-sources/arxiv-2412-19437-deepseek-v3.txt",
+        "raw-material/frontier-sources/arxiv-2502-16982-muon-scalable.txt",
+        "raw-material/frontier-sources/arxiv-2603-05451-flashattention4.txt",
+        "raw-material/frontier-sources/arxiv-2603-15569-mamba3.txt",
+        "raw-material/frontier-sources/arxiv-2604-01411-test-time-overtraining.txt",
+        "raw-material/lectures/part1-basics-pytorch.pdf",
+        "raw-material/lectures/part2-language-models-pytorch.pdf",
+        "raw-material/lectures/part3-advanced-pytorch.pdf",
+        "raw-material/lectures/part4-mathematics-pytorch.pdf",
+        "raw-material/resources/fetched/d2l-homepage.txt",
+        "raw-material/resources/fetched/d2l-part1-basics-toc.txt",
+        "raw-material/resources/fetched/d2l-part2-advanced-toc.txt",
+        "raw-material/resources/fetched/d2l-part3-language-models-toc.txt",
+        "raw-material/resources/fetched/d2l-part4-math-toc.txt",
+        "raw-material/resources/fetched/d2l-preface.txt",
+        "raw-material/resources/fetched/d2l-toc-index.txt"
+      ]
+    },
+    {
+      "cluster": "research-deep-surveys",
+      "file_count": 8,
+      "new_or_changed": 8,
+      "total_kb": 34.7,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/attention-kv-cache-and-transformers.md",
+        "research/deep-surveys/data-curation-inference-aware-scaling-and-contamination-free-eval.md",
+        "research/deep-surveys/diffusion-flow-matching-and-generative-transport.md",
+        "research/deep-surveys/gradient-flow-and-inductive-bias.md",
+        "research/deep-surveys/hardware-roofline-sharding-and-disaggregated-serving.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/attention-kv-cache-and-transformers.md",
+        "research/deep-surveys/data-curation-inference-aware-scaling-and-contamination-free-eval.md",
+        "research/deep-surveys/diffusion-flow-matching-and-generative-transport.md",
+        "research/deep-surveys/gradient-flow-and-inductive-bias.md",
+        "research/deep-surveys/hardware-roofline-sharding-and-disaggregated-serving.md",
+        "research/deep-surveys/modern-optimization-from-sgd-to-muon.md",
+        "research/deep-surveys/reinforcement-learning-and-kl-regularized-alignment.md",
+        "research/deep-surveys/state-space-models-and-hybrid-memory.md"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 1,
+      "new_or_changed": 1,
+      "total_kb": 7.3,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/survey/syllabus-and-resources-survey.md"
+      ],
+      "all_files": [
+        "analysis/survey/syllabus-and-resources-survey.md"
+      ]
+    }
+  ]
 }
