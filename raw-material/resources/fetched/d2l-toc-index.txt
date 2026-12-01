@@ -1,0 +1,3922 @@
+# Source: https://d2l.ai/index.html
+# Raw-HTML-SHA256: d3b628d0eebce2a6ebd97613274e07252326d329c4e605fb89d94589669cdefc
+
+Dive into Deep Learning
+
+ 
+  
+
+  
+    
+      
+      
+    
+    Dive into Deep Learning
+    
+  
+
+            
+
+          
+  
+
+          
+            
+  
+     
+Slides
+  
+  
+  
+     
+Courses
+  
+  
+  
+     
+ 
+GitHub
+  
+  
+  
+     
+Discuss
+  
+  
+  
+    
+ PDF
+    
+        
+        
+    
+ PyTorch
+  
+  
+        
+    
+ JAX
+  
+  
+        
+    
+ TensorFlow
+  
+  
+        
+    
+ MXNet
+  
+  
+        
+
+        Parts (PyTorch)
+
+        
+    
+ Basics
+  
+  
+        
+    
+ Advanced
+  
+  
+        
+    
+ Language Models
+  
+  
+        
+    
+ Mathematics for Deep Learning
+  
+  
+    
+  
+
+  
+    
+ Notebooks
+    
+        
+        
+    
+ PyTorch
+  
+  
+        
+    
+ JAX
+  
+  
+        
+    
+ TensorFlow
+  
+  
+        
+    
+ MXNet
+  
+  
+    
+  
+
+  
+    
+      
+ 
+ 
+    
+        
+        
+    
+ en · English
+  
+  
+        
+    
+ zh · 中文
+  
+  
+        
+    
+ pt · Português
+  
+  
+        
+    
+ tr · Türkçe
+  
+  
+        
+    
+ vi · Tiếng Việt
+  
+  
+        
+    
+ ko · 한국어
+  
+  
+        
+    
+ ja · 日本語
+  
+  
+        
+
+        
+    
+ en · English (old)
+  
+  
+    
+  
+
+          
+ 
+            
+
+      
+ 
+    
+  
+    
+      
+        
+      
+        index.html
+
+              
+        
+    
+
+  
+
+  
+    
+      
+      
+      
+      
+      
+
+     
+    
+        
+   
+  
+ index.html
+  
+
+        
+       
+            
+ Preface
+          
+            
+           
+      
+
+        
+          
+   
+  
+ Installation
+  
+
+          
+   
+  
+ Notation
+  
+
+          
+   
+  
+ Introduction
+  
+
+      
+  
+
+        
+       
+            
+ Basics
+          
+            
+           
+      
+
+        
+          
+   
+  
+ 1  Preliminaries
+  
+
+          
+   
+  
+ 1.1  Data Manipulation
+  
+
+          
+   
+  
+ 1.2  Data Preprocessing
+  
+
+          
+   
+  
+ 1.3  Linear Algebra
+  
+
+          
+   
+  
+ 1.4  Calculus
+  
+
+          
+   
+  
+ 1.5  Automatic Differentiation
+  
+
+          
+   
+  
+ 1.6  Probability and Statistics
+  
+
+          
+   
+  
+ 2  Linear Regression
+  
+
+          
+   
+  
+ 2.1  Linear Regression
+  
+
+          
+   
+  
+ 2.2  Synthetic Data
+  
+
+          
+   
+  
+ 2.3  Linear Regression Implementation from Scratch
+  
+
+          
+   
+  
+ 2.4  Object-Oriented Design for Implementation
+  
+
+          
+   
+  
+ 2.5  Concise Implementation of Linear Regression
+  
+
+          
+   
+  
+ 2.6  Generalization
+  
+
+          
+   
+  
+ 2.7  Weight Decay
+  
+
+          
+   
+  
+ 3  Linear Classification
+  
+
+          
+   
+  
+ 3.1  Softmax Regression
+  
+
+          
+   
+  
+ 3.2  Image Classification Data
+  
+
+          
+   
+  
+ 3.3  Softmax Regression Implementation
+  
+
+          
+   
+  
+ 3.4  Measuring Classifiers
+  
+
+          
+   
+  
+ 3.5  Generalization in Classification
+  
+
+          
+   
+  
+ 3.6  Environment and Distribution Shift
+  
+
+          
+   
+  
+ 4  Multilayer Perceptrons
+  
+
+          
+   
+  
+ 4.1  Multilayer Perceptrons
+  
+
+          
+   
+  
+ 4.2  Implementation
+  
+
+          
+   
+  
+ 4.3  Backpropagation
+  
+
+          
+   
+  
+ 4.4  Numerical Stability and Initialization
+  
+
+          
+   
+  
+ 4.5  Generalization in Deep Learning
+  
+
+          
+   
+  
+ 4.6  Dropout
+  
+
+          
+   
+  
+ 4.7  Predicting House Prices on Kaggle
+  
+
+          
+   
+  
+ 5  Computation
+  
+
+          
+   
+  
+ 5.1  Modules and Model Construction
+  
+
+          
+   
+  
+ 5.2  Parameters, State, and Memory
+  
+
+          
+   
+  
+ 5.3  Initialization
+  
+
+          
+   
+  
+ 5.4  Custom Layers and Functions
+  
+
+          
+   
+  
+ 5.5  Numerical Formats
+  
+
+          
+   
+  
+ 5.6  Saving, Loading, and Pretrained Weights
+  
+
+          
+   
+  
+ 5.7  GPUs, Devices, and Memory
+  
+
+          
+   
+  
+ 5.8  Reproducibility and Inspection
+  
+
+          
+   
+  
+ 6  Convolutional Neural Networks
+  
+
+          
+   
+  
+ 6.1  From Fully Connected Layers to Convolutions
+  
+
+          
+   
+  
+ 6.2  Convolutions for Images
+  
+
+          
+   
+  
+ 6.3  Padding, Stride, and Dilation
+  
+
+          
+   
+  
+ 6.4  Multiple Input and Multiple Output Channels
+  
+
+          
+   
+  
+ 6.5  Pooling
+  
+
+          
+   
+  
+ 6.6  LeNet
+  
+
+          
+   
+  
+ 7  Modern Convolutional Neural Networks
+  
+
+          
+   
+  
+ 7.1  AlexNet and Learned Image Representations
+  
+
+          
+   
+  
+ 7.2  Blocks, Bottlenecks, and Branches: VGG, NiN, GoogLeNet
+  
+
+          
+   
+  
+ 7.3  Normalization Layers
+  
+
+          
+   
+  
+ 7.4  Residual Networks
+  
+
+          
+   
+  
+ 7.5  Efficient Convnets
+  
+
+          
+   
+  
+ 7.6  Modern Training Recipes for Convnets
+  
+
+          
+   
+  
+ 7.7  ConvNeXt: Modernizing a ResNet Step by Step
+  
+
+          
+   
+  
+ 7.8  Convolutional Network Design Spaces
+  
+
+          
+   
+  
+ 8  Sequence Models
+  
+
+          
+   
+  
+ 8.1  Working with Sequences
+  
+
+          
+   
+  
+ 8.2  From Text to Tokens
+  
+
+          
+   
+  
+ 8.3  Language Models
+  
+
+          
+   
+  
+ 8.4  Recurrent Neural Networks
+  
+
+          
+   
+  
+ 8.5  Backpropagation Through Time
+  
+
+          
+   
+  
+ 8.6  Decoding and Generation
+  
+
+      
+  
+
+        
+       
+            
+ Advanced
+          
+            
+           
+      
+
+        
+          
+   
+  
+ 9  Optimization Algorithms
+  
+
+          
+   
+  
+ 9.1  Landscapes and Gradient Descent
+  
+
+          
+   
+  
+ 9.2  Stochastic and Minibatch Gradient Descent
+  
+
+          
+   
+  
+ 9.3  Two Test Models
+  
+
+          
+   
+  
+ 9.4  Momentum
+  
+
+          
+   
+  
+ 9.5  Adam and AdamW
+  
+
+          
+   
+  
+ 9.6  Muon
+  
+
+          
+   
+  
+ 9.7  Schedules
+  
+
+          
+   
+  
+ 9.8  Batch Size
+  
+
+          
+   
+  
+ 9.9  Scaling Up
+  
+
+          
+   
+  
+ 9.10  Practice
+  
+
+          
+   
+  
+ 9.11  Further Reading
+  
+
+          
+   
+  
+ 10  Attention
+  
+
+          
+   
+  
+ 10.1  Queries, Keys, and Values
+  
+
+          
+   
+  
+ 10.2  Attention Scoring and Masking
+  
+
+          
+   
+  
+ 10.3  Self-Attention and Multiple Heads
+  
+
+          
+   
+  
+ 10.4  Positional Information
+  
+
+          
+   
+  
+ 10.5  The Cost of Attention
+  
+
+          
+   
+  
+ 10.6  Windowed and Linear Attention
+  
+
+          
+   
+  
+ 10.7  Attention Circuits
+  
+
+          
+   
+  
+ 10.8  Further Reading
+  
+
+          
+   
+  
+ 11  Transformers
+  
+
+          
+   
+  
+ 11.1  The Transformer Block
+  
+
+          
+   
+  
+ 11.2  Decoder-Only Language Models (GPT)
+  
+
+          
+   
+  
+ 11.3  The KV Cache and Cache Reduction
+  
+
+          
+   
+  
+ 11.4  Encoders, Decoders, and Cross-Attention
+  
+
+          
+   
+  
+ 11.5  Vision Transformer (ViT)
+  
+
+          
+   
+  
+ 11.6  Scaling Laws
+  
+
+          
+   
+  
+ 11.7  Mixture of Experts (MoE)
+  
+
+          
+   
+  
+ 11.8  Further Reading
+  
+
+          
+   
+  
+ 12  State Space Models
+  
+
+          
+   
+  
+ 12.1  Gated Recurrent Networks
+  
+
+          
+   
+  
+ 12.2  Sequence-to-Sequence Learning
+  
+
+          
+   
+  
+ 12.3  Linear Recurrences and Parallel Scans
+  
+
+          
+   
+  
+ 12.4  State Space Models
+  
+
+          
+   
+  
+ 12.5  Selective State Space Models
+  
+
+          
+   
+  
+ 12.6  Matrix-State Recurrences
+  
+
+          
+   
+  
+ 12.7  The Delta Rule
+  
+
+          
+   
+  
+ 12.8  Hybrid Architectures
+  
+
+          
+   
+  
+ 12.9  Further Reading
+  
+
+          
+   
+  
+ 13  Computational Performance
+  
+
+          
+   
+  
+ 13.1  The Performance Model
+  
+
+          
+   
+  
+ 13.2  Hardware
+  
+
+          
+   
+  
+ 13.3  Computation Graphs and Compilation
+  
+
+          
+   
+  
+ 13.4  Memory and Precision
+  
+
+          
+   
+  
+ 13.5  Multi-GPU from First Principles
+  
+
+          
+   
+  
+ 13.6  Data Parallelism in Practice
+  
+
+          
+   
+  
+ 13.7  Sharding the Training State
+  
+
+          
+   
+  
+ 13.8  Case Study: Optimizing a Transformer
+  
+
+          
+   
+  
+ 13.9  Further Reading
+  
+
+          
+   
+  
+ 14  Reinforcement Learning
+  
+
+          
+   
+  
+ 14.1  Markov Decision Processes
+  
+
+          
+   
+  
+ 14.2  Dynamic Programming
+  
+
+          
+   
+  
+ 14.3  Temporal-Difference Learning
+  
+
+          
+   
+  
+ 14.4  Exploration
+  
+
+          
+   
+  
+ 14.5  Learning from Demonstrations
+  
+
+          
+   
+  
+ 14.6  Optimal Control, LQR, and Model Predictive Control
+  
+
+          
+   
+  
+ 14.7  Policy Gradient
+  
+
+          
+   
+  
+ 14.8  Baselines and Variance Reduction
+  
+
+          
+   
+  
+ 14.9  Function Approximation in Reinforcement Learning
+  
+
+          
+   
+  
+ 15  Deep Reinforcement Learning
+  
+
+          
+   
+  
+ 15.1  Actor-Critic Methods and Multi-Step Returns
+  
+
+          
+   
+  
+ 15.2  Trust Regions and Proximal Policy Optimization
+  
+
+          
+   
+  
+ 15.3  KL-Regularized Policy Optimization
+  
+
+          
+   
+  
+ 15.4  Deep Q-Networks
+  
+
+          
+   
+  
+ 15.5  Soft Actor-Critic
+  
+
+          
+   
+  
+ 15.6  Learned Models and Planning
+  
+
+          
+   
+  
+ 15.7  Offline Reinforcement Learning
+  
+
+          
+   
+  
+ 15.8  Reinforcement Learning for Sequence Generation
+  
+
+          
+   
+  
+ 15.9  Further Reading
+  
+
+          
+   
+  
+ 16  Generative Adversarial Networks
+  
+
+          
+   
+  
+ 16.1  Generative Adversarial Networks
+  
+
+          
+   
+  
+ 16.2  Adversarial Objectives and Divergences
+  
+
+          
+   
+  
+ 16.3  Relativistic Objectives
+  
+
+          
+   
+  
+ 16.4  Gradient Penalties and Convergence
+  
+
+          
+   
+  
+ 16.5  Adversarial Image Generation
+  
+
+          
+   
+  
+ 16.6  Conditional Generation
+  
+
+          
+   
+  
+ 16.7  Adversarial Losses Beyond GANs
+  
+
+          
+   
+  
+ 16.8  Further Reading
+  
+
+          
+   
+  
+ 17  Diffusion Models
+  
+
+          
+   
+  
+ 17.1  Denoising and the Score
+  
+
+          
+   
+  
+ 17.2  Gaussian Paths: Diffusion and Flow Matching
+  
+
+          
+   
+  
+ 17.3  Sampling by Integration
+  
+
+          
+   
+  
+ 17.4  Diffusion for Images
+  
+
+          
+   
+  
+ 17.5  Samplers, Inversion and Editing
+  
+
+          
+   
+  
+ 17.6  Likelihood, Weighting and the Design Space
+  
+
+          
+   
+  
+ 17.7  Latent Diffusion and Transformers
+  
+
+          
+   
+  
+ 17.8  Few-Step Generation
+  
+
+          
+   
+  
+ 17.9  Discrete Diffusion
+  
+
+          
+   
+  
+ 17.10  Further Reading
+  
+
+      
+  
+
+        
+       
+            
+ Language Models
+          
+            
+           
+      
+
+        
+          
+   
+  
+ 18  Working with Pretrained Language Models
+  
+
+          
+   
+  
+ 18.1  Pretrained Models with Hugging Face
+  
+
+          
+   
+  
+ 18.2  A Released Checkpoint in the Book’s Own Code
+  
+
+          
+   
+  
+ 18.3  Prompting and In-Context Learning
+  
+
+          
+   
+  
+ 18.4  Scoring Language Models
+  
+
+          
+   
+  
+ 18.5  Evaluation Suites, Judges and Error Bars
+  
+
+          
+   
+  
+ 18.6  Interpretability
+  
+
+          
+   
+  
+ 18.7  Models behind an API
+  
+
+          
+   
+  
+ 19  Encoders, Embeddings and Retrieval
+  
+
+          
+   
+  
+ 19.1  Word Embeddings
+  
+
+          
+   
+  
+ 19.2  Pretrained Encoders
+  
+
+          
+   
+  
+ 19.3  Text Embeddings from Contrastive Training
+  
+
+          
+   
+  
+ 19.4  Sparse, Dense and Approximate Retrieval
+  
+
+          
+   
+  
+ 19.5  Retrieval-Augmented Generation
+  
+
+          
+   
+  
+ 19.6  Failures and Fixes in Retrieval-Augmented Generation
+  
+
+          
+   
+  
+ 19.7  Further Reading
+  
+
+          
+   
+  
+ 20  Data for Language Models
+  
+
+          
+   
+  
+ 20.1  Document Extraction from Web Crawls
+  
+
+          
+   
+  
+ 20.2  Quality Filtering
+  
+
+          
+   
+  
+ 20.3  Deduplication and Decontamination
+  
+
+          
+   
+  
+ 20.4  Data Mixtures
+  
+
+          
+   
+  
+ 20.5  Synthetic and Rephrased Data
+  
+
+          
+   
+  
+ 20.6  Tokenizers at Scale
+  
+
+          
+   
+  
+ 21  Pretraining
+  
+
+          
+   
+  
+ 21.1  The Pretraining Data Path
+  
+
+          
+   
+  
+ 21.2  The Reference Pretraining Run
+  
+
+          
+   
+  
+ 21.3  Low-Precision Training
+  
+
+          
+   
+  
+ 21.4  Continued Pretraining and Mid-Training
+  
+
+          
+   
+  
+ 21.5  Long-Context Training
+  
+
+          
+   
+  
+ 21.6  Training Budgets beyond the Compute Optimum
+  
+
+          
+   
+  
+ 22  Hardware for Training and Inference
+  
+
+          
+   
+  
+ 22.1  Accelerator Design
+  
+
+          
+   
+  
+ 22.2  Kernels, Tiles and Fusion
+  
+
+          
+   
+  
+ 22.3  Training, Prefill and Decode Workloads
+  
+
+          
+   
+  
+ 22.4  Memory and Storage Tiers
+  
+
+          
+   
+  
+ 22.5  Data Paths inside a Server
+  
+
+          
+   
+  
+ 22.6  Scale-Up Domains and Scale-Out Networks
+  
+
+          
+   
+  
+ 22.7  Collective Communication at Scale
+  
+
+          
+   
+  
+ 22.8  Energy, Power and Cost
+  
+
+          
+   
+  
+ 23  Parallelism Beyond One Node
+  
+
+          
+   
+  
+ 23.1  Multi-Node Jobs and Hang Diagnosis
+  
+
+          
+   
+  
+ 23.2  Sharded Data Parallelism at Scale
+  
+
+          
+   
+  
+ 23.3  Tensor and Sequence Parallelism
+  
+
+          
+   
+  
+ 23.4  Pipeline Parallelism
+  
+
+          
+   
+  
+ 23.5  Context Parallelism
+  
+
+          
+   
+  
+ 23.6  Expert Parallelism
+  
+
+          
+   
+  
+ 23.7  Composed Parallelism and Topology
+  
+
+          
+   
+  
+ 23.8  Profiling and Performance Debugging of Distributed Runs
+  
+
+          
+   
+  
+ 23.9  Checkpoints at Scale
+  
+
+          
+   
+  
+ 23.10  Failures, Elasticity and Goodput
+  
+
+          
+   
+  
+ 24  Fine-Tuning
+  
+
+          
+   
+  
+ 24.1  Full Fine-Tuning
+  
+
+          
+   
+  
+ 24.2  Supervised Instruction Tuning
+  
+
+          
+   
+  
+ 24.3  Instruction Data
+  
+
+          
+   
+  
+ 24.4  Low-Rank Adaptation
+  
+
+          
+   
+  
+ 24.5  Quantized Fine-Tuning
+  
+
+          
+   
+  
+ 24.6  Fine-Tuning at Scale and Toolchains
+  
+
+          
+   
+  
+ 24.7  Merging and Retaining Capabilities
+  
+
+          
+   
+  
+ 25  Preference Optimization and Reinforcement Learning
+  
+
+          
+   
+  
+ 25.1  Reward Models
+  
+
+          
+   
+  
+ 25.2  RLHF with PPO at Language-Model Scale
+  
+
+          
+   
+  
+ 25.3  Direct Preference Optimization and Its Variants
+  
+
+          
+   
+  
+ 25.4  RL with Verifiable Rewards
+  
+
+          
+   
+  
+ 25.5  RL Training Systems
+  
+
+          
+   
+  
+ 25.6  Reward Overoptimization
+  
+
+          
+   
+  
+ 25.7  Safety Evaluation and Red-Teaming
+  
+
+          
+   
+  
+ 25.8  Further Reading
+  
+
+          
+   
+  
+ 26  Distillation and Reasoning
+  
+
+          
+   
+  
+ 26.1  Knowledge Distillation
+  
+
+          
+   
+  
+ 26.2  On-Policy Distillation
+  
+
+          
+   
+  
+ 26.3  Training Reasoning Models
+  
+
+          
+   
+  
+ 26.4  Verifiers and Process Supervision
+  
+
+          
+   
+  
+ 26.5  Parallel Test-Time Compute
+  
+
+          
+   
+  
+ 26.6  Sequential and Adaptive Test-Time Compute
+  
+
+          
+   
+  
+ 27  Agents and Tool Use
+  
+
+          
+   
+  
+ 27.1  Tool Calling
+  
+
+          
+   
+  
+ 27.2  Structured Outputs and Constrained Decoding
+  
+
+          
+   
+  
+ 27.3  Agent Loops and Harnesses
+  
+
+          
+   
+  
+ 27.4  Training Agents with Reinforcement Learning
+  
+
+          
+   
+  
+ 27.5  Evaluating and Securing Agents
+  
+
+          
+   
+  
+ 28  Model Compression
+  
+
+          
+   
+  
+ 28.1  Quantization for Inference
+  
+
+          
+   
+  
+ 28.2  Activation Outliers and Equivalent Rescaling
+  
+
+          
+   
+  
+ 28.3  Reconstruction-Based Quantization
+  
+
+          
+   
+  
+ 28.4  Rotations and Incoherence
+  
+
+          
+   
+  
+ 28.5  Quantization-Aware Training and Native Low-Bit Formats
+  
+
+          
+   
+  
+ 28.6  Pruning and Sparsity
+  
+
+          
+   
+  
+ 28.7  Further Reading
+  
+
+          
+   
+  
+ 29  Efficient Inference
+  
+
+          
+   
+  
+ 29.1  A Fast Decoder on One GPU
+  
+
+          
+   
+  
+ 29.2  Decode Attention Kernels
+  
+
+          
+   
+  
+ 29.3  Deterministic and Batch-Invariant Inference
+  
+
+          
+   
+  
+ 29.4  Speculative Decoding
+  
+
+          
+   
+  
+ 29.5  Drafters and Multi-Token Prediction
+  
+
+          
+   
+  
+ 29.6  KV-Cache Quantization
+  
+
+          
+   
+  
+ 29.7  KV-Cache Eviction and Selective Reading
+  
+
+          
+   
+  
+ 29.8  Inference on CPUs and Devices
+  
+
+          
+   
+  
+ 30  Serving Systems
+  
+
+          
+   
+  
+ 30.1  Workloads and Service Objectives
+  
+
+          
+   
+  
+ 30.2  Continuous Batching and Chunked Prefill
+  
+
+          
+   
+  
+ 30.3  Paged KV Memory
+  
+
+          
+   
+  
+ 30.4  Prefix Caching and Shared-Prefix Workloads
+  
+
+          
+   
+  
+ 30.5  Scheduling under Overload
+  
+
+          
+   
+  
+ 30.6  KV-Cache Offload, Stores and Prefix-Aware Routing
+  
+
+          
+   
+  
+ 30.7  Tensor and Expert Parallelism for Serving
+  
+
+          
+   
+  
+ 30.8  Prefill and Decode Disaggregation
+  
+
+          
+   
+  
+ 30.9  Serving Many Adapters
+  
+
+          
+   
+  
+ 31  Advanced Architectures
+  
+
+          
+   
+  
+ 31.1  Architecture Configurations
+  
+
+          
+   
+  
+ 31.2  Mixture-of-Experts Design at Scale
+  
+
+          
+   
+  
+ 31.3  Latent Attention and Cross-Layer KV Sharing
+  
+
+          
+   
+  
+ 31.4  Softmax Attention Refinements
+  
+
+          
+   
+  
+ 31.5  Learned Sparse Attention
+  
+
+          
+   
+  
+ 31.6  Hybrid Models at Scale
+  
+
+          
+   
+  
+ 31.7  The Residual Stream across Depth
+  
+
+          
+   
+  
+ 31.8  Further Reading
+  
+
+      
+  
+
+        
+       
+            
+ Image Models
+          
+            
+           
+      
+
+        
+          
+   
+  
+ 32  Computer Vision
+  
+
+          
+   
+  
+ 32.1  Image Augmentation
+  
+
+          
+   
+  
+ 32.2  Fine-Tuning
+  
+
+          
+   
+  
+ 32.3  Object Detection and Bounding Boxes
+  
+
+          
+   
+  
+ 32.4  Anchor Boxes
+  
+
+          
+   
+  
+ 32.5  Multiscale Object Detection
+  
+
+          
+   
+  
+ 32.6  The Object Detection Dataset
+  
+
+          
+   
+  
+ 32.7  Single Shot Multibox Detection
+  
+
+          
+   
+  
+ 32.8  Region-based CNNs (R-CNNs)
+  
+
+          
+   
+  
+ 32.9  Semantic Segmentation and the Dataset
+  
+
+          
+   
+  
+ 32.10  Transposed Convolution
+  
+
+          
+   
+  
+ 32.11  Fully Convolutional Networks
+  
+
+          
+   
+  
+ 32.12  Neural Style Transfer
+  
+
+          
+   
+  
+ 32.13  Image Classification (CIFAR-10) on Kaggle
+  
+
+          
+   
+  
+ 32.14  Dog Breed Identification (ImageNet Dogs) on Kaggle
+  
+
+      
+  
+
+        
+       
+            
+ Mathematics for Deep Learning
+          
+            
+           
+      
+
+        
+          
+   
+  
+ 33  Linear Algebra
+  
+
+          
+   
+  
+ 33.1  Vectors, Angles, and Projections
+  
+
+          
+   
+  
+ 33.2  Matrices as Linear Maps
+  
+
+          
+   
+  
+ 33.3  Eigendecompositions
+  
+
+          
+   
+  
+ 33.4  Spectra in Practice
+  
+
+          
+   
+  
+ 33.5  Singular Value Decomposition and Low-Rank Approximation
+  
+
+          
+   
+  
+ 33.6  Further Reading
+  
+
+          
+   
+  
+ 34  Calculus and Automatic Differentiation
+  
+
+          
+   
+  
+ 34.1  Single Variable Calculus
+  
+
+          
+   
+  
+ 34.2  Multivariable Calculus
+  
+
+          
+   
+  
+ 34.3  The Chain Rule on Computational Graphs
+  
+
+          
+   
+  
+ 34.4  Matrix Calculus
+  
+
+          
+   
+  
+ 34.5  Automatic Differentiation
+  
+
+          
+   
+  
+ 34.6  Integral Calculus
+  
+
+          
+   
+  
+ 34.7  Expectations and Their Gradients
+  
+
+          
+   
+  
+ 34.8  Further Reading
+  
+
+          
+   
+  
+ 35  Optimization
+  
+
+          
+   
+  
+ 35.1  Gradient Descent and Curvature
+  
+
+          
+   
+  
+ 35.2  Curvature Methods: Newton, Quasi-Newton, and Trust Regions
+  
+
+          
+   
+  
+ 35.3  Convexity
+  
+
+          
+   
+  
+ 35.4  Stochastic Gradient Methods
+  
+
+          
+   
+  
+ 35.5  Adaptive Methods
+  
+
+          
+   
+  
+ 35.6  Constrained Optimization
+  
+
+          
+   
+  
+ 35.7  Duality
+  
+
+          
+   
+  
+ 35.8  Numerical Stability and Conditioning
+  
+
+          
+   
+  
+ 35.9  Further Reading
+  
+
+          
+   
+  
+ 36  Probability and Statistical Learning
+  
+
+          
+   
+  
+ 36.1  Random Variables
+  
+
+          
+   
+  
+ 36.2  Joint Distributions and Transformations
+  
+
+          
+   
+  
+ 36.3  Distributions
+  
+
+          
+   
+  
+ 36.4  The Exponential Family
+  
+
+          
+   
+  
+ 36.5  Statistics
+  
+
+          
+   
+  
+ 36.6  Maximum Likelihood
+  
+
+          
+   
+  
+ 36.7  Latent Variables, EM, and the ELBO
+  
+
+          
+   
+  
+ 36.8  Bayesian Computation
+  
+
+          
+   
+  
+ 36.9  Concentration Inequalities
+  
+
+          
+   
+  
+ 36.10  Uniform Convergence and Generalization
+  
+
+          
+   
+  
+ 36.11  Naive Bayes
+  
+
+          
+   
+  
+ 36.12  Further Reading
+  
+
+          
+   
+  
+ 37  Information Theory and Divergences
+  
+
+          
+   
+  
+ 37.1  Entropy, Cross-Entropy, and KL Divergence
+  
+
+          
+   
+  
+ 37.2  Codes, Compression, and Perplexity
+  
+
+          
+   
+  
+ 37.3  f-Divergences
+  
+
+          
+   
+  
+ 37.4  Test Functions and Transport
+  
+
+          
+   
+  
+ 37.5  Score-Based Comparisons
+  
+
+          
+   
+  
+ 37.6  Mutual Information
+  
+
+          
+   
+  
+ 37.7  Estimating Mutual Information
+  
+
+          
+   
+  
+ 37.8  Further Reading
+  
+
+          
+   
+  
+ 38  Dynamics: Differential Equations and Generative Flows
+  
+
+          
+   
+  
+ 38.1  Ordinary Differential Equations
+  
+
+          
+   
+  
+ 38.2  Numerical Solvers
+  
+
+          
+   
+  
+ 38.3  Neural ODEs, Adjoints, and Continuous Flows
+  
+
+          
+   
+  
+ 38.4  Stochastic Differential Equations
+  
+
+          
+   
+  
+ 38.5  The Fokker–Planck Equation and Probability Flow
+  
+
+          
+   
+  
+ 38.6  Score Matching and Diffusion Models
+  
+
+          
+   
+  
+ 38.7  Flow Matching and Optimal Transport
+  
+
+          
+   
+  
+ 38.8  Further Reading
+  
+
+      
+  
+
+        
+       
+            
+ Tools for Deep Learning
+          
+            
+           
+      
+
+        
+          
+   
+  
+ 39  Tools for Deep Learning
+  
+
+          
+   
+  
+ 39.1  Notebooks
+  
+
+          
+   
+  
+ 39.2  Colab and Kaggle
+  
+
+          
+   
+  
+ 39.3  Cloud Computing
+  
+
+          
+   
+  
+ 39.4  Hardware
+  
+
+          
+   
+  
+ 39.5  Ecosystem
+  
+
+          
+   
+  
+ 39.6  Distributed Model Training
+  
+
+          
+   
+  
+ 39.7  Model Serving
+  
+
+          
+   
+  
+ 39.8  Contributor Guide
+  
+
+          
+   
+  
+ 39.9  Utility Functions and Classes
+  
+
+          
+   
+  
+ 39.10  The d2l API Reference
+  
+
+      
+  
+
+        
+       
+            
+ Attic
+          
+            
+           
+      
+
+        
+          
+   
+  
+ 40  Gaussian Processes
+  
+
+          
+   
+  
+ 40.1  Introduction to Gaussian Processes
+  
+
+          
+   
+  
+ 40.2  Gaussian Process Priors
+  
+
+          
+   
+  
+ 40.3  Gaussian Process Inference
+  
+
+          
+   
+  
+ 41  Hyperparameter Optimization
+  
+
+          
+   
+  
+ 41.1  What Is Hyperparameter Optimization?
+  
+
+          
+   
+  
+ 41.2  Hyperparameter Optimization API
+  
+
+          
+   
+  
+ 41.3  Asynchronous Random Search
+  
+
+          
+   
+  
+ 41.4  Multi-Fidelity Hyperparameter Optimization
+  
+
+          
+   
+  
+ 41.5  Asynchronous Successive Halving
+  
+
+          
+   
+  
+ 42  Recommender Systems
+  
+
+          
+   
+  
+ 42.1  Overview of Recommender Systems
+  
+
+          
+   
+  
+ 42.2  The MovieLens Dataset
+  
+
+          
+   
+  
+ 42.3  Matrix Factorization
+  
+
+          
+   
+  
+ 42.4  AutoRec: Rating Prediction with Autoencoders
+  
+
+          
+   
+  
+ 42.5  Personalized Ranking for Recommender Systems
+  
+
+          
+   
+  
+ 42.6  Neural Collaborative Filtering for Personalized Ranking
+  
+
+          
+   
+  
+ 42.7  Sequence-Aware Recommender Systems
+  
+
+          
+   
+  
+ 42.8  Feature-Rich Recommender Systems
+  
+
+          
+   
+  
+ 42.9  Factorization Machines
+  
+
+          
+   
+  
+ 42.10  Deep Factorization Machines
+  
+
+      
+  
+
+        
+   
+  
+ References
+  
+
+    
+    
+
+    
+
+Dive into Deep Learning
+
+Alexander J. Smola
+
+2026-11-26
+
+  
+    Dive into Deep Learning
+
+    Version 2026.11.26
+
+    Master the theory, design, and engineering of deep learning by building it from scratch. Each section weaves together intuition, mathematics, working code, and applications—and doubles as an interactive notebook you can run, modify, and experiment with directly.
+
+    By Alexander J. Smola. First edition by Aston Zhang, Zachary C. Lipton, Mu Li, and Alexander J. Smola (Cambridge University Press, 2023).
+
+    Read freely online, download the PDFs, or run the notebooks directly. Choose your framework: Basics and the math appendix support PyTorch, JAX, TensorFlow, and MXNet; Advanced supports PyTorch and JAX; and Language Models will focus on PyTorch.
+
+    Start with the Introduction →
+
+  
+
+  
+    
+    Download the complete book as a single PDF (PyTorch, 75 MB)
+  
+
+  Start with the part you need
+
+  
+    
+      
+      Basics
+
+      Chapters 1–8 · PyTorch, JAX, TensorFlow, MXNet
+
+      Begin here if you are new to deep learning. Starting from tensors and automatic differentiation, you will build linear models, multilayer perceptrons, convolutional networks, and sequence models from the ground up.
+
+      By the end, you will be able to train, debug, and evaluate neural networks on images and text, with a solid grasp of core techniques such as dropout and batch normalization.
+
+      Read online · Download the PDF
+
+    
+    
+      
+      Advanced
+
+      Chapters 9–17 · PyTorch, JAX
+
+      Continue here once you are comfortable training neural networks. You will cover modern optimization (all the way to Muon), attention and Transformers, state space models (from Mamba to hybrid architectures), GPU performance and distributed training, reinforcement learning, GANs, and diffusion models.
+
+      By the end, you will be able to build and train a Transformer, diagnose performance bottlenecks on single or multiple GPUs, and train both RL agents and modern generative models.
+
+      Read online · Download the PDF
+
+    
+    
+      
+      Language Models In preparation
+
+      Chapters 18–31 · PyTorch
+
+      Follow the full lifecycle of building a state-of-the-art large language model—from data curation and pretraining to post-training, systems, and serving.
+
+      Currently published as chapter outlines—full chapters coming soon.
+
+      Read the outline · Download the PDF
+
+    
+    
+      
+      Mathematics for Deep Learning
+
+      Chapters 33–38 · PyTorch, JAX, TensorFlow, MXNet
+
+      Use it as a quick reference or work through all six chapters: linear algebra, calculus, optimization, probability and statistical learning, information theory, and dynamics.
+
+      By the end, you will be able to follow every derivation in the main text and read research papers that take this background for granted.
+
+      Read online · Download the PDF
+
+    
+  
+
+  Two additional sections are still in transition. Image Models (Chapter 32, carried over from the first edition’s computer vision chapter) is slated for a full rewrite and expansion. Meanwhile, the Attic (Chapters 40–44: Gaussian processes, hyperparameter optimization, and recommender systems) preserves first-edition chapters that have not yet been updated for the second edition.
+
+  Try a section now
+
+  Below is a short example from the softmax regression chapter: the model definition and the four lines that train it on Fashion-MNIST for ten epochs, alongside the resulting training and validation curves (reaching ~83% validation accuracy). Switch frameworks using the tabs—the site will remember your preference—or open the notebook in Colab to run and modify it yourself.
+
+PyTorch
+
+TensorFlow
+
+JAX
+
+MXNet
+
+class SoftmaxRegression(d2l.Classifier):
+    """The softmax regression model."""
+    def __init__(self, num_outputs, lr):
+        super().__init__()
+        self.save_hyperparameters()
+        self.net = nn.Sequential(nn.Flatten(),
+                                 nn.LazyLinear(num_outputs))
+
+    def weight_init(self, module):
+        # The Trainer calls this after the lazy layer has learned its shape
+        if isinstance(module, nn.Linear):
+            nn.init.normal_(module.weight, std=0.01)
+            nn.init.zeros_(module.bias)
+
+    def forward(self, X):
+        return self.net(X)
+
+data = d2l.FashionMNIST(batch_size=256)
+model = SoftmaxRegression(num_outputs=10, lr=0.1)
+trainer = d2l.Trainer(max_epochs=10)
+trainer.fit(model, data)
+
+Training loss, validation loss, and validation accuracy over ten epochs (PyTorch). Read this section · Open in Colab
+
+class SoftmaxRegression(d2l.Classifier):
+    """The softmax regression model."""
+    def __init__(self, num_outputs, lr):
+        super().__init__()
+        self.save_hyperparameters()
+        self.net = tf.keras.models.Sequential()
+        self.net.add(tf.keras.layers.Flatten())
+        self.net.add(tf.keras.layers.Dense(
+            num_outputs,
+            kernel_initializer=tf.initializers.RandomNormal(stddev=0.01)))
+
+    def forward(self, X):
+        return self.net(X)
+
+data = d2l.FashionMNIST(batch_size=256)
+model = SoftmaxRegression(num_outputs=10, lr=0.1)
+trainer = d2l.Trainer(max_epochs=10)
+trainer.fit(model, data)
+
+Training loss, validation loss, and validation accuracy over ten epochs (TensorFlow). Read this section · Open in Colab
+
+class SoftmaxRegression(d2l.Classifier):
+    """The softmax regression model."""
+    def __init__(self, num_outputs, lr, num_inputs=784, rngs=None):
+        super().__init__()
+        self.save_hyperparameters(ignore=['rngs'])
+        rngs = nnx.Rngs(d2l.get_key()) if rngs is None else rngs
+        self.net = nnx.Linear(num_inputs, num_outputs,
+                              kernel_init=nnx.initializers.normal(0.01),
+                              rngs=rngs)
+
+    def forward(self, X):
+        X = X.reshape((X.shape[0], -1))  # Flatten
+        return self.net(X)
+
+data = d2l.FashionMNIST(batch_size=256)
+model = SoftmaxRegression(num_outputs=10, lr=0.1)
+trainer = d2l.Trainer(max_epochs=10)
+trainer.fit(model, data)
+
+Training loss, validation loss, and validation accuracy over ten epochs (JAX). Read this section · Open in Colab
+
+class SoftmaxRegression(d2l.Classifier):
+    """The softmax regression model."""
+    def __init__(self, num_outputs, lr):
+        super().__init__()
+        self.save_hyperparameters()
+        self.net = nn.Dense(num_outputs)
+        self.net.initialize(init.Normal(sigma=0.01))
+
+    def forward(self, X):
+        return self.net(X)
+
+data = d2l.FashionMNIST(batch_size=256)
+model = SoftmaxRegression(num_outputs=10, lr=0.1)
+trainer = d2l.Trainer(max_epochs=10)
+trainer.fit(model, data)
+
+Training loss, validation loss, and validation accuracy over ten epochs (MXNet). Read this section · Open in Colab
+
+Every figure and result in the book comes from its runnable notebooks (221 in PyTorch, 115 in TensorFlow, 188 in JAX, and 121 in MXNet).
+
+  What you get with the book
+
+  
+    
+      Run every notebook
+
+      Launch any section in Colab or Kaggle—or download it as a Jupyter notebook—using the links at the top of the page. See how to run the notebooks.
+
+      Or download them all in one zip: PyTorch · JAX · TensorFlow · MXNet
+
+    
+
+    
+      Present from the slides
+
+      Every section of Basics, Advanced, and the math appendix comes with a matching slide deck containing the exact same code and outputs as the book. Browse all slide decks and feel free to adapt them for your own courses.
+
+    
+
+    
+      Practice what you learned
+
+      Every section closes with a range of exercises, from checking mathematical derivations to extending the code with hands-on experiments. Try the exercises from the softmax regression section above.
+
+    
+
+    
+      Ask in the forum
+
+      Stuck on a concept or exercise? Every section links at the bottom to its dedicated Discourse thread, where you can ask questions, compare solutions, or report an error.
+
+    
+
+    
+      Check the math
+
+      Whenever the main text references a proof or deeper derivation, you can find the full treatment across the six chapters of Mathematics for Deep Learning.
+
+    
+
+    
+      Choose your framework
+
+      Basics and the math appendix are available in PyTorch, JAX, TensorFlow, and MXNet. Advanced is implemented in PyTorch and JAX—the two primary frameworks for modern deep learning research—and Language Models will focus on PyTorch, the standard ecosystem for sharing pretrained models (such as on Hugging Face). Pick a framework tab once, and the rest of the book follows automatically.
+
+    
+
+  
+
+  What’s new in the second edition
+
+  
+    
+      New or rebuilt
+
+      
+        Modular multi-part structure: Now spanning over 3,000 pages, the book is organized into self-contained parts so you can jump straight to what you need—with Basics designed as a standalone companion for an introductory course.
+
+        Substantially new Advanced part: Brings you close to the current frontier across optimization, Transformers, state space models, reinforcement learning, GANs, and diffusion models.
+
+        Expanded math appendix: More than doubled in length, adding deeper coverage of optimization, information theory, and the continuous-time dynamics underlying diffusion and flow models.
+
+        Up-to-date, verified code: Every notebook runs on current framework releases, and every framework supported in a chapter is verified to reach comparable results on the same benchmark.
+
+        Community-driven polish: Pending GitHub issues, pull requests, and forum bug reports have been resolved, and code, prose, experiments, and equations have been audited end to end for consistency.
+
+      
+    
+
+    
+      Still in progress
+
+      
+        Language Models: Planned and outlined, with full chapters still to be written. You can read the outline today—feedback is warmly welcome.
+
+        Image Models: Currently retains the first edition’s computer vision chapter; like Language Models, it awaits a full rewrite expanding into modern vision and graphics.
+
+        Topics outside our current scope: We do not yet cover other modalities such as audio and speech. A thorough treatment of agents likely warrants a part of its own (though some material will appear in Language Models), and rich areas such as graph and geometric deep learning, semi-supervised learning, and interpretability remain uncovered. Inevitably, the field moves faster than any single book can fully keep pace with.
+
+      
+    
+
+  
+
+  Read the preface to the second edition
+
+  Teach with the book
+
+  Build an introductory deep learning course around Basics, or pair it with Mathematics for Deep Learning as a companion math text. All slides, notebooks, exercises, and forum resources are free for classroom use. The text is licensed under CC BY-SA 4.0 (LICENSE), and the sample and reference code under a modified MIT license (LICENSE-SAMPLECODE).
+
+  500+ universities in 70+ countries have taught with Dive into Deep Learning. Browse their courses below.
+
+  
+    
+    Universities that have taught with the book (as of November 2026).
+  
+
+      Featuring 406 universities across 65 countries with linked course pages using the book:
+
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      
+
+      
+        All 474 universities, by country
+        Algeria 1
+
+        
+          
+        
+
+        Argentina 4
+
+        
+          
+          
+          
+          
+        
+
+        Australia 12
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Austria 2
+
+        
+          
+          
+        
+
+        Bangladesh 3
+
+        
+          
+          
+          
+        
+
+        Belgium 2
+
+        
+          
+          
+        
+
+        Brazil 16
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Canada 9
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Chile 2
+
+        
+          
+          
+        
+
+        China 34
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Colombia 7
+
+        
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Cyprus 2
+
+        
+          
+          
+        
+
+        Czech Republic 2
+
+        
+          
+          
+        
+
+        Denmark 2
+
+        
+          
+          
+        
+
+        Ecuador 4
+
+        
+          
+          
+          
+          
+        
+
+        Egypt 5
+
+        
+          
+          
+          
+          
+          
+        
+
+        Finland 1
+
+        
+          
+        
+
+        France 8
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Germany 18
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Ghana 1
+
+        
+          
+        
+
+        Greece 3
+
+        
+          
+          
+          
+        
+
+        Guatemala 1
+
+        
+          
+        
+
+        Hong Kong 5
+
+        
+          
+          
+          
+          
+          
+        
+
+        Hungary 3
+
+        
+          
+          
+          
+        
+
+        Iceland 1
+
+        
+          
+        
+
+        India 58
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Indonesia 7
+
+        
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Iran 3
+
+        
+          
+          
+          
+        
+
+        Iraq 2
+
+        
+          
+          
+        
+
+        Ireland 2
+
+        
+          
+          
+        
+
+        Israel 3
+
+        
+          
+          
+          
+        
+
+        Italy 14
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Japan 7
+
+        
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Kazakhstan 1
+
+        
+          
+        
+
+        Luxembourg 1
+
+        
+          
+        
+
+        Malaysia 1
+
+        
+          
+        
+
+        Mexico 5
+
+        
+          
+          
+          
+          
+          
+        
+
+        Morocco 1
+
+        
+          
+        
+
+        Netherlands 6
+
+        
+          
+          
+          
+          
+          
+          
+        
+
+        Nigeria 1
+
+        
+          
+        
+
+        Norway 2
+
+        
+          
+          
+        
+
+        Pakistan 6
+
+        
+          
+          
+          
+          
+          
+          
+        
+
+        Peru 3
+
+        
+          
+          
+          
+        
+
+        Philippines 2
+
+        
+          
+          
+        
+
+        Poland 2
+
+        
+          
+          
+        
+
+        Portugal 5
+
+        
+          
+          
+          
+          
+          
+        
+
+        Qatar 1
+
+        
+          
+        
+
+        Romania 2
+
+        
+          
+          
+        
+
+        Russia 2
+
+        
+          
+          
+        
+
+        Rwanda 1
+
+        
+          
+        
+
+        Saudi Arabia 4
+
+        
+          
+          
+          
+          
+        
+
+        Singapore 2
+
+        
+          
+          
+        
+
+        Slovakia 1
+
+        
+          
+        
+
+        Slovenia 1
+
+        
+          
+        
+
+        South Africa 2
+
+        
+          
+          
+        
+
+        South Korea 14
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        South Sudan 1
+
+        
+          
+        
+
+        Spain 10
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Sri Lanka 1
+
+        
+          
+        
+
+        Sweden 4
+
+        
+          
+          
+          
+          
+        
+
+        Switzerland 2
+
+        
+          
+          
+        
+
+        Taiwan 9
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Thailand 1
+
+        
+          
+        
+
+        Tunisia 1
+
+        
+          
+        
+
+        Turkey 15
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Ukraine 1
+
+        
+          
+        
+
+        United Kingdom 12
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        United States 99
+
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Vietnam 7
+
+        
+          
+          
+          
+          
+          
+          
+          
+        
+
+        Zimbabwe 1
+
+        
+          
+        
+
+      
+      
+
+  What readers say about the first edition
+
+  
+    
+      Dive into Deep Learning strikes an excellent balance between hands-on learning and in-depth explanation. I’ve used it in my deep learning course and recommend it to anyone who wants to develop a thorough and practical understanding of deep learning.
+      Colin Raffel, Assistant Professor, UNC Chapel Hill
+    
+    
+      This is a highly welcome addition to the machine learning literature, with a focus on hands-on experience implemented via the integration of Jupyter notebooks. Students of deep learning should find this invaluable to become proficient in this field.
+      Bernhard Schölkopf, Director, Max Planck Institute for Intelligent Systems
+    
+    
+      This is a timely, fascinating book, providing with not only a comprehensive overview of deep learning principles but also detailed algorithms with hands-on programming code, and moreover, a state-of-the-art introduction to deep learning in computer vision and natural language processing. Dive into this book if you want to dive into deep learning!
+      Jiawei Han, Michael Aiken Chair Professor, University of Illinois Urbana-Champaign
+    
+    
+      In less than a decade, the AI revolution has swept from research labs to broad industries to every corner of our daily life. Dive into Deep Learning is an excellent text on deep learning and deserves attention from anyone who wants to learn why deep learning has ignited the AI revolution: the most powerful technology force of our time.
+      Jensen Huang, Founder and CEO, NVIDIA
+    
+  
+
+  Authors
+
+  Second edition: Alexander J. Smola. First edition: Aston Zhang, Zachary C. Lipton, Mu Li, and Alexander J. Smola.
+
+  
+  
+    
+      
+      Alexander J. Smola
+      Boson AI
+      First and second edition
+    
+    
+      
+      Aston Zhang
+      OpenAI
+      First edition
+    
+    
+      
+      Zachary C. Lipton
+      CMU · Abridge
+      First edition
+    
+    
+      
+      Mu Li
+      Boson AI
+      First edition
+    
+  
+
+  Chapter and code contributors
+
+  
+    Rasool Fakoor ModalReinforcement learning and diffusion models
+
+    Brent Werness AmazonMathematics for Deep Learning
+
+    Rachel Hu Energent.aiMathematics for Deep Learning
+
+    Pratik Chaudhari University of PennsylvaniaReinforcement learning (first edition)
+
+    Kavosh Asadi MetaReinforcement learning (first edition)
+
+    Andrew Gordon Wilson NYU · PerplexityGaussian processes
+
+    Aaron Klein ELLIS Institute TübingenHyperparameter optimization
+
+    Matthias Seeger AmazonHyperparameter optimization
+
+    Cedric Archambeau HelsingHyperparameter optimization
+
+    Shuai Zhang StealthRecommender systems; the first edition’s PDF style
+
+    Yi Tay Google DeepMindRecommender systems
+
+    Anirudh Dagar AmazonPyTorch and JAX code (first edition)
+
+    Yuan Tang TensorScale AITensorFlow code (first edition)
+
+  
+  The acknowledgments in the preface recognize the many readers who have improved the book through GitHub and the forum. Spotted an issue or have a suggestion? Join them by posting in the forum.
+
+  Cite the book in your work
+
+  
+    Second edition
+
+    Copy
+    @book{smola2026dive,
+  title   = {Dive into Deep Learning},
+  author  = {Smola, Alexander J.},
+  year    = {2026},
+  version = {2026.11.26},
+  note    = {\url{https://d2l.ai}}
+}
+  
+
+  
+    First edition
+
+    Copy
+    @book{zhang2023dive,
+  title     = {Dive into Deep Learning},
+  author    = {Zhang, Aston and Lipton, Zachary C. and Li, Mu and Smola, Alexander J.},
+  publisher = {Cambridge University Press},
+  year      = {2023},
+  note      = {\url{https://D2L.ai}}
+}
+  
+
+ 
+
+  
+  
+
+  
+      
+        Preface 
+      
+  
+
+ 
+
+  
+    
+       
+    
+   
+    
+
+Cookie Preferences

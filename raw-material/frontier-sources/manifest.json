@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "arxiv-2502-16982-muon-scalable",
+    "title": "Muon is Scalable for LLM Training",
+    "lens": "industrial_lab",
+    "url": "https://arxiv.org/abs/2502.16982",
+    "raw_sha256": "27ebb13df9e83153f774aea4f3454d4900930e0c14efe8248c4b239785b0a327",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2502-16982-muon-scalable.txt",
+    "extracted_sha256": "fc356c6e3d99404c38cf4d04c0f8b8f1a43d7df19ba44d2223a75a2658f09f81",
+    "bytes": 45877,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:51+00:00"
+  },
+  {
+    "slug": "arxiv-2407-08608-flashattention3",
+    "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+    "lens": "industrial_lab",
+    "url": "https://arxiv.org/abs/2407.08608",
+    "raw_sha256": "18c2cb72e12e38cd7424dbd23ed001a2366a004ca1283e756d61335cdc847b88",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2407-08608-flashattention3.txt",
+    "extracted_sha256": "5659bd5c29ec86567181f4361d99e96cd575259770ad96356ca5179fe7266912",
+    "bytes": 42414,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:51+00:00"
+  },
+  {
+    "slug": "arxiv-2603-05451-flashattention4",
+    "title": "FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling",
+    "lens": "industrial_lab",
+    "url": "https://arxiv.org/abs/2603.05451",
+    "raw_sha256": "fcc14de7fae1b1b9d2d2ce6ab29e90cff1c1ca115ba24b39161e0676bcbe9ef1",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2603-05451-flashattention4.txt",
+    "extracted_sha256": "769fa79c0e7de0d05e9b7492c435b1ccd40e76d69ee809299a70abb45bedfc2c",
+    "bytes": 42090,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:52+00:00"
+  },
+  {
+    "slug": "arxiv-2412-19437-deepseek-v3",
+    "title": "DeepSeek-V3 Technical Report",
+    "lens": "industrial_lab",
+    "url": "https://arxiv.org/abs/2412.19437",
+    "raw_sha256": "870dc015b88218eed9694cd002675eb84077d1a18d965b2ca1973511355c6289",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2412-19437-deepseek-v3.txt",
+    "extracted_sha256": "a070a360aaa69214b44747a02d7709dd0ed65e15e08d1a1b53cf24c30e60d87a",
+    "bytes": 73356,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:52+00:00"
+  },
+  {
+    "slug": "arxiv-2402-01032-transformers-vs-ssm-copying",
+    "title": "Repeat After Me: Transformers are Better than State Space Models at Copying",
+    "lens": "academia",
+    "url": "https://arxiv.org/abs/2402.01032",
+    "raw_sha256": "7962ebead957eabd7c59e634d1bcfd5897c456e932597c5d7fd266d071834469",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2402-01032-transformers-vs-ssm-copying.txt",
+    "extracted_sha256": "3e5d41f38af9d7d6f9dc079d3a2f2eae4ddfcb676ec4af8e795729a1720e1e08",
+    "bytes": 41795,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:52+00:00"
+  },
+  {
+    "slug": "arxiv-2603-15569-mamba3",
+    "title": "Mamba-3: Improved Sequence Modeling using State Space Principles",
+    "lens": "academia",
+    "url": "https://arxiv.org/abs/2603.15569",
+    "raw_sha256": "aed44f3c1413d5f8bfd7fd630d39c5cdec5572f6b9927050215e32b5289ad857",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2603-15569-mamba3.txt",
+    "extracted_sha256": "276c467addbb7fed6717b3ee6e4c3bb4878ca5d283e48358601ed4c0548d8f52",
+    "bytes": 44300,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:52+00:00"
+  },
+  {
+    "slug": "arxiv-2401-09670-distserve",
+    "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized LLM Serving",
+    "lens": "industry",
+    "url": "https://arxiv.org/abs/2401.09670",
+    "raw_sha256": "6087e937554ede0ead333b35e0fb43903d9f817100b91c970eca13132bca95bb",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2401-09670-distserve.txt",
+    "extracted_sha256": "20cc36cc33a5e34afa832bc2eb47837d15e5820b3b01bdc1a305770b06b15421",
+    "bytes": 44474,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:52+00:00"
+  },
+  {
+    "slug": "arxiv-2403-07974-livecodebench",
+    "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of LLMs for Code",
+    "lens": "benchmark",
+    "url": "https://arxiv.org/abs/2403.07974",
+    "raw_sha256": "89fce622b5717145123e215947cbd8e14fafbef92438e7193006fec974b5fff8",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2403-07974-livecodebench.txt",
+    "extracted_sha256": "6d24f1c73837202efa8629cf45606e4193fab46aef01a99b414786c19c95f519",
+    "bytes": 43966,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:52+00:00"
+  },
+  {
+    "slug": "arxiv-2401-00448-beyond-chinchilla",
+    "title": "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws",
+    "lens": "industry",
+    "url": "https://arxiv.org/abs/2401.00448",
+    "raw_sha256": "4d99b9c2ed25852347b43a5dbd2164037c7bed9d4d091fdd6c651788856d7e6b",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2401-00448-beyond-chinchilla.txt",
+    "extracted_sha256": "a4feee02e1b9212396a346f949d2625598e8297c537858e878eb5ceb1457d2b5",
+    "bytes": 44668,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:52+00:00"
+  },
+  {
+    "slug": "arxiv-2604-01411-test-time-overtraining",
+    "title": "Test-Time Scaling Makes Overtraining Compute-Optimal",
+    "lens": "academia",
+    "url": "https://arxiv.org/abs/2604.01411",
+    "raw_sha256": "f1b0c273a4df84dcada783761b662b1243c0dee46d8a13239057361b16cf8ae9",
+    "extracted_path": "raw-material/frontier-sources/arxiv-2604-01411-test-time-overtraining.txt",
+    "extracted_sha256": "952d336622f6e18045567fec02d6a62cfc7e635f2cf6829d2b8bff3fe7ee62a9",
+    "bytes": 43998,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:52+00:00"
+  }
+]

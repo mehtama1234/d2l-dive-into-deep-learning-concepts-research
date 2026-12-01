@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:modern-optimization-from-sgd-to-muon",
+  "kind": "domain_synthesis",
+  "domain_id": "d2l-dive-into-deep-learning-concepts-research",
+  "title": "Why does reshaping a whole table of updates beat tuning each knob one by one?",
+  "question_and_purpose": "Why does equalizing movement across every coupled direction in a weight table reach low error in half the work of tuning each knob alone?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "valley",
+    "table",
+    "direction",
+    "bounce",
+    "balance"
+  ],
+  "layer_1_plain_answer": "Training a large model is like walking down a steep, narrow valley where one wall drops sharply while the floor slopes gently. Tuning each knob alone still lets strong directions drown out weak ones and causes bounce across the walls. Reshaping the whole update table puts every direction in balance, though this only pays off when the table is big enough that extra math stays cheap.",
+  "why_ladder": {
+    "what_changed": "Muon replaces scalar coordinate rescaling (AdamW) on 2D weight layers with fast Newton-Schulz matrix orthogonalization plus explicit weight decay and per-parameter update-scale matching.",
+    "why_it_helps": "Orthogonalizing the momentum matrix maps all nonzero singular values toward one, so updates move equally along rare, low-curvature feature directions instead of being dominated by a few high-variance singular vectors.",
+    "why_that_matters": "It overcomes ill-conditioned curvature boundaries in coupled matrix layers, cutting required training compute by roughly 2x compared to AdamW in scaling-law runs (arXiv:2502.16982).",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Stepping down a slanted canyon where your compass equalizes stride length across both steep canyon walls and the gentle floor at once, instead of taking giant leaps sideways and tiny shuffles forward.",
+    "disproof_test": "Optimize an ill-conditioned matrix regression loss whose singular values span 1000x using SGD, AdamW, and Newton-Schulz-orthogonalized Muon at matched step budgets; if Muon fails to equalize progress across small and large singular modes relative to diagonal AdamW, the matrix-geometry explanation is falsified."
+  },
+  "familiar_situation": {
+    "example": "Tuning a sound mixing board where five sliders interact through shared speakers; adjusting one slider at a time creates feedback squeals, whereas rebalancing the whole speaker mix at once fixes quiet instruments cleanly.",
+    "what_analogy_does_not_preserve": "Audio mixing has a handful of linear channels, whereas neural network layers have thousands of coupled nonlinear parameters whose curvature changes at every training step."
+  },
+  "concepts": [
+    {
+      "word": "valley",
+      "meaning": "An error surface that is steep across some axes and nearly flat along others."
+    },
+    {
+      "word": "table",
+      "meaning": "A two-dimensional grid of connected weights acting together as one linear layer."
+    },
+    {
+      "word": "direction",
+      "meaning": "A coordinated pattern of weight changes across rows and columns of the table."
+    },
+    {
+      "word": "bounce",
+      "meaning": "Overshooting back and forth across steep error walls instead of moving toward the goal."
+    },
+    {
+      "word": "balance",
+      "meaning": "Giving every independent direction an equal-sized step rather than letting one dominate."
+    }
+  ],
+  "relationships": [
+    "Ill-conditioned valleys cause plain gradient steps to bounce across steep walls while stalling along flat directions.",
+    "Per-knob scaling fixes axis-aligned scale differences but misses diagonal, coupled directions inside a weight table.",
+    "Orthogonalizing the whole update table puts all singular directions in balance, shrinking wasted steps."
+  ],
+  "mechanism": [
+    "Accumulate a running average of past gradients (momentum) to cancel high-frequency bounce.",
+    "Run a few matrix-multiply Newton-Schulz steps on the 2D momentum table to push its singular values toward one.",
+    "Match update RMS scale across matrix shapes and apply decoupled weight decay so weights stay bounded.",
+    "Shard momentum states across devices so matrix orthogonalization does not blow up memory or communication."
+  ],
+  "boundary": "Matrix orthogonalization only applies cleanly to 2D weight matrices (embeddings and 1D norms still use AdamW), and its compute win vanishes if distributed all-gather communication stalls the cluster.",
+  "precise_terms": [
+    {
+      "term": "Condition Number / Ill-Conditioned Landscape",
+      "plain_anchor": "a stretched valley where one direction is far steeper than another, causing bounce"
+    },
+    {
+      "term": "AdamW (Diagonal Preconditioning + Decoupled Weight Decay)",
+      "plain_anchor": "tuning each knob's step size one by one while shrinking weights steadily"
+    },
+    {
+      "term": "Muon (Newton-Schulz Matrix Orthogonalization)",
+      "plain_anchor": "reshaping a whole 2D update table so every coupled direction moves in balance"
+    },
+    {
+      "term": "Spectral / Operator-Norm Steepest Descent",
+      "plain_anchor": "choosing the best step when the largest combined directional push of the table is capped"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/modern-optimization-from-sgd-to-muon.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Observed ~2x FLOP savings on LLM pretraining (Moonlight 3B/16B MoE, 5.7T tokens) do not guarantee identical wall-clock speedups on bandwidth-starved clusters or non-matrix 1D parameters.",
+    "source_sha256": "3043ff73bc09a7f0281b33a04a3f64410cfab46dc93b969ea06c20597a4f9550"
+  },
+  "challenge": "Doesn't Newton-Schulz add extra matrix multiplications every step? Yes, but at large batch sizes and wide hidden dimensions, those few optimizer matmuls cost a tiny fraction of forward-backward FLOPs while saving roughly half the total training steps.",
+  "transfer": {
+    "scenario": "A greenhouse climate controller adjusts heater power, roof vents, and misting nozzles separately, causing temperature and humidity to oscillate wildly because vents affect both at once.",
+    "question": "Why does independent per-knob tuning oscillate here, and what coordinated update rule stops the bounce?"
+  },
+  "rubric": {
+    "strong": "Identifies cross-coupling between actuators (off-diagonal curvature) and prescribes a coupled, orthogonalized multi-actuator update that equalizes step sizes along independent modes.",
+    "partial": "Notes that the controls interfere with each other and suggests lowering all step sizes, which slows convergence.",
+    "misconception": "Claims faster per-knob adaptive scaling alone will eliminate cross-actuator coupling."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

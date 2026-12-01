@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "d2l-homepage",
+    "url": "https://d2l.ai/",
+    "raw_sha256": "9fa07943323aba5edd61d865df6c0f1350d756caee7238e218ef3202b8f90955",
+    "extracted_path": "raw-material/resources/fetched/d2l-homepage.txt",
+    "extracted_sha256": "a5660246e5a6e50d786af145d67df2d8d61bac89ee7112e28fe4b56ca6741b96",
+    "bytes": 904751,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:13+00:00"
+  },
+  {
+    "slug": "d2l-toc-index",
+    "url": "https://d2l.ai/index.html",
+    "raw_sha256": "d3b628d0eebce2a6ebd97613274e07252326d329c4e605fb89d94589669cdefc",
+    "extracted_path": "raw-material/resources/fetched/d2l-toc-index.txt",
+    "extracted_sha256": "2968707332c98bc3d6ccb6327c6d5d8310de5edec5cc8fe697bc764777424060",
+    "bytes": 904751,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:15:14+00:00"
+  },
+  {
+    "slug": "d2l-preface",
+    "url": "https://d2l.ai/chapter_preface/index.html",
+    "raw_sha256": "c6c0ece8e677f716f88368a3ebb900e2ee039914d53e165344cdf6f7fb953871",
+    "extracted_path": "raw-material/resources/fetched/d2l-preface.txt",
+    "extracted_sha256": "cc1ecadb02764ffabb69c0c0666ee480fef3a5f2021d946f3ab838c1fae01a6d",
+    "bytes": 705473,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:16:15+00:00"
+  },
+  {
+    "slug": "d2l-part1-basics-toc",
+    "url": "https://d2l.ai/chapter_basics/index.html",
+    "raw_sha256": "3eb2046f97f09486424a67b0f491d12136460f927c89923890e0b270554fa261",
+    "extracted_path": "raw-material/resources/fetched/d2l-part1-basics-toc.txt",
+    "extracted_sha256": "bee2f3be9fae9955569b9e9394550f09574a197ab26f748e7f11a217b68e397d",
+    "bytes": 652875,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:16:16+00:00"
+  },
+  {
+    "slug": "d2l-part2-advanced-toc",
+    "url": "https://d2l.ai/chapter_advanced/index.html",
+    "raw_sha256": "56f6d456e65e1e62e932c8dd3f3681615b88e047bda9e6a66632155e84576bc1",
+    "extracted_path": "raw-material/resources/fetched/d2l-part2-advanced-toc.txt",
+    "extracted_sha256": "e81dd06f3d487d143c1d1398b90846f6ace97b2724dee9c9f5779e0aeca61781",
+    "bytes": 656115,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:16:17+00:00"
+  },
+  {
+    "slug": "d2l-part3-language-models-toc",
+    "url": "https://d2l.ai/chapter_language-models/index.html",
+    "raw_sha256": "2e136655aeaea0bada1e09a3d15ea013c80b0a1e16d7a15f3e0975b9c1b6541a",
+    "extracted_path": "raw-material/resources/fetched/d2l-part3-language-models-toc.txt",
+    "extracted_sha256": "688e26bf1cb56d5fe07ab183ff532dcc893f786867a3abe38e5f3b60324d593b",
+    "bytes": 644470,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:16:18+00:00"
+  },
+  {
+    "slug": "d2l-part4-math-toc",
+    "url": "https://d2l.ai/chapter_mathematics-for-deep-learning/index.html",
+    "raw_sha256": "e7011ecbb19cf261199c785d76e3daa736fea364f9b92a88a6d23e9ada69d2e8",
+    "extracted_path": "raw-material/resources/fetched/d2l-part4-math-toc.txt",
+    "extracted_sha256": "c1e9ae2f25c077cd7ec501685d93cfb0d7b0973e4dc4e714103fd0357864d92c",
+    "bytes": 653865,
+    "status": "fetched",
+    "fetched_at": "2026-12-01T21:16:19+00:00"
+  }
+]

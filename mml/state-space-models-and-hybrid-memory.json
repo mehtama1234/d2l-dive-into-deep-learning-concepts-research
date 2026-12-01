@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:state-space-models-and-hybrid-memory",
+  "kind": "domain_synthesis",
+  "domain_id": "d2l-dive-into-deep-learning-concepts-research",
+  "title": "Why can a fixed-size summary notebook never replace keeping the original pages?",
+  "question_and_purpose": "Why do fast constant-memory sequence models beat Transformers on long-text speed yet fail at exact verbatim copying unless paired with full lookup?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "notebook",
+    "pages",
+    "erase",
+    "capacity",
+    "lookup"
+  ],
+  "layer_1_plain_answer": "A fixed-size summary notebook lets you read a million words at steady speed without hauling growing stacks of original pages. Smart rules that erase stale facts help, yet once a task demands exact lookup of more details than the notebook's capacity, old facts blur together. When exact copying matters, mixing a few full-page lookup layers fixes the limit.",
+  "why_ladder": {
+    "what_changed": "Modern State Space Models (Mamba, Delta-Rule matrix recurrences, Mamba-3) use parallelizable linear recurrences with selective overwriting, and Hybrid architectures interleave periodic full-attention layers.",
+    "why_it_helps": "Linear state updates with input-dependent gating and Delta-Rule erasure compress history into a constant-size state computable in parallel scans, avoiding O(L) KV-cache growth, while interleaved attention layers provide lossless random-access lookup when state capacity is exceeded.",
+    "why_that_matters": "It navigates the hard information-capacity limit separating constant-memory compression from exact arbitrary-length associative recall (arXiv:2402.01032).",
+    "fundamental_limit": "information",
+    "simple_picture": "A courtroom stenographer restricted to a single sticky note who erases old words to fit new ones: fast to carry, but unable to quote an exact sentence from three hours ago unless a few full transcript pages are kept.",
+    "disproof_test": "Store N random key-value pairs in a fixed-dimension d x d associative matrix state (additive vs Delta-Rule) and test exact recall as N grows past d; if recall stayed near 100% when N >> d without growing state bits, the information-capacity explanation would be falsified."
+  },
+  "familiar_situation": {
+    "example": "Packing for a trip with one small carry-on suitcase: folding clothes smarter and removing old items fits more, but you still cannot pack an entire library without leaving books behind.",
+    "what_analogy_does_not_preserve": "Suitcases store discrete objects, whereas matrix-state recurrences superimpose continuous vectors where nearly orthogonal keys interfere softly rather than failing with a hard zipper jam."
+  },
+  "concepts": [
+    {
+      "word": "notebook",
+      "meaning": "A fixed-size hidden state updated step by step as new tokens arrive."
+    },
+    {
+      "word": "pages",
+      "meaning": "The full growing history of past tokens kept in an attention KV cache."
+    },
+    {
+      "word": "erase",
+      "meaning": "Overwriting outdated associations (the Delta Rule) instead of piling noise on top."
+    },
+    {
+      "word": "capacity",
+      "meaning": "The maximum number of independent facts a fixed-size state can hold without blurring."
+    },
+    {
+      "word": "lookup",
+      "meaning": "Directly retrieving a specific earlier token verbatim regardless of how far back it appeared."
+    }
+  ],
+  "relationships": [
+    "Fixed-size notebooks keep per-token decode cost constant even over huge sequences.",
+    "Active erasure via the Delta Rule preserves notebook capacity longer than blind addition.",
+    "Once required verbatim facts exceed state capacity, exact lookup forces interleaved original-page attention."
+  ],
+  "mechanism": [
+    "Linear recurrences (h_t = A_t h_{t-1} + B_t x_t) allow parallel prefix-scan training while serving in O(1) memory.",
+    "Selective gating and complex/MIMO state updates (Mamba-3) pack more state-tracking structure per state byte.",
+    "Delta-Rule matrix updates subtract the old predicted value before writing the new one, reducing key interference.",
+    "Because Shannon/pigeonhole capacity bounds any fixed-size state, hybrid models insert periodic attention layers for exact copying."
+  ],
+  "boundary": "When tasks only need local context or smooth statistical summaries rather than arbitrary verbatim recall, pure constant-state SSMs do not hit the copying wall.",
+  "precise_terms": [
+    {
+      "term": "Selective State Space Model (SSM / Mamba)",
+      "plain_anchor": "a fixed-size summary notebook whose write and forget gates depend on the current input"
+    },
+    {
+      "term": "Parallel Prefix Scan",
+      "plain_anchor": "combining linear notebook updates in a tree so training runs in parallel across time"
+    },
+    {
+      "term": "Delta-Rule Matrix Recurrence",
+      "plain_anchor": "an associative state table that actively erases old values for a key before writing new ones"
+    },
+    {
+      "term": "Hybrid SSM-Transformer Architecture",
+      "plain_anchor": "mostly fixed-size summary notebooks paired with a few full-page lookup layers"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/state-space-models-and-hybrid-memory.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Mamba-3's +1.8 pt gain over Gated DeltaNet at 1.5B and half-state parity with Mamba-2 (arXiv:2603.15569) improve state efficiency, but do not overturn the asymptotic copying limit proven in arXiv:2402.01032.",
+    "source_sha256": "42d1f49b2f22316419ec12b24ab0c1337b43ced1f2b64b23c01a95182a8b7396"
+  },
+  "challenge": "Can making the recurrent state twice as big solve verbatim copying forever? Doubling state size doubles the number of facts it can hold, but for arbitrary-length inputs the required bits still grow linearly with context length, so a fixed state eventually saturates.",
+  "transfer": {
+    "scenario": "A call-center agent is only allowed a single 3x5 index card to track customer ticket IDs during an eight-hour shift, and a manager asks for the exact 10-digit ID from the third call of the morning.",
+    "question": "Why does better handwriting on the index card eventually fail, and what hybrid system fixes it?"
+  },
+  "rubric": {
+    "strong": "Identifies the fixed information capacity of the card regardless of compression tricks, and proposes keeping a searchable log (full lookup) alongside the summary card.",
+    "partial": "Notes the card runs out of space but thinks abbreviating IDs solves unlimited recall.",
+    "misconception": "Claims a smarter summary rule can store arbitrarily many exact random IDs in fixed space."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

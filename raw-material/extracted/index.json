@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "part1-basics-pytorch",
+    "title": "Dive into Deep Learning \u2014 Part 1: Basics (PyTorch)",
+    "url": "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-basics-pytorch.pdf",
+    "pdf_sha256": "76ce1186073dcad57e3b50f5fee198c96c7e24acb83e100b01246d5a08abbf42",
+    "pdf_bytes": 20976287,
+    "pages": 612,
+    "extracted_path": "raw-material/extracted/part1-basics-pytorch.txt",
+    "extracted_sha256": "17174b6bb8ee082532d39055bb10e115346bfa1657eb9c5cbe890efed8361c13",
+    "extracted_bytes": 1340077,
+    "extracted_at": "2026-12-01T21:15:58+00:00"
+  },
+  {
+    "slug": "part2-language-models-pytorch",
+    "title": "Dive into Deep Learning \u2014 Part 2: Language Models (PyTorch)",
+    "url": "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-language-models-pytorch.pdf",
+    "pdf_sha256": "b5f88eb55122313195566523e9d0496389cdee179d36c9c939c3a5ebbc810d4c",
+    "pdf_bytes": 12093165,
+    "pages": 878,
+    "extracted_path": "raw-material/extracted/part2-language-models-pytorch.txt",
+    "extracted_sha256": "52717c13545e7a6cc41398a548be7f1f0e5ae9adec191a3b7fe74f08f7f59636",
+    "extracted_bytes": 2268591,
+    "extracted_at": "2026-12-01T21:17:08+00:00"
+  },
+  {
+    "slug": "part3-advanced-pytorch",
+    "title": "Dive into Deep Learning \u2014 Part 3: Advanced Topics (PyTorch)",
+    "url": "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-advanced-pytorch.pdf",
+    "pdf_sha256": "82227f179a9cc54fc2eed6df212e6c1ecc1d4a6c0f240fc09f68219f1f281973",
+    "pdf_bytes": 29745556,
+    "pages": 1146,
+    "extracted_path": "raw-material/extracted/part3-advanced-pytorch.txt",
+    "extracted_sha256": "2568653117bd4b1dc25ff40d440c081bb9f74812640d134af24b32ef19f18519",
+    "extracted_bytes": 2796630,
+    "extracted_at": "2026-12-01T21:18:49+00:00"
+  },
+  {
+    "slug": "part4-mathematics-pytorch",
+    "title": "Dive into Deep Learning \u2014 Appendix: Mathematics for Deep Learning (PyTorch)",
+    "url": "https://d2l.ai/pdf/parts/Dive-into-Deep-Learning-mathematics-for-deep-learning-pytorch.pdf",
+    "pdf_sha256": "558dc150b976ccba3fd5bcfdc0f70e958b6f675be1421e014db24124dff37489",
+    "pdf_bytes": 20226352,
+    "pages": 1048,
+    "extracted_path": "raw-material/extracted/part4-mathematics-pytorch.txt",
+    "extracted_sha256": "f1e6201478e78602f315de9b8483d1e2b6231911a1ffa294e86dd13b3c482e51",
+    "extracted_bytes": 2832114,
+    "extracted_at": "2026-12-01T21:20:17+00:00"
+  }
+]

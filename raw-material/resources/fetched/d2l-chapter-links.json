@@ -1,0 +1,86 @@
+[
+  [
+    "Start with the Introduction →",
+    "chapter_introduction/index.html"
+  ],
+  [
+    "Basics",
+    "chapter_basics/index.html"
+  ],
+  [
+    "Read online",
+    "chapter_basics/index.html"
+  ],
+  [
+    "Advanced",
+    "chapter_advanced/index.html"
+  ],
+  [
+    "Read online",
+    "chapter_advanced/index.html"
+  ],
+  [
+    "Language Models",
+    "chapter_language-models/index.html"
+  ],
+  [
+    "Read the outline",
+    "chapter_language-models/index.html"
+  ],
+  [
+    "Mathematics for Deep Learning",
+    "chapter_mathematics-for-deep-learning/index.html"
+  ],
+  [
+    "Read online",
+    "chapter_mathematics-for-deep-learning/index.html"
+  ],
+  [
+    "Image Models",
+    "chapter_image-models/index.html"
+  ],
+  [
+    "Attic",
+    "chapter_attic/index.html"
+  ],
+  [
+    "Read this section",
+    "chapter_linear-classification/softmax-regression-scratch.html"
+  ],
+  [
+    "Read this section",
+    "chapter_linear-classification/softmax-regression-scratch.html"
+  ],
+  [
+    "Read this section",
+    "chapter_linear-classification/softmax-regression-scratch.html"
+  ],
+  [
+    "Read this section",
+    "chapter_linear-classification/softmax-regression-scratch.html"
+  ],
+  [
+    "See how to run the notebooks",
+    "chapter_appendix-tools-for-deep-learning/hosted-notebooks.html"
+  ],
+  [
+    "Try the exercises from the softmax regression section above",
+    "chapter_linear-classification/softmax-regression-scratch.html#exercises"
+  ],
+  [
+    "Mathematics for Deep Learning",
+    "chapter_mathematics-for-deep-learning/index.html"
+  ],
+  [
+    "Pick a framework tab once",
+    "chapter_installation/index.html"
+  ],
+  [
+    "Read the preface to the second edition",
+    "chapter_preface/index.html"
+  ],
+  [
+    "acknowledgments",
+    "chapter_preface/index.html#acknowledgments"
+  ]
+]

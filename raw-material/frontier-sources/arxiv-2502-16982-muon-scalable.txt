@@ -1,0 +1,659 @@
+# Muon is Scalable for LLM Training
+# Lens: industrial_lab
+# Source URL: https://arxiv.org/abs/2502.16982
+# Raw-HTML-SHA256: 27ebb13df9e83153f774aea4f3454d4900930e0c14efe8248c4b239785b0a327
+
+[2502.16982] Muon is Scalable for LLM Training
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+      
+  
+  
+  
+  
+
+    Skip to main content
+  
+
+  
+  
+    
+  
+  
+    
+      
+      
+    
+    Search
+  
+  
+    
+      
+    
+  
+  
+    Submit
+    Donate
+    
+Log in  
+
+  
+    
+      Search arXiv
+      
+      
+      
+    
+    
+      Press Enter to search · Advanced search
+    
+
+  
+
+    
+      
+
+  
+    
+      Computer Science > Machine Learning
+
+    
+
+    
+      arXiv:2502.16982 (cs)
+    
+
+  
+    
+  [Submitted on 24 Feb 2025]
+
+    Title:Muon is Scalable for LLM Training
+
+    Authors:Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai, Yulun Du, Yidao Qin, Weixin Xu, Enzhe Lu, Junjie Yan, Yanru Chen, Huabin Zheng, Yibo Liu, Shaowei Liu, Bohong Yin, Weiran He, Han Zhu, Yuzhi Wang, Jianzhou Wang, Mengnan Dong, Zheng Zhang, Yongsheng Kang, Hao Zhang, Xinran Xu, Yutao Zhang, Yuxin Wu, Xinyu Zhou, Zhilin Yang
+            View a PDF of the paper titled Muon is Scalable for LLM Training, by Jingyuan Liu and 27 other authors
+
+    View PDF
+    HTML (experimental)
+
+    
+            Abstract:Recently, the Muon optimizer based on matrix orthogonalization has demonstrated strong results in training small-scale language models, but the scalability to larger models has not been proven. We identify two crucial techniques for scaling up Muon: (1) adding weight decay and (2) carefully adjusting the per-parameter update scale. These techniques allow Muon to work out-of-the-box on large-scale training without the need of hyper-parameter tuning. Scaling law experiments indicate that Muon achieves $\sim\!2\times$ computational efficiency compared to AdamW with compute optimal training.
+Based on these improvements, we introduce Moonlight, a 3B/16B-parameter Mixture-of-Expert (MoE) model trained with 5.7T tokens using Muon. Our model improves the current Pareto frontier, achieving better performance with much fewer training FLOPs compared to prior models.
+We open-source our distributed Muon implementation that is memory optimal and communication efficient. We also release the pretrained, instruction-tuned, and intermediate checkpoints to support future research.
+    
+
+    
+    
+      
+          Subjects:
+          
+            Machine Learning (cs.LG); Artificial Intelligence (cs.AI); Computation and Language (cs.CL)
+        
+
+          Cite as:
+          arXiv:2502.16982 [cs.LG]
+        
+
+        
+           
+          (or 
+              arXiv:2502.16982v1 [cs.LG] for this version)
+          
+        
+
+        
+           
+                        https://doi.org/10.48550/arXiv.2502.16982
+              
+                
+                Focus to learn more
+              
+              
+              
+                                  arXiv-issued DOI via DataCite
+
+            
+
+          
+        
+
+    
+
+  
+
+    
+      Submission history
+ From: Jianlin Su [view email]          [v1]
+        Mon, 24 Feb 2025 09:12:29 UTC (1,834 KB)
+
+  
+
+  
+    
+      
+      Full-text links:
+      Access Paper:
+
+      
+  
+View a PDF of the paper titled Muon is Scalable for LLM Training, by Jingyuan Liu and 27 other authors
+View PDF
+HTML (experimental)
+TeX Source
+ 
+
+      
+          
+          view license
+        
+
+    
+
+        
+      Additional Features
+
+      
+        Audio Summary
+
+      
+    
+
+    
+    Current browse context:
+
+  cs.LG
+
+  
+
+      < prev
+    
+      |      
+      next >
+    
+  
+
+    new
+     | 
+    recent
+     | 2025-02
+  
+
+    Change to browse by:
+    
+        cs
+        cs.AI
+        cs.CL
+    
+
+  
+
+    
+
+      
+        References & Citations
+
+        
+          SciX
+Google Scholar
+
+          Semantic Scholar
+
+        
+        
+
+      
+
+    export BibTeX citation
+    Loading...
+
+    
+        
+            BibTeX formatted citation
+
+            ×
+        
+
+        
+            loading...
+        
+
+        
+            Data provided by: 
+            
+        
+
+    
+
+  Bookmark
+
+    
+  
+  
+    
+  
+
+  
+
+  
+
+  
+    Bibliographic Tools
+    
+      Bibliographic and Citation Tools
+
+      
+        
+          
+            
+              
+              
+              Bibliographic Explorer Toggle
+            
+          
+
+          
+            Bibliographic Explorer (What is the Explorer?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              Connected Papers Toggle
+            
+          
+
+          
+            Connected Papers (What is Connected Papers?)
+          
+
+        
+
+          
+            
+              
+              
+              Litmaps Toggle
+            
+          
+
+          
+            Litmaps (What is Litmaps?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              scite.ai Toggle
+            
+          
+
+          
+            scite Smart Citations (What are Smart Citations?)
+          
+
+        
+
+      
+
+        
+
+        
+
+        
+
+        
+
+    
+
+    
+    Code, Data, Media
+    
+      Code, Data and Media Associated with this Article
+
+      
+        
+          
+            
+              
+              
+              alphaXiv Toggle
+            
+          
+
+          
+            alphaXiv (What is alphaXiv?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              Links to Code Toggle
+            
+          
+
+          
+            CatalyzeX Code Finder for Papers (What is CatalyzeX?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              DagsHub Toggle
+            
+          
+
+          
+            DagsHub (What is DagsHub?)
+          
+
+        
+
+  
+        
+          
+            
+              
+              
+              GotitPub Toggle
+            
+          
+
+          
+            Gotit.pub (What is GotitPub?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              Huggingface Toggle
+            
+          
+
+          
+            Hugging Face (What is Huggingface?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              ScienceCast Toggle
+            
+          
+
+          
+            ScienceCast (What is ScienceCast?)
+          
+
+        
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+    
+
+      
+      Demos
+      
+        Demos
+
+        
+          
+            
+              
+                
+                
+                Replicate Toggle
+              
+            
+
+            
+              Replicate (What is Replicate?)
+            
+
+          
+
+          
+            
+              
+                
+                
+                Spaces Toggle
+              
+            
+
+            
+              Hugging Face Spaces (What is Spaces?)
+            
+
+          
+
+          
+            
+              
+                
+                
+                Spaces Toggle
+              
+            
+
+            
+              TXYZ.AI (What is TXYZ.AI?)
+            
+
+          
+
+        
+
+        
+
+        
+
+        
+
+      
+
+      
+      Related Papers
+      
+        Recommenders and Search Tools
+
+        
+          
+            
+              
+                
+                
+                Link to Influence Flower
+              
+            
+
+            
+              Influence Flower (What are Influence Flowers?)
+            
+
+          
+
+          
+            
+              
+                
+                
+                Core recommender toggle
+              
+            
+
+            
+              CORE Recommender (What is CORE?)
+            
+
+          
+          
+            
+              
+                
+                
+                IArxiv recommender toggle
+              
+            
+
+            
+              IArxiv Recommender
+              (What is IArxiv?)
+            
+
+          
+
+        
+
+        
+          
+            Author
+
+            Venue
+
+            Institution
+
+            Topic
+
+          
+          
+            
+
+            
+
+            
+
+            
+
+          
+
+        
+
+        
+
+        
+
+      
+
+      
+      
+        About arXivLabs
+      
+      
+        
+          
+            arXivLabs: experimental projects with community collaborators
+
+            arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+
+            Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+
+            Have an idea for a project that will add value for arXiv's community? Learn more about arXivLabs.
+
+          
+
+          
+            
+
+          
+
+        
+
+      
+
+    
+
+  
+    Which authors of this paper are endorsers? |
+    Disable MathJax (What is MathJax?)
+    
+  
+
+  
+
+      
+
+    
+
+  
+    
+      
+        We gratefully acknowledge support from our major funders,
+        member institutions, ,
+        and all contributors.
+      
+
+      
+        About ·
+        Help ·
+        Contact ·
+        Subscribe ·
+        Copyright ·
+        Privacy ·
+        Accessibility ·
+        Operational Status (opens in new tab)
+      
+    
+
+    
+      Major funding support from
+
+      
+        
+           (opens in new tab)
+        
+        
+           (opens in new tab)
+        
+        
+           (opens in new tab)

@@ -1,0 +1,226 @@
+{
+  "repo": "d2l-dive-into-deep-learning-concepts-research",
+  "course_title": "Dive into Deep Learning (2nd Edition, 2026)",
+  "course_url": "https://d2l.ai/",
+  "authors": [
+    "Alexander J. Smola (2nd ed., 2026)",
+    "Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola (1st ed., Cambridge University Press, 2023)"
+  ],
+  "pinned_sources": {
+    "course_tocs": "raw-material/resources/fetched/manifest.json",
+    "course_pdfs": "raw-material/extracted/index.json",
+    "frontier_sources": "raw-material/frontier-sources/manifest.json"
+  },
+  "themes": [
+    {
+      "id": "theme-01",
+      "slug": "gradient-flow-and-inductive-bias",
+      "wave": 1,
+      "title": "Gradient Flow, Residual Connections, Normalization & Inductive Bias",
+      "chapters": ["Ch. 1 Preliminaries", "Ch. 2 Linear Neural Networks for Regression", "Ch. 3 Linear Neural Networks for Classification", "Ch. 4 Multilayer Perceptrons", "Ch. 5 Builders' Guide", "Ch. 6 Convolutional Neural Networks", "Ch. 7 Modern Convolutional Neural Networks"],
+      "fundamental_limit": "feedback_or_delay",
+      "subthemes": [
+        "Automatic differentiation, backprop chains, and vanishing/exploding signal scale",
+        "Residual skip pathways and normalization layers (BatchNorm, LayerNorm, RMSNorm)",
+        "Spatial locality, translation equivariance, and modernized ConvNeXt design spaces"
+      ],
+      "three_lens": {
+        "academia_signal": "Deep linear and nonlinear networks suffer exponential signal shrinkage or blow-up across layers unless initialization, normalization, and identity skip paths preserve unit Jacobian gain.",
+        "industrial_lab_signal": "Modernized residual stacks (Pre-Norm RMSNorm, SwiGLU, ConvNeXt depthwise blocks) converge cleanly at hundreds of layers without delicate learning-rate warmup hacks.",
+        "industry_signal": "In production training, silent numerical drift in low precision (BF16/FP8) and unstable normalization statistics across microbatches cause loss spikes and wasted cluster-hours.",
+        "gap_diagnosis": "Textbook backprop assumes exact floating-point arithmetic and clean IID batches; real deep models survive only when residual paths and normalization bound both forward variance and backward gradient noise."
+      },
+      "cross_repo_bridges": [
+        "cmu-10714-deep-learning-systems-concepts-research",
+        "ammi-geometric-deep-learning-2022"
+      ]
+    },
+    {
+      "id": "theme-02",
+      "slug": "modern-optimization-from-sgd-to-muon",
+      "wave": 1,
+      "title": "Modern Optimization from SGD & AdamW to Matrix-Orthogonalized Muon",
+      "chapters": ["Ch. 9 Optimization Algorithms (9.1-9.10: Landscapes, SGD, Momentum, Adam/AdamW, Muon, Schedules, Batch Size, Scaling Up)"],
+      "fundamental_limit": "boundary_constraint",
+      "subthemes": [
+        "Ill-conditioned loss valleys, momentum averaging, and decoupled weight decay (AdamW)",
+        "Matrix orthogonalization via Newton-Schulz iterations (Muon) and spectral/operator-norm geometry",
+        "Critical batch size, learning-rate schedules, and hyperparameter transfer at scale"
+      ],
+      "three_lens": {
+        "academia_signal": "Steepest descent under non-Euclidean matrix norms (nuclear/spectral duality) explains why orthogonalizing weight-matrix updates equalizes learning across singular directions.",
+        "industrial_lab_signal": "Liu et al. (arXiv:2502.16982) show Muon with weight decay and per-parameter update scaling achieves ~2x compute efficiency over AdamW and trains the 3B/16B Moonlight MoE on 5.7T tokens.",
+        "industry_signal": "Second-order and matrix-preconditioned optimizers fail in production if their state doubles HBM footprint or stalls all-gather communication across distributed shards.",
+        "gap_diagnosis": "Classic SGD/AdamW treats every scalar weight independently; real weight layers are coupled matrices whose singular spectrum dictates stability, yet matrix updates only win when distributed memory and communication overhead stay small."
+      },
+      "frontier_anchors": ["raw-material/frontier-sources/arxiv-2502-16982-muon-scalable.txt"],
+      "cross_repo_bridges": [
+        "stanford-ee364a-convex-optimization-concepts-research",
+        "stanford-cs336-lm-from-scratch-concepts-research"
+      ]
+    },
+    {
+      "id": "theme-03",
+      "slug": "attention-kv-cache-and-transformers",
+      "wave": 1,
+      "title": "Attention Mechanisms, Transformers, KV-Cache Compression & Mixture of Experts",
+      "chapters": ["Ch. 10 Attention Mechanisms and Transformers (10.1-10.7)", "Ch. 11 Transformers at Scale (11.1-11.7: GPT, KV Cache, ViT, Scaling Laws, MoE)"],
+      "fundamental_limit": "waiting_or_movement",
+      "subthemes": [
+        "Scaled dot-product attention, multi-head routing, and positional encoding",
+        "IO-aware tiled attention (FlashAttention-3/4) and KV-cache compression (GQA, MLA)",
+        "Sparse Mixture-of-Experts (MoE) routing and auxiliary-loss-free load balancing"
+      ],
+      "three_lens": {
+        "academia_signal": "Exact attention incurs O(L^2) pairwise scores and linear-in-context KV-cache memory growth, turning long-context autoregressive decoding into a memory-traffic problem.",
+        "industrial_lab_signal": "FlashAttention-3 (arXiv:2407.08608) hits 740 TFLOPs/s FP16 (75% H100) and ~1.2 PFLOPs/s FP8; FlashAttention-4 (arXiv:2603.05451) reaches 1613 TFLOPs/s BF16 on B200; DeepSeek-V3 (arXiv:2412.19437) pairs 671B/37B MoE with Multi-head Latent Attention (MLA) and auxiliary-loss-free balancing in 2.788M H800 hours.",
+        "industry_signal": "Serving long contexts is bounded by moving cached keys/values from HBM to compute cores on every generated token, forcing aggressive KV compression and sparse expert activation.",
+        "gap_diagnosis": "Counting FLOPs alone makes attention look compute-bound; in actual silicon, moving intermediate attention matrices and KV caches across memory tiers dominates latency and cost."
+      },
+      "frontier_anchors": [
+        "raw-material/frontier-sources/arxiv-2407-08608-flashattention3.txt",
+        "raw-material/frontier-sources/arxiv-2603-05451-flashattention4.txt",
+        "raw-material/frontier-sources/arxiv-2412-19437-deepseek-v3.txt"
+      ],
+      "cross_repo_bridges": [
+        "stanford-cs336-lm-from-scratch-concepts-research",
+        "mit-65940-efficient-ai-concepts-research",
+        "berkeley-ee290-scalable-ai-concepts-research"
+      ]
+    },
+    {
+      "id": "theme-04",
+      "slug": "state-space-models-and-hybrid-memory",
+      "wave": 1,
+      "title": "State Space Models, Delta-Rule Matrix Memory & Hybrid Sequence Architectures",
+      "chapters": ["Ch. 8 Recurrent Neural Networks", "Ch. 12 Modern Recurrent and State Space Models (12.1-12.8: Linear Recurrences, Parallel Scans, Selective SSMs, Matrix-State, Delta Rule, Hybrids)"],
+      "fundamental_limit": "information",
+      "subthemes": [
+        "BPTT sequential bottlenecks vs associative parallel scans over linear recurrences",
+        "Selective state-space compression, matrix-valued states, and the Delta Rule overwrite",
+        "Information-theoretic recall limits and hybrid SSM-Attention architectures"
+      ],
+      "three_lens": {
+        "academia_signal": "Jelassi et al. (arXiv:2402.01032) prove a 2-layer Transformer copies exponentially long strings while any fixed-size-state GSSM hits a hard information bottleneck on exact copying and retrieval.",
+        "industrial_lab_signal": "Mamba-3 (arXiv:2603.15569, ICLR 2026) adds complex-valued state updates and MIMO formulation, gaining +1.8 points at 1.5B over Gated DeltaNet and matching Mamba-2 perplexity at half the state size.",
+        "industry_signal": "Pure recurrent models cut decode memory to O(1) per token, but production long-context agents still require hybrid Attention layers whenever verbatim recall or needle-in-a-haystack lookup is needed.",
+        "gap_diagnosis": "Constant-memory recurrences compress history into a fixed-width sketch, saving bandwidth at the direct cost of exact associative memory; hybrid stacks trade a few full-attention layers for lossless lookup."
+      },
+      "frontier_anchors": [
+        "raw-material/frontier-sources/arxiv-2402-01032-transformers-vs-ssm-copying.txt",
+        "raw-material/frontier-sources/arxiv-2603-15569-mamba3.txt"
+      ],
+      "cross_repo_bridges": [
+        "david-mackay-information-theory-concepts-research",
+        "berkeley-ee290-scalable-ai-concepts-research"
+      ]
+    },
+    {
+      "id": "theme-05",
+      "slug": "hardware-roofline-sharding-and-disaggregated-serving",
+      "wave": 2,
+      "title": "GPU Roofline, Distributed State Sharding & Disaggregated Prefill-Decode Serving",
+      "chapters": ["Ch. 13 Computational Performance (13.1-13.8)", "Ch. 22 Systems and Hardware for Language Models (22.1-22.8)"],
+      "fundamental_limit": "waiting_or_movement",
+      "subthemes": [
+        "Arithmetic intensity, GPU memory hierarchy, kernel fusion, and low-precision numerics",
+        "Data parallelism, ZeRO/FSDP training-state sharding, and collective communication overlap",
+        "Compute-bound prefill vs memory-bandwidth-bound decode and disaggregated serving"
+      ],
+      "three_lens": {
+        "academia_signal": "The roofline model separates compute-bound matrix multiplies from bandwidth-bound streaming ops; training and serving workloads sit on opposite sides of the ridge point.",
+        "industrial_lab_signal": "DistServe (arXiv:2401.09670, OSDI 2024) disaggregates prefill and decode onto separate GPU pools, serving up to 7.4x more requests or 12.6x tighter SLOs while meeting >90% of TTFT/TPOT targets.",
+        "industry_signal": "Colocating long-prompt prefills with interactive token decoding causes severe tail-latency jitter; production clusters split prefill/decode pools and must manage inter-node KV transfer bandwidth and power envelopes.",
+        "gap_diagnosis": "Algorithm textbooks treat all FLOPs as equally expensive; in real clusters, un-fused memory reads, straggler collectives, and prefill-decode interference waste most peak silicon throughput."
+      },
+      "frontier_anchors": [
+        "raw-material/frontier-sources/arxiv-2401-09670-distserve.txt",
+        "raw-material/frontier-sources/arxiv-2603-05451-flashattention4.txt"
+      ],
+      "cross_repo_bridges": [
+        "stanford-cs149-parallel-computing-concepts-research",
+        "cmu-10714-deep-learning-systems-concepts-research",
+        "mit-65940-efficient-ai-concepts-research"
+      ]
+    },
+    {
+      "id": "theme-06",
+      "slug": "reinforcement-learning-and-kl-regularized-alignment",
+      "wave": 2,
+      "title": "Reinforcement Learning, Policy Gradients, Trust Regions & KL-Regularized Sequence Optimization",
+      "chapters": ["Ch. 14 Reinforcement Learning Foundations (14.1-14.9)", "Ch. 15 Deep Reinforcement Learning (15.1-15.8: Actor-Critic, PPO, KL-Regularized Policy Optimization, RL for Sequence Generation)"],
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "subthemes": [
+        "MDPs, Bellman backups, variance reduction via baselines, and actor-critic credit assignment",
+        "Trust-region clipping (PPO) and KL-regularized policy updates against a reference policy",
+        "RL for sequence generation: verifiable rewards vs learned proxy reward hacking"
+      ],
+      "three_lens": {
+        "academia_signal": "Policy gradient updates have high variance and non-stationary data distributions; without trust regions or KL penalties, aggressive steps collapse policy entropy or exploit imperfect reward models.",
+        "industrial_lab_signal": "Modern reasoning and alignment pipelines (e.g. DeepSeek-V3 post-training, RLHF/RLVR) apply KL-regularized policy optimization directly over token sequences using verifiable outcomes alongside preference models.",
+        "industry_signal": "When production teams optimize an imperfect proxy reward without strict KL anchoring or verifiable checks, models game verbosity, formatting, or sycophancy while real task reliability degrades.",
+        "gap_diagnosis": "Textbook RL assumes a true environment reward; real-world post-training relies on imperfect proxy scores where over-optimization increases proxy reward while degrading true user utility."
+      },
+      "frontier_anchors": [
+        "raw-material/frontier-sources/arxiv-2412-19437-deepseek-v3.txt"
+      ],
+      "cross_repo_bridges": [
+        "rl-first-principles",
+        "stanford-cs329h-human-preferences-concepts-research",
+        "stanford-cs329a-self-improving-ai-agents-concepts-research"
+      ]
+    },
+    {
+      "id": "theme-07",
+      "slug": "diffusion-flow-matching-and-generative-transport",
+      "wave": 2,
+      "title": "Score-Based Diffusion, Flow Matching & Few-Step Generative Sampling",
+      "chapters": ["Ch. 16 Generative Adversarial Networks (16.1-16.7)", "Ch. 17 Diffusion and Flow Matching (17.1-17.9: Denoising & Score, Gaussian Paths, Sampling by Integration, Latent Diffusion & Transformers, Few-Step Generation, Discrete Diffusion)"],
+      "fundamental_limit": "sample_support",
+      "subthemes": [
+        "Adversarial min-max instability vs stable denoising score matching along Gaussian paths",
+        "Probability-flow ODEs, straight-path flow matching, and numerical integration step budgets",
+        "Latent Diffusion Transformers (DiT), distillation for few-step generation, and discrete diffusion"
+      ],
+      "three_lens": {
+        "academia_signal": "Estimating the data score fails where data density is near zero (off-manifold support gaps); adding graded noise bridges empty space so denoising learns a smooth vector field back to the data manifold.",
+        "industrial_lab_signal": "Latent Diffusion Transformers (DiT) and straight-line Flow Matching unify image, video, and discrete generation, while consistency/distillation methods collapse 50-100 solver steps down to 1-4 steps.",
+        "industry_signal": "Iterative denoising trades quality directly against inference latency and GPU cost; production media services must balance step count, classifier-free guidance overhead, and latent autoencoder artifacts.",
+        "gap_diagnosis": "GANs sample in one step but suffer mode collapse and brittle min-max games; diffusion/flow models stabilize training via multi-noise support bridging, shifting the hard cost to multi-step ODE/SDE integration at serve time."
+      },
+      "cross_repo_bridges": [
+        "mit-6s184-flow-matching-diffusion-concepts-research",
+        "upenn-cis6280-world-models-concepts-research"
+      ]
+    },
+    {
+      "id": "theme-08",
+      "slug": "data-curation-inference-aware-scaling-and-contamination-free-eval",
+      "wave": 2,
+      "title": "Pretraining Data Curation, Inference-Aware Scaling Laws, RAG & Contamination-Free Evaluation",
+      "chapters": ["Ch. 18 Working with Pretrained Language Models (18.1-18.7)", "Ch. 19 Embeddings and Retrieval-Augmented Generation (19.1-19.6)", "Ch. 20 Pretraining Data (20.1-20.6)", "Ch. 21 Pretraining Language Models (21.1-21.6)"],
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "subthemes": [
+        "Web extraction, quality filtering, deduplication, decontamination, and data mixtures",
+        "Beyond Chinchilla: inference-aware and test-time-aware overtraining budgets",
+        "Retrieval-Augmented Generation failure modes and contamination-free dynamic evaluation"
+      ],
+      "three_lens": {
+        "academia_signal": "Sardana et al. (arXiv:2401.00448) and Roberts et al. (arXiv:2604.01411, T^2 scaling) show that once serving demand or test-time sampling (pass@k) enters the compute budget, optimal pretraining shifts sharply toward smaller, heavily overtrained models.",
+        "industrial_lab_signal": "Frontier runs (e.g., DeepSeek-V3 on 14.8T curated tokens, Moonlight on 5.7T tokens) invest heavily in deduplication, synthetic rephrasing, and long-context mid-training well past Chinchilla's 20 tokens/parameter rule.",
+        "industry_signal": "LiveCodeBench (arXiv:2403.07974, 400 timestamped contest problems) proves static benchmarks (HumanEval, MBPP) suffer severe contamination and overfitting, while production RAG pipelines fail silently on retrieval misses and judge bias.",
+        "gap_diagnosis": "Optimizing static test accuracy or training-only FLOPs creates a proxy gap: contaminated benchmarks hide memorization, and Chinchilla-optimal models are too large and expensive to serve or sample at test time."
+      },
+      "frontier_anchors": [
+        "raw-material/frontier-sources/arxiv-2401-00448-beyond-chinchilla.txt",
+        "raw-material/frontier-sources/arxiv-2604-01411-test-time-overtraining.txt",
+        "raw-material/frontier-sources/arxiv-2403-07974-livecodebench.txt"
+      ],
+      "cross_repo_bridges": [
+        "stanford-cs336-lm-from-scratch-concepts-research",
+        "cmu-mlip-ai-engineering-concepts-research",
+        "berkeley-ee290-scalable-ai-concepts-research"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,655 @@
+# Mamba-3: Improved Sequence Modeling using State Space Principles
+# Lens: academia
+# Source URL: https://arxiv.org/abs/2603.15569
+# Raw-HTML-SHA256: aed44f3c1413d5f8bfd7fd630d39c5cdec5572f6b9927050215e32b5289ad857
+
+[2603.15569] Mamba-3: Improved Sequence Modeling using State Space Principles
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+      
+  
+  
+  
+  
+
+    Skip to main content
+  
+  
+  
+
+  
+
+  
+    
+  
+
+  
+    
+      
+      
+      
+    
+  
+
+  
+      
+        
+        
+      
+      Search
+    
+    Submit
+    Donate
+    
+      Log in
+  
+
+  
+    
+      Search arXiv
+      
+      
+      
+    
+    
+      Press Enter to search · Advanced search
+    
+
+  
+
+    
+      
+
+  
+    
+      Computer Science > Machine Learning
+
+    
+
+    
+      arXiv:2603.15569 (cs)
+    
+
+  
+    
+  [Submitted on 16 Mar 2026]
+
+    Title:Mamba-3: Improved Sequence Modeling using State Space Principles
+
+    Authors:Aakash Lahoti, Kevin Y. Li, Berlin Chen, Caitlin Wang, Aviv Bick, J. Zico Kolter, Tri Dao, Albert Gu
+            View a PDF of the paper titled Mamba-3: Improved Sequence Modeling using State Space Principles, by Aakash Lahoti and 7 other authors
+
+    View PDF
+    HTML (experimental)
+
+    
+            Abstract:Scaling inference-time compute has emerged as an important driver of LLM performance, making inference efficiency a central focus of model design alongside model quality. While the current Transformer-based models deliver strong model quality, their quadratic compute and linear memory make inference expensive. This has spurred the development of sub-quadratic models with reduced linear compute and constant memory requirements. However, many recent linear models trade off model quality and capability for algorithmic efficiency, failing on tasks such as state tracking. Moreover, their theoretically linear inference remains hardware-inefficient in practice. Guided by an inference-first perspective, we introduce three core methodological improvements inspired by the state space model (SSM) viewpoint of linear models. We combine: (1) a more expressive recurrence derived from SSM discretization, (2) a complex-valued state update rule that enables richer state tracking, and (3) a multi-input, multi-output (MIMO) formulation for better model performance without increasing decode latency. Together with architectural refinements, our Mamba-3 model achieves significant gains across retrieval, state-tracking, and downstream language modeling tasks. At the 1.5B scale, Mamba-3 improves average downstream accuracy by 0.6 percentage points compared to the next best model (Gated DeltaNet), with Mamba-3's MIMO variant further improving accuracy by another 1.2 points for a total 1.8 point gain. Across state-size experiments, Mamba-3 achieves comparable perplexity to Mamba-2 despite using half of its predecessor's state size. Our evaluations demonstrate Mamba-3's ability to advance the performance-efficiency Pareto frontier.
+    
+
+    
+    
+              
+          Comments:
+          ICLR 2026
+        
+
+          Subjects:
+          
+            Machine Learning (cs.LG)
+        
+
+          Cite as:
+          arXiv:2603.15569 [cs.LG]
+        
+
+        
+           
+          (or 
+              arXiv:2603.15569v1 [cs.LG] for this version)
+          
+        
+
+        
+           
+                        https://doi.org/10.48550/arXiv.2603.15569
+              
+                
+                Focus to learn more
+              
+              
+              
+                                  arXiv-issued DOI via DataCite
+
+            
+
+          
+        
+
+    
+
+  
+
+    
+      Submission history
+ From: Kevin Li [view email]          [v1]
+        Mon, 16 Mar 2026 17:30:08 UTC (247 KB)
+
+  
+
+  
+    
+      
+      Full-text links:
+      Access Paper:
+
+      
+  
+View a PDF of the paper titled Mamba-3: Improved Sequence Modeling using State Space Principles, by Aakash Lahoti and 7 other authors
+View PDF
+HTML (experimental)
+TeX Source
+ 
+
+      
+          
+          view license
+        
+
+    
+
+        
+    Current browse context:
+
+  cs.LG
+
+  
+
+      < prev
+    
+      |      
+      next >
+    
+  
+
+    new
+     | 
+    recent
+     | 2026-03
+  
+
+    Change to browse by:
+    
+        cs
+    
+
+  
+
+    
+
+      
+        References & Citations
+
+        
+          NASA ADS
+Google Scholar
+
+          Semantic Scholar
+
+        
+        
+
+      
+
+    export BibTeX citation
+    Loading...
+
+    
+        
+            BibTeX formatted citation
+
+            ×
+        
+
+        
+            loading...
+        
+
+        
+            Data provided by: 
+            
+        
+
+    
+
+  Bookmark
+
+    
+  
+  
+    
+  
+
+  
+
+  
+
+  
+    Bibliographic Tools
+    
+      Bibliographic and Citation Tools
+
+      
+        
+          
+            
+              
+              
+              Bibliographic Explorer Toggle
+            
+          
+
+          
+            Bibliographic Explorer (What is the Explorer?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              Connected Papers Toggle
+            
+          
+
+          
+            Connected Papers (What is Connected Papers?)
+          
+
+        
+
+          
+            
+              
+              
+              Litmaps Toggle
+            
+          
+
+          
+            Litmaps (What is Litmaps?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              scite.ai Toggle
+            
+          
+
+          
+            scite Smart Citations (What are Smart Citations?)
+          
+
+        
+
+      
+
+        
+
+        
+
+        
+
+        
+
+    
+
+    
+    Code, Data, Media
+    
+      Code, Data and Media Associated with this Article
+
+      
+        
+          
+            
+              
+              
+              alphaXiv Toggle
+            
+          
+
+          
+            alphaXiv (What is alphaXiv?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              Links to Code Toggle
+            
+          
+
+          
+            CatalyzeX Code Finder for Papers (What is CatalyzeX?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              DagsHub Toggle
+            
+          
+
+          
+            DagsHub (What is DagsHub?)
+          
+
+        
+
+  
+        
+          
+            
+              
+              
+              GotitPub Toggle
+            
+          
+
+          
+            Gotit.pub (What is GotitPub?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              Huggingface Toggle
+            
+          
+
+          
+            Hugging Face (What is Huggingface?)
+          
+
+        
+
+        
+          
+            
+              
+              
+              ScienceCast Toggle
+            
+          
+
+          
+            ScienceCast (What is ScienceCast?)
+          
+
+        
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+    
+
+      
+      Demos
+      
+        Demos
+
+        
+          
+            
+              
+                
+                
+                Replicate Toggle
+              
+            
+
+            
+              Replicate (What is Replicate?)
+            
+
+          
+
+          
+            
+              
+                
+                
+                Spaces Toggle
+              
+            
+
+            
+              Hugging Face Spaces (What is Spaces?)
+            
+
+          
+
+          
+            
+              
+                
+                
+                Spaces Toggle
+              
+            
+
+            
+              TXYZ.AI (What is TXYZ.AI?)
+            
+
+          
+
+        
+
+        
+
+        
+
+        
+
+      
+
+      
+      Related Papers
+      
+        Recommenders and Search Tools
+
+        
+          
+            
+              
+                
+                
+                Link to Influence Flower
+              
+            
+
+            
+              Influence Flower (What are Influence Flowers?)
+            
+
+          
+
+          
+            
+              
+                
+                
+                Core recommender toggle
+              
+            
+
+            
+              CORE Recommender (What is CORE?)
+            
+
+          
+          
+            
+              
+                
+                
+                IArxiv recommender toggle
+              
+            
+
+            
+              IArxiv Recommender
+              (What is IArxiv?)
+            
+
+          
+
+        
+
+        
+          
+            Author
+
+            Venue
+
+            Institution
+
+            Topic
+
+          
+          
+            
+
+            
+
+            
+
+            
+
+          
+
+        
+
+        
+
+        
+
+      
+
+      
+      
+        About arXivLabs
+      
+      
+        
+          
+            arXivLabs: experimental projects with community collaborators
+
+            arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+
+            Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+
+            Have an idea for a project that will add value for arXiv's community? Learn more about arXivLabs.
+
+          
+
+          
+            
+
+          
+
+        
+
+      
+
+    
+
+  
+    Which authors of this paper are endorsers? |
+    Disable MathJax (What is MathJax?)
+    
+  
+
+  
+
+      
+
+    
+
+  
+    
+      
+        We gratefully acknowledge support from
+        our major funders,
+        member institutions, ,
+        and all contributors.
+      
+
+      
+        About
+        ·
+        Help
+        ·
+        Contact
+        ·
+        Subscribe
+        ·
+        Copyright
+        ·
+        Privacy
+        ·
+        Accessibility
+        ·
+        Operational Status (opens in new tab)
+      
+    
+
+    
+      Major funding support from

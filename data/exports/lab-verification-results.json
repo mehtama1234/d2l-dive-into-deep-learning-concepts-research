@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-01T21:22:07+00:00",
+  "lab_count": 4,
+  "labs": [
+    {
+      "lab_id": "lab01_gradient_flow",
+      "topic": "Gradient Flow, Residual Connections, Normalization & Inductive Bias",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "depth_layers": 30,
+        "plain_gain_0.85_grad_norm": 0.007631,
+        "plain_gain_1.15_grad_norm": 66.212,
+        "plain_explode_to_vanish_ratio": 8677.0,
+        "scaled_residual_grad_norm": 2.9327
+      },
+      "takeaway": "Across 30 layers, a 15% per-layer gain error collapses plain backprop to 0.0076 or explodes it to 66.2 (an ~8,680x spread), whereas an identity skip path with 1/sqrt(L) branch scaling keeps backward signal gain near 3.0."
+    },
+    {
+      "lab_id": "lab02_muon_vs_adamw",
+      "topic": "Modern Optimization from SGD & AdamW to Matrix-Orthogonalized Muon",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "steps": 120,
+        "condition_number_hessian": 10000,
+        "sgd_param_error": 1.4153,
+        "adamw_param_error": 2.8107,
+        "muon_param_error": 1.0098,
+        "sgd_final_loss": 0.15224,
+        "adamw_final_loss": 0.04377,
+        "muon_final_loss": 0.0082
+      },
+      "takeaway": "On a rotated ill-conditioned matrix task (Hessian condition number 10,000), orthogonalizing momentum via Newton-Schulz (Muon) equalizes progress across coupled singular modes, cutting parameter error well below both SGD and diagonal AdamW."
+    },
+    {
+      "lab_id": "lab03_kv_cache_bandwidth",
+      "topic": "Attention Mechanisms, Transformers, KV-Cache Compression & Mixture of Experts",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "context_tokens": 16384,
+        "mha_kv_cache_gb": 34.36,
+        "gqa_kv_cache_gb": 4.295,
+        "mla_kv_cache_gb": 1.208,
+        "mha_to_mla_compression_x": 28.44,
+        "mha_kv_only_max_tok_s": 97.5,
+        "gqa_kv_only_max_tok_s": 780.0,
+        "mla_kv_only_max_tok_s": 2773.3
+      },
+      "takeaway": "At 16K context across 64 layers, standard MHA moves 34.36 GB of KV cache per decoded token (capping speed near 97 tok/s even ignoring weights); GQA cuts this 8x, and MLA cuts KV traffic ~28.4x to 1.21 GB/token."
+    },
+    {
+      "lab_id": "lab04_ssm_capacity",
+      "topic": "State Space Models, Delta-Rule Matrix Memory & Hybrid Sequence Architectures",
+      "fundamental_limit": "information",
+      "metrics": {
+        "state_dim_d": 16,
+        "recall_cos_n8_additive": 0.8628,
+        "recall_cos_n8_delta_rule": 0.8823,
+        "recall_cos_n16_delta_rule": 0.7123,
+        "recall_cos_n64_additive": 0.4627,
+        "recall_cos_n64_delta_rule": 0.269,
+        "recall_cos_n64_exact_attention": 1.0
+      },
+      "takeaway": "Below state capacity (N=8 < d=16), Delta-Rule erasure lifts recall cosine similarity above additive superposition; once stored facts exceed state dimension (N=64 >> d=16), both fixed-size states degrade sharply while exact attention lookup stays at 1.0."
+    }
+  ]
+}

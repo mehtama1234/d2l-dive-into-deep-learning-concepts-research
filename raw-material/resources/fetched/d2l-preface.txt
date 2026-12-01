@@ -1,0 +1,553 @@
+# Source: https://d2l.ai/chapter_preface/index.html
+# Raw-HTML-SHA256: c6c0ece8e677f716f88368a3ebb900e2ee039914d53e165344cdf6f7fb953871
+
+Preface – Dive into Deep Learning
+Dive into Deep Learning
+Slides
+Courses
+GitHub
+Discuss
+PDF
+PyTorch
+JAX
+TensorFlow
+MXNet
+Parts (PyTorch)
+Basics
+Advanced
+Language Models
+Mathematics for Deep Learning
+Notebooks
+PyTorch
+JAX
+TensorFlow
+MXNet
+en · English
+zh · 中文
+pt · Português
+tr · Türkçe
+vi · Tiếng Việt
+ko · 한국어
+ja · 日本語
+en · English (old)
+Preface
+index.html
+Preface
+Installation
+Notation
+Introduction
+Basics
+1  Preliminaries
+1.1  Data Manipulation
+1.2  Data Preprocessing
+1.3  Linear Algebra
+1.4  Calculus
+1.5  Automatic Differentiation
+1.6  Probability and Statistics
+2  Linear Regression
+2.1  Linear Regression
+2.2  Synthetic Data
+2.3  Linear Regression Implementation from Scratch
+2.4  Object-Oriented Design for Implementation
+2.5  Concise Implementation of Linear Regression
+2.6  Generalization
+2.7  Weight Decay
+3  Linear Classification
+3.1  Softmax Regression
+3.2  Image Classification Data
+3.3  Softmax Regression Implementation
+3.4  Measuring Classifiers
+3.5  Generalization in Classification
+3.6  Environment and Distribution Shift
+4  Multilayer Perceptrons
+4.1  Multilayer Perceptrons
+4.2  Implementation
+4.3  Backpropagation
+4.4  Numerical Stability and Initialization
+4.5  Generalization in Deep Learning
+4.6  Dropout
+4.7  Predicting House Prices on Kaggle
+5  Computation
+5.1  Modules and Model Construction
+5.2  Parameters, State, and Memory
+5.3  Initialization
+5.4  Custom Layers and Functions
+5.5  Numerical Formats
+5.6  Saving, Loading, and Pretrained Weights
+5.7  GPUs, Devices, and Memory
+5.8  Reproducibility and Inspection
+6  Convolutional Neural Networks
+6.1  From Fully Connected Layers to Convolutions
+6.2  Convolutions for Images
+6.3  Padding, Stride, and Dilation
+6.4  Multiple Input and Multiple Output Channels
+6.5  Pooling
+6.6  LeNet
+7  Modern Convolutional Neural Networks
+7.1  AlexNet and Learned Image Representations
+7.2  Blocks, Bottlenecks, and Branches: VGG, NiN, GoogLeNet
+7.3  Normalization Layers
+7.4  Residual Networks
+7.5  Efficient Convnets
+7.6  Modern Training Recipes for Convnets
+7.7  ConvNeXt: Modernizing a ResNet Step by Step
+7.8  Convolutional Network Design Spaces
+8  Sequence Models
+8.1  Working with Sequences
+8.2  From Text to Tokens
+8.3  Language Models
+8.4  Recurrent Neural Networks
+8.5  Backpropagation Through Time
+8.6  Decoding and Generation
+Advanced
+9  Optimization Algorithms
+9.1  Landscapes and Gradient Descent
+9.2  Stochastic and Minibatch Gradient Descent
+9.3  Two Test Models
+9.4  Momentum
+9.5  Adam and AdamW
+9.6  Muon
+9.7  Schedules
+9.8  Batch Size
+9.9  Scaling Up
+9.10  Practice
+9.11  Further Reading
+10  Attention
+10.1  Queries, Keys, and Values
+10.2  Attention Scoring and Masking
+10.3  Self-Attention and Multiple Heads
+10.4  Positional Information
+10.5  The Cost of Attention
+10.6  Windowed and Linear Attention
+10.7  Attention Circuits
+10.8  Further Reading
+11  Transformers
+11.1  The Transformer Block
+11.2  Decoder-Only Language Models (GPT)
+11.3  The KV Cache and Cache Reduction
+11.4  Encoders, Decoders, and Cross-Attention
+11.5  Vision Transformer (ViT)
+11.6  Scaling Laws
+11.7  Mixture of Experts (MoE)
+11.8  Further Reading
+12  State Space Models
+12.1  Gated Recurrent Networks
+12.2  Sequence-to-Sequence Learning
+12.3  Linear Recurrences and Parallel Scans
+12.4  State Space Models
+12.5  Selective State Space Models
+12.6  Matrix-State Recurrences
+12.7  The Delta Rule
+12.8  Hybrid Architectures
+12.9  Further Reading
+13  Computational Performance
+13.1  The Performance Model
+13.2  Hardware
+13.3  Computation Graphs and Compilation
+13.4  Memory and Precision
+13.5  Multi-GPU from First Principles
+13.6  Data Parallelism in Practice
+13.7  Sharding the Training State
+13.8  Case Study: Optimizing a Transformer
+13.9  Further Reading
+14  Reinforcement Learning
+14.1  Markov Decision Processes
+14.2  Dynamic Programming
+14.3  Temporal-Difference Learning
+14.4  Exploration
+14.5  Learning from Demonstrations
+14.6  Optimal Control, LQR, and Model Predictive Control
+14.7  Policy Gradient
+14.8  Baselines and Variance Reduction
+14.9  Function Approximation in Reinforcement Learning
+15  Deep Reinforcement Learning
+15.1  Actor-Critic Methods and Multi-Step Returns
+15.2  Trust Regions and Proximal Policy Optimization
+15.3  KL-Regularized Policy Optimization
+15.4  Deep Q-Networks
+15.5  Soft Actor-Critic
+15.6  Learned Models and Planning
+15.7  Offline Reinforcement Learning
+15.8  Reinforcement Learning for Sequence Generation
+15.9  Further Reading
+16  Generative Adversarial Networks
+16.1  Generative Adversarial Networks
+16.2  Adversarial Objectives and Divergences
+16.3  Relativistic Objectives
+16.4  Gradient Penalties and Convergence
+16.5  Adversarial Image Generation
+16.6  Conditional Generation
+16.7  Adversarial Losses Beyond GANs
+16.8  Further Reading
+17  Diffusion Models
+17.1  Denoising and the Score
+17.2  Gaussian Paths: Diffusion and Flow Matching
+17.3  Sampling by Integration
+17.4  Diffusion for Images
+17.5  Samplers, Inversion and Editing
+17.6  Likelihood, Weighting and the Design Space
+17.7  Latent Diffusion and Transformers
+17.8  Few-Step Generation
+17.9  Discrete Diffusion
+17.10  Further Reading
+Language Models
+18  Working with Pretrained Language Models
+18.1  Pretrained Models with Hugging Face
+18.2  A Released Checkpoint in the Book’s Own Code
+18.3  Prompting and In-Context Learning
+18.4  Scoring Language Models
+18.5  Evaluation Suites, Judges and Error Bars
+18.6  Interpretability
+18.7  Models behind an API
+19  Encoders, Embeddings and Retrieval
+19.1  Word Embeddings
+19.2  Pretrained Encoders
+19.3  Text Embeddings from Contrastive Training
+19.4  Sparse, Dense and Approximate Retrieval
+19.5  Retrieval-Augmented Generation
+19.6  Failures and Fixes in Retrieval-Augmented Generation
+19.7  Further Reading
+20  Data for Language Models
+20.1  Document Extraction from Web Crawls
+20.2  Quality Filtering
+20.3  Deduplication and Decontamination
+20.4  Data Mixtures
+20.5  Synthetic and Rephrased Data
+20.6  Tokenizers at Scale
+21  Pretraining
+21.1  The Pretraining Data Path
+21.2  The Reference Pretraining Run
+21.3  Low-Precision Training
+21.4  Continued Pretraining and Mid-Training
+21.5  Long-Context Training
+21.6  Training Budgets beyond the Compute Optimum
+22  Hardware for Training and Inference
+22.1  Accelerator Design
+22.2  Kernels, Tiles and Fusion
+22.3  Training, Prefill and Decode Workloads
+22.4  Memory and Storage Tiers
+22.5  Data Paths inside a Server
+22.6  Scale-Up Domains and Scale-Out Networks
+22.7  Collective Communication at Scale
+22.8  Energy, Power and Cost
+23  Parallelism Beyond One Node
+23.1  Multi-Node Jobs and Hang Diagnosis
+23.2  Sharded Data Parallelism at Scale
+23.3  Tensor and Sequence Parallelism
+23.4  Pipeline Parallelism
+23.5  Context Parallelism
+23.6  Expert Parallelism
+23.7  Composed Parallelism and Topology
+23.8  Profiling and Performance Debugging of Distributed Runs
+23.9  Checkpoints at Scale
+23.10  Failures, Elasticity and Goodput
+24  Fine-Tuning
+24.1  Full Fine-Tuning
+24.2  Supervised Instruction Tuning
+24.3  Instruction Data
+24.4  Low-Rank Adaptation
+24.5  Quantized Fine-Tuning
+24.6  Fine-Tuning at Scale and Toolchains
+24.7  Merging and Retaining Capabilities
+25  Preference Optimization and Reinforcement Learning
+25.1  Reward Models
+25.2  RLHF with PPO at Language-Model Scale
+25.3  Direct Preference Optimization and Its Variants
+25.4  RL with Verifiable Rewards
+25.5  RL Training Systems
+25.6  Reward Overoptimization
+25.7  Safety Evaluation and Red-Teaming
+25.8  Further Reading
+26  Distillation and Reasoning
+26.1  Knowledge Distillation
+26.2  On-Policy Distillation
+26.3  Training Reasoning Models
+26.4  Verifiers and Process Supervision
+26.5  Parallel Test-Time Compute
+26.6  Sequential and Adaptive Test-Time Compute
+27  Agents and Tool Use
+27.1  Tool Calling
+27.2  Structured Outputs and Constrained Decoding
+27.3  Agent Loops and Harnesses
+27.4  Training Agents with Reinforcement Learning
+27.5  Evaluating and Securing Agents
+28  Model Compression
+28.1  Quantization for Inference
+28.2  Activation Outliers and Equivalent Rescaling
+28.3  Reconstruction-Based Quantization
+28.4  Rotations and Incoherence
+28.5  Quantization-Aware Training and Native Low-Bit Formats
+28.6  Pruning and Sparsity
+28.7  Further Reading
+29  Efficient Inference
+29.1  A Fast Decoder on One GPU
+29.2  Decode Attention Kernels
+29.3  Deterministic and Batch-Invariant Inference
+29.4  Speculative Decoding
+29.5  Drafters and Multi-Token Prediction
+29.6  KV-Cache Quantization
+29.7  KV-Cache Eviction and Selective Reading
+29.8  Inference on CPUs and Devices
+30  Serving Systems
+30.1  Workloads and Service Objectives
+30.2  Continuous Batching and Chunked Prefill
+30.3  Paged KV Memory
+30.4  Prefix Caching and Shared-Prefix Workloads
+30.5  Scheduling under Overload
+30.6  KV-Cache Offload, Stores and Prefix-Aware Routing
+30.7  Tensor and Expert Parallelism for Serving
+30.8  Prefill and Decode Disaggregation
+30.9  Serving Many Adapters
+31  Advanced Architectures
+31.1  Architecture Configurations
+31.2  Mixture-of-Experts Design at Scale
+31.3  Latent Attention and Cross-Layer KV Sharing
+31.4  Softmax Attention Refinements
+31.5  Learned Sparse Attention
+31.6  Hybrid Models at Scale
+31.7  The Residual Stream across Depth
+31.8  Further Reading
+Image Models
+32  Computer Vision
+32.1  Image Augmentation
+32.2  Fine-Tuning
+32.3  Object Detection and Bounding Boxes
+32.4  Anchor Boxes
+32.5  Multiscale Object Detection
+32.6  The Object Detection Dataset
+32.7  Single Shot Multibox Detection
+32.8  Region-based CNNs (R-CNNs)
+32.9  Semantic Segmentation and the Dataset
+32.10  Transposed Convolution
+32.11  Fully Convolutional Networks
+32.12  Neural Style Transfer
+32.13  Image Classification (CIFAR-10) on Kaggle
+32.14  Dog Breed Identification (ImageNet Dogs) on Kaggle
+Mathematics for Deep Learning
+33  Linear Algebra
+33.1  Vectors, Angles, and Projections
+33.2  Matrices as Linear Maps
+33.3  Eigendecompositions
+33.4  Spectra in Practice
+33.5  Singular Value Decomposition and Low-Rank Approximation
+33.6  Further Reading
+34  Calculus and Automatic Differentiation
+34.1  Single Variable Calculus
+34.2  Multivariable Calculus
+34.3  The Chain Rule on Computational Graphs
+34.4  Matrix Calculus
+34.5  Automatic Differentiation
+34.6  Integral Calculus
+34.7  Expectations and Their Gradients
+34.8  Further Reading
+35  Optimization
+35.1  Gradient Descent and Curvature
+35.2  Curvature Methods: Newton, Quasi-Newton, and Trust Regions
+35.3  Convexity
+35.4  Stochastic Gradient Methods
+35.5  Adaptive Methods
+35.6  Constrained Optimization
+35.7  Duality
+35.8  Numerical Stability and Conditioning
+35.9  Further Reading
+36  Probability and Statistical Learning
+36.1  Random Variables
+36.2  Joint Distributions and Transformations
+36.3  Distributions
+36.4  The Exponential Family
+36.5  Statistics
+36.6  Maximum Likelihood
+36.7  Latent Variables, EM, and the ELBO
+36.8  Bayesian Computation
+36.9  Concentration Inequalities
+36.10  Uniform Convergence and Generalization
+36.11  Naive Bayes
+36.12  Further Reading
+37  Information Theory and Divergences
+37.1  Entropy, Cross-Entropy, and KL Divergence
+37.2  Codes, Compression, and Perplexity
+37.3  f-Divergences
+37.4  Test Functions and Transport
+37.5  Score-Based Comparisons
+37.6  Mutual Information
+37.7  Estimating Mutual Information
+37.8  Further Reading
+38  Dynamics: Differential Equations and Generative Flows
+38.1  Ordinary Differential Equations
+38.2  Numerical Solvers
+38.3  Neural ODEs, Adjoints, and Continuous Flows
+38.4  Stochastic Differential Equations
+38.5  The Fokker–Planck Equation and Probability Flow
+38.6  Score Matching and Diffusion Models
+38.7  Flow Matching and Optimal Transport
+38.8  Further Reading
+Tools for Deep Learning
+39  Tools for Deep Learning
+39.1  Notebooks
+39.2  Colab and Kaggle
+39.3  Cloud Computing
+39.4  Hardware
+39.5  Ecosystem
+39.6  Distributed Model Training
+39.7  Model Serving
+39.8  Contributor Guide
+39.9  Utility Functions and Classes
+39.10  The d2l API Reference
+Attic
+40  Gaussian Processes
+40.1  Introduction to Gaussian Processes
+40.2  Gaussian Process Priors
+40.3  Gaussian Process Inference
+41  Hyperparameter Optimization
+41.1  What Is Hyperparameter Optimization?
+41.2  Hyperparameter Optimization API
+41.3  Asynchronous Random Search
+41.4  Multi-Fidelity Hyperparameter Optimization
+41.5  Asynchronous Successive Halving
+42  Recommender Systems
+42.1  Overview of Recommender Systems
+42.2  The MovieLens Dataset
+42.3  Matrix Factorization
+42.4  AutoRec: Rating Prediction with Autoencoders
+42.5  Personalized Ranking for Recommender Systems
+42.6  Neural Collaborative Filtering for Personalized Ranking
+42.7  Sequence-Aware Recommender Systems
+42.8  Feature-Rich Recommender Systems
+42.9  Factorization Machines
+42.10  Deep Factorization Machines
+References
+Table of contents
+Preface to the Second Edition
+Preface to the First Edition
+About This Book
+One Medium Combining Code, Math, and HTML
+Learning by Doing
+Content and Structure
+Code
+Target Audience
+Notebooks, Website, GitHub, and Forum
+Acknowledgments
+Second Edition Contributors
+Preface
+Preface to the Second Edition
+Looking back, the first edition feels like it was written in a different world. Text, images, and code were produced by hand, style guides were zealously enforced by coauthors, and the addition of a new framework required the talented hands of experts, in this case Anirudh Dagar (PyTorch and JAX) and Yuan Tang (TensorFlow). As the book grew beyond 1,000 pages and attracted hundreds of GitHub issues, PRs, and Discourse comments, keeping it all up to date became a full-time job. Consequently, when all of the authors moved on to different places, the book sat there for half a decade. Many of its premises, such as accessible code, teaching by example, and the notebook-based format, have stood the test of time. They are as fresh as they were in 2020. Approximately half of its content has aged well, while other parts have since been superseded by much more exciting problems, techniques, and applications. Very little of the code, beyond the D2L library format, survived particularly well, since we have seen tremendous progress in hardware and the associated software tooling.
+Two things happened in 2026 that compelled me to pick up this project again and see whether D2L could be “refurbished”. First, I received a request from a Greek publisher asking whether I would consent to the book being translated and printed in Greek. This told me that, even five years after we last improved it, the book still had value to the point of someone wanting to print a genuinely new copy. Second, as we have all seen with the rapid progress of agentic AI, the tools from Anthropic, OpenAI, and Google have made it dramatically easier to perform broad updates and repairs that would have been unaffordable previously. They allowed me to bring the code up to date relative to modern frameworks, incorporate the GitHub issues and PRs that were pending, review the bug reports and comments in the Discourse threads, and check and fix the consistency of the code, language, experiments, and math. The publishing stack was modernized as well: the book now uses Quarto and uv, and the discussion fora are hosted on Discourse’s own servers. Having agents also allowed me to ensure that all frameworks perform similarly on the same problems, i.e., no more performance regressions due to poorly used JIT compilation, differences in initialization, optimization schedules, or the use of “magic” random seeds. This is a luxury we could not have afforded before, yet I believe that it significantly improves the teaching quality, as it demonstrates best practices for each framework throughout.
+Alongside these infrastructure updates, the content itself has evolved substantially. At over 3,000 pages as a PDF, the book has outgrown a single volume and is now organized into modular parts. Basics develops the core foundations of deep learning and is designed as a self-contained companion for an introductory course. Advanced takes you close to the current state of the art in many areas, including optimization, state space models, transformers, reinforcement learning, GANs, and diffusion models, without going into too much depth in any one of them. Going into depth would be impossible, given the information explosion in each of these fields. Mathematics for Deep Learning has grown significantly to cover more about diffusion and flows, information theory, and optimization. It could serve well as a textbook for an introductory math course in this field, and it helps cover the necessary background that is often taken for granted when reading papers (or some of the chapters of this book). I am grateful to Rasool Fakoor for contributing the reinforcement learning and diffusion chapters.
+A lot of work remains to be done. The Language Models part is still unwritten, and the book does not yet cover modern computer vision (the Image Models part is carried over from the first edition), graphics, audio, speech, or semi-supervised learning, nor does it provide a detailed treatment of agents. With a bit of time, plenty of tokens, and generous amounts of curation, the latter (the agents) will aid me in completing the former (the book). This should also help keep the book up to date whenever new scientific discoveries happen and new techniques are invented.
+Alex Smola, November 2026
+Preface to the First Edition
+Just a few years ago, there were no legions of deep learning scientists developing intelligent products and services at major companies and startups. When we entered the field, machine learning did not command headlines in daily newspapers. Our parents had no idea what machine learning was, let alone why we might prefer it to a career in medicine or law. Machine learning was a blue skies academic discipline whose industrial significance was limited to a narrow set of real-world applications, including speech recognition and computer vision. Moreover, many of these applications required so much domain knowledge that they were often regarded as entirely separate areas for which machine learning was one small component. At that time, neural networks—the predecessors of the deep learning methods that we focus on in this book—were generally regarded as outmoded.
+Yet in just a few years, deep learning has taken the world by surprise, driving rapid progress in such diverse fields as computer vision, natural language processing, automatic speech recognition, reinforcement learning, and biomedical informatics. Moreover, the success of deep learning in so many tasks of practical interest has even catalyzed developments in theoretical machine learning and statistics. With these advances in hand, we can now build cars that drive themselves with more autonomy than ever before (though less autonomy than some companies might have you believe), dialogue systems that debug code by asking clarifying questions, and software agents beating the best human players in the world at board games such as Go, a feat once thought to be decades away. Already, these tools exert ever-wider influence on industry and society, changing the way movies are made, diseases are diagnosed, and playing a growing role in basic sciences—from astrophysics, to climate modeling, to weather prediction, to biomedicine.
+Aston Zhang, Zach Lipton, Mu Li, and Alex Smola, 2021
+About This Book
+This book is our attempt to make deep learning approachable by teaching you the concepts, the context, and the code in one place.
+One Medium Combining Code, Math, and HTML
+For any computing technology to reach its full impact, it must be well understood, well documented, and supported by mature, well-maintained tools. The key ideas should be clearly distilled, minimizing the time it takes to bring new practitioners up to date. Mature libraries should automate common tasks, and exemplar code should make it easy for practitioners to modify, apply, and extend standard models to suit their needs.
+Dynamic web applications offer a clear parallel. Although companies such as Amazon developed successful database-driven web applications in the 1990s, the broader potential of this technology to aid creative entrepreneurs was unlocked only when powerful, well-documented web frameworks emerged over the following decade.
+Realizing the potential of deep learning presents unique challenges because any single application brings together several disciplines. Applying deep learning requires simultaneously understanding (i) the motivation for casting a problem in a particular way; (ii) the mathematical form of a given model; (iii) the optimization algorithms that fit the model to data; (iv) the statistical principles that tell us when we should expect our models to generalize to unseen data, along with practical methods for certifying that they have, in fact, generalized; and (v) the engineering techniques required to train models efficiently, navigating the pitfalls of numerical computing and getting the most out of available hardware. Teaching the critical thinking skills required to formulate problems, the mathematics to solve them, and the software tools to implement those solutions all in one place is a formidable challenge. Our goal in this book is to provide a unified resource that brings aspiring practitioners up to speed.
+When we started this book project, no single resource simultaneously (i) remained up to date, (ii) covered the breadth of modern machine learning with sufficient technical depth, and (iii) interleaved the rigorous exposition expected of a textbook with the clean, runnable code expected of a hands-on tutorial. We found plenty of code examples illustrating how to use a particular deep learning framework (for instance, basic matrix computations in TensorFlow) or how to implement specific architectures (such as LeNet, AlexNet, or ResNet) scattered across blog posts and GitHub repositories. However, these examples typically showed how to implement a method while leaving out why certain algorithmic design choices were made. Interactive articles, such as those published on Distill or on personal blogs, explored selected topics visually, but covered only isolated corners of the field and often lacked accompanying code. Meanwhile, the deep learning textbooks that had appeared—such as Goodfellow et al. (2016), which offers a comprehensive survey of the foundations of deep learning—did not connect their mathematical descriptions to working implementations, often leaving readers unsure how to bridge the gap from theory to code. Moreover, too many learning resources remained locked behind the paywalls of commercial course providers.
+We set out to create a resource that would (i) be freely available to everyone; (ii) offer enough technical depth to serve as a springboard toward becoming an applied machine learning scientist; (iii) include runnable code showing readers how to solve problems in practice; (iv) allow rapid updates, both by us and by the community at large; and (v) be complemented by a discussion forum for interactive exchange on technical details and open questions.
+These goals were often in conflict. Equations, theorems, and citations are best written and typeset in LaTeX. Code is most naturally expressed in Python. And web pages live natively in HTML and JavaScript. Furthermore, we wanted the content to be equally accessible as executable notebooks, a printed book, a downloadable PDF, and an interactive website. Because no existing publishing workflow met all of these demands, we assembled our own (Submitting Changes). We settled on GitHub to host the source and coordinate community contributions; Markdown as the single source format mixing prose, equations, and code, from which Jupyter notebooks are generated automatically; Quarto as our rendering engine; and Discourse as our discussion platform. While no system is perfect, these choices strike an effective balance among competing demands. We believe that Dive into Deep Learning was the first book published using such an integrated workflow.
+Learning by Doing
+Many textbooks present concepts in strict succession, covering each topic in exhaustive detail before moving on. For example, the classic textbook by Bishop (2006) treats each subject so thoroughly that simply reaching the chapter on linear regression requires a nontrivial investment of effort. While experts prize that book precisely for its thoroughness, this structure limits its accessibility as an introductory text for beginners.
+In this book, we teach most concepts just in time. In other words, you encounter new ideas at the very moment they are needed to accomplish a concrete, practical goal. While we devote a brief opening chapter to essential preliminaries such as linear algebra and probability—and provide a comprehensive mathematical appendix for deeper study—we want you to experience the satisfaction of training your first working model before worrying about more abstract theory.
+Aside from a few preliminary notebooks that provide a crash course in the basic mathematical background, each subsequent chapter introduces a manageable set of new concepts alongside self-contained working examples on real datasets. This approach presented an organizational challenge: some models might logically be grouped together in a single notebook, while other ideas are best taught by running several models in succession. Even so, adhering to a policy of one working example, one notebook offers a major practical advantage: it makes it as easy as possible for you to launch your own research or engineering projects by building directly on our code. Simply copy a notebook and start modifying it.
+Throughout the book, we interleave runnable code with theoretical background as needed. As a rule, we err on the side of putting a tool in your hands before explaining every detail of how it works, filling in the deeper background once you have seen it in action. For instance, we use stochastic gradient descent to train early models well before we analyze why it works so effectively. This approach gives practitioners the tools they need to solve problems quickly, at the modest cost of asking you to trust a few of our pedagogical choices along the way.
+We also teach core deep learning concepts from scratch. Often, we look under the hood at fine details of models that modern deep learning frameworks normally hide from users. This comes up especially in the foundational chapters, where we want you to understand everything that happens inside a layer, a loss function, or an optimizer. In these cases, we regularly present two implementations side by side: one built from scratch relying only on basic tensor operations and automatic differentiation, and a second, concise version written with the high-level APIs of a deep learning framework. Once we have explained how a component works from the ground up, we rely on its high-level framework implementation in subsequent chapters.
+Content and Structure
+The book opens with three short introductory chapters: Installation walks through setting up an environment to run the code, Notation summarizes our mathematical conventions, and Introduction surveys the landscape of deep learning. The remainder of the book is organized into seven parts, with the two core parts—Basics and Advanced—mapped out in Figure 1.
+Figure 1: Structure of the book. An arrow from one chapter to another means that the second builds on the first; the arrow from the Basics to the Advanced part means that every Advanced chapter builds on the Basics. The Language Models, Image Models, and Attic parts are not shown.
+Basics. In 1  Preliminaries, we quickly bring you up to speed on the practical prerequisites for hands-on deep learning: storing and manipulating data as tensors, computing derivatives automatically, and reasoning about probability and uncertainty. Next, 2  Linear Regression and 3  Linear Classification fit linear models to data and introduce the three basic ingredients of nearly every method in this book: a parameterized model, a loss function that measures its errors, and an optimization algorithm that reduces that loss. 4  Multilayer Perceptrons adds hidden layers to build deep networks and asks why models with so many parameters can still generalize to new data. 5  Computation then turns to the mechanics of deep learning software: how models are assembled from reusable modules, initialized, saved, and accelerated on GPUs. The final three chapters of the part build domain structure directly into the architecture: the convolutional neural networks (CNNs) of 6  Convolutional Neural Networks and 7  Modern Convolutional Neural Networks exploit the spatial symmetries of images, while the recurrent sequence models of 8  Sequence Models capture the sequential order of text and time series. The first five chapters are best read in order; after that, the chapters on images and sequences can be read independently of one another.
+Advanced. These chapters build on the foundations of the Basics part to develop the architectures and training methods used at the frontier today. They can be read in several orders, with the arrows in Figure 1 indicating dependencies between chapters. Where the Basics part treats optimizers, learning rate schedules, and batch sizes largely as working recipes, 9  Optimization Algorithms examines why they work and how they must adapt as models scale. 10  Attention introduces attention mechanisms, which allow each position in a sequence to retrieve information directly from any other position, and 11  Transformers stacks these layers into the transformer architectures that power modern large language models. 12  State Space Models revisits recurrence through state space models, which maintain a fixed-size state while still training across all positions of a sequence in parallel. 13  Computational Performance investigates what limits the speed of a training step on a single GPU and across multiple GPUs, using a transformer as its running example. 14  Reinforcement Learning and 15  Deep Reinforcement Learning shift from supervised learning to agents that learn from rewards through interaction with an environment, starting with tabular problems small enough to solve exactly before scaling up with neural networks. Finally, 16  Generative Adversarial Networks and 17  Diffusion Models tackle generative modeling: synthesizing new data either through a minimax game between a generator and a discriminator, or by learning to iteratively reverse a corruption process.
+Language Models and Image Models. The Language Models part, currently in preparation, extends the methods of the Advanced part to modern large language models: encoders, embeddings, and retrieval (19  Encoders, Embeddings and Retrieval), pretraining (21  Pretraining), fine-tuning (24  Fine-Tuning), alignment via preferences and verifiable rewards (25  Preference Optimization and Reinforcement Learning), agents (27  Agents and Tool Use), and efficient serving (30  Serving Systems). The Image Models part (32  Computer Vision) covers object detection, semantic segmentation, and neural style transfer; it is carried over from the first edition and is slated for an upcoming rewrite.
+Mathematics for Deep Learning. This appendix develops the mathematical foundations underlying the main text. While the main chapters state each mathematical result alongside its intuition, they point here for complete proofs, derivations, and deeper context. 33  Linear Algebra covers geometric projections, eigendecompositions, and the singular value decomposition; 34  Calculus and Automatic Differentiation develops multivariable derivatives, gradients, and the mechanics of automatic differentiation. 35  Optimization provides the theoretical guarantees behind the empirical behaviors observed in 9  Optimization Algorithms, such as why curvature places an upper bound on the learning rate. 36  Probability and Statistical Learning covers statistical estimation, Bayesian inference, and generalization bounds; 37  Information Theory and Divergences explains what cross-entropy measures and how probability distributions can be compared via divergences and optimal transport; and 38  Dynamics: Differential Equations and Generative Flows develops the differential equations and stochastic processes behind diffusion and flow-based generative models. Readers already comfortable with a topic can skip its chapter or use it as a reference; for everyone else, the appendix is designed to serve as a self-contained introductory textbook.
+Tools for Deep Learning. 39  Tools for Deep Learning covers practical engineering workflows: running the book’s notebooks locally or in hosted cloud environments, selecting and provisioning GPU hardware, scaling distributed training, serving models in production, and contributing to this book. It also provides the API reference for the d2l library (39.10  The d2l API Reference).
+Attic. The final part preserves chapters from the first edition that are no longer actively expanded in this edition, covering Gaussian processes, hyperparameter optimization, and recommender systems (40  Gaussian Processes through 42  Recommender Systems).
+Code
+Most sections of this book feature executable code. We believe that many key intuitions in deep learning are best developed through hands-on experimentation: tweaking the code in small ways and observing how the results change. Ideally, an overarching mathematical theory would tell us ahead of time how every architectural or hyperparameter adjustment behaves. In practice, however, deep learning practitioners must often operate ahead of formal theory. Despite rapid progress, complete theoretical explanations for the effectiveness of many techniques remain elusive: the mathematics required to characterize highly nonlinear networks is challenging, generalization often hinges on structural properties of real-world data that resist simple formalization, and systematic theoretical inquiry into modern architectures is still catching up with empirical discovery. As the theory of deep learning matures, we look forward to incorporating deeper formal insights into future editions of this book.
+Our code is provided in up to four deep learning frameworks, each presented in its own interactive tab. The Basics part and the Mathematics for Deep Learning appendix are implemented in PyTorch, JAX, TensorFlow, and MXNet, while the Advanced part is implemented in PyTorch and JAX. Installation helps you choose a framework and set up a working environment. Every notebook begins with a standard cell of shared imports, explained in The Standard Imports. To keep the text focused, we display that preamble cell only once there, allowing subsequent sections to jump straight into the code relevant to the topic at hand.
+To avoid repeating boilerplate across chapters, we collect reusable functions and classes into the lightweight d2l library. Throughout the book, code blocks marked with #@save (such as helper functions, base classes, or standard imports) are defined and explained once in the text, and simultaneously saved into the d2l package so that later chapters can call them directly via d2l. A complete listing of these functions and classes appears in 39.10  The d2l API Reference. The framework-independent core of the d2l library requires only the following standard Python imports:
+import inspect
+import collections
+from collections import defaultdict
+from dataclasses import asdict
+from IPython import display
+import json
+import math
+from matplotlib import pyplot as plt
+from matplotlib import ticker
+from matplotlib_inline import backend_inline
+import os
+import pandas as pd
+import random
+import re
+import shutil
+import sys
+import tarfile
+import time
+import requests
+import zipfile
+import gzip
+import hashlib
+d2l = sys.modules[__name__]
+PyTorch
+TensorFlow
+JAX
+MXNet
+You are reading the PyTorch edition of this book, which provides implementations across every chapter. We execute the code using the PyTorch version pinned in the environment configuration of Installation. Because deep learning frameworks evolve rapidly, we recommend using that pinned environment if you encounter any incompatibilities with a newer release. The PyTorch backend of the d2l library adds the following imports:
+You are reading the TensorFlow edition of this book. TensorFlow implementations are available for the Basics part and the Mathematics for Deep Learning appendix. The Advanced part, beginning with 9  Optimization Algorithms, is implemented in PyTorch and JAX, so you can switch to either of those tabs when reading the advanced chapters. We execute the code using the TensorFlow version pinned in the environment configuration of Installation; because deep learning frameworks evolve rapidly, we recommend using that pinned environment if you encounter any incompatibilities with a newer release. The TensorFlow backend of the d2l library adds the following imports:
+You are reading the JAX edition of this book, which provides implementations for the Basics part, the Advanced part, and the Mathematics for Deep Learning appendix. JAX operates by transforming pure numerical Python functions—automatically differentiating, compiling, and vectorizing them. Throughout the book, we define neural network models using Flax’s nnx module and train them with optimizers from Optax. We execute the code using the JAX ecosystem versions pinned in the environment configuration of Installation; because these libraries evolve rapidly, we recommend using that pinned environment if you encounter any incompatibilities with a newer release. The JAX backend of the d2l library adds the following imports:
+You are reading the MXNet edition of this book. MXNet implementations are available for the Basics part and the Mathematics for Deep Learning appendix. The Advanced part, beginning with 9  Optimization Algorithms, is implemented in PyTorch and JAX, so you can switch to either of those tabs when reading the advanced chapters. We execute the MXNet code using the MXNet 2.0 build pinned in the environment configuration of Installation; if you encounter version incompatibilities, please use that pinned environment. The MXNet backend of the d2l library adds the following imports:
+PyTorch
+TensorFlow
+JAX
+MXNet
+import numpy as np
+import torch
+import torchvision
+from torch import nn
+from torch.nn import functional as F
+from torchvision import transforms
+from PIL import Image
+from scipy.spatial import distance_matrix
+import numpy as np
+import tensorflow as tf
+from functools import partial
+from flax import nnx
+import jax
+from jax import numpy as jnp
+from jax import grad, vmap
+import numpy as np
+import optax
+import tensorflow as tf
+from typing import Any, Callable
+from mxnet import autograd, context, gluon, image, init, np, npx
+from mxnet.gluon import nn, rnn
+Target Audience
+This book is written for undergraduate and graduate students, software engineers, and researchers who want a solid, hands-on grasp of modern deep learning. Because we develop every concept from the ground up, no prior background in deep learning or machine learning is required. Explaining the methods of deep learning thoroughly requires both mathematics and programming, though we assume only a modest foundation in linear algebra, calculus, probability, and Python. Should you need a refresher on any of the mathematical prerequisites—or want to explore the theory in greater depth—the Mathematics for Deep Learning appendix covers nearly all of the mathematics used in this book. In the main chapters, we consistently prioritize clear intuition and core ideas over formal mathematical generality.
+If you would like to go even further into the mathematical foundations, we warmly recommend several classic texts: Linear Analysis by Bollobás (1999) covers linear algebra and functional analysis in depth; All of Statistics (Wasserman 2013) offers a concise, lucid introduction to statistical inference; and Joe Blitzstein’s textbook and course on probability are pedagogical gems. Finally, if you are new to Python, we recommend working through an interactive Python tutorial before diving into the code.
+Notebooks, Website, GitHub, and Forum
+All of the executable notebooks for this book can be downloaded from the D2L.ai website and from our GitHub repository. We also host an active community discussion forum at d2l.discourse.group; whenever you have questions about any section of the book, you will find a direct link to the corresponding discussion thread at the bottom of the notebook.
+Acknowledgments
+We are indebted to the hundreds of contributors to both the English and Chinese editions. They helped improve the content and offered valuable feedback. This book was originally implemented with MXNet as the primary framework. We thank Anirudh Dagar and Yuan Tang for adapting a majority part of earlier MXNet code into PyTorch and TensorFlow implementations, respectively. Since July 2021, we have redesigned and reimplemented this book in PyTorch, MXNet, and TensorFlow, choosing PyTorch as the primary framework. We thank Anirudh Dagar for adapting a majority part of more recent PyTorch code into JAX implementations. We thank Gaosheng Wu, Liujun Hu, Ge Zhang, and Jiehang Xie from Baidu for adapting a majority part of more recent PyTorch code into PaddlePaddle implementations in the Chinese edition. We thank Shuai Zhang for integrating the LaTeX style from the press into the PDF building.
+On GitHub, we thank every contributor to the first edition for making it better for everyone. Their GitHub IDs or names are (in no particular order): alxnorden, avinashingit, bowen0701, brettkoonce, Chaitanya Prakash Bapat, cryptonaut, Davide Fiocco, edgarroman, gkutiel, John Mitro, Liang Pu, Rahul Agarwal, Mohamed Ali Jamaoui, Michael (Stu) Stewart, Mike Müller, NRauschmayr, Prakhar Srivastav, sad-, sfermigier, Sheng Zha, sundeepteki, topecongiro, tpdi, vermicelli, Vishaal Kapoor, Vishwesh Ravi Shrimali, YaYaB, Yuhong Chen, Evgeniy Smirnov, lgov, Simon Corston-Oliver, Igor Dzreyev, Ha Nguyen, pmuens, Andrei Lukovenko, senorcinco, vfdev-5, dsweet, Mohammad Mahdi Rahimi, Abhishek Gupta, uwsd, DomKM, Lisa Oakley, Bowen Li, Aarush Ahuja, Prasanth Buddareddygari, brianhendee, mani2106, mtn, lkevinzc, caojilin, Lakshya, Fiete Lüer, Surbhi Vijayvargeeya, Muhyun Kim, dennismalmgren, adursun, Anirudh Dagar, liqingnz, Pedro Larroy, lgov, ati-ozgur, Jun Wu, Matthias Blume, Lin Yuan, geogunow, Josh Gardner, Maximilian Böther, Rakib Islam, Leonard Lausen, Abhinav Upadhyay, rongruosong, Steve Sedlmeyer, Ruslan Baratov, Rafael Schlatter, liusy182, Giannis Pappas, ati-ozgur, qbaza, dchoi77, Adam Gerson, Phuc Le, Mark Atwood, christabella, vn09, Haibin Lin, jjangga0214, RichyChen, noelo, hansent, Giel Dops, dvincent1337, WhiteD3vil, Peter Kulits, codypenta, joseppinilla, ahmaurya, karolszk, heytitle, Peter Goetz, rigtorp, Tiep Vu, sfilip, mlxd, Kale-ab Tessera, Sanjar Adilov, MatteoFerrara, hsneto, Katarzyna Biesialska, Gregory Bruss, Duy–Thanh Doan, paulaurel, graytowne, Duc Pham, sl7423, Jaedong Hwang, Yida Wang, cys4, clhm, Jean Kaddour, austinmw, trebeljahr, tbaums, Cuong V. Nguyen, pavelkomarov, vzlamal, NotAnotherSystem, J-Arun-Mani, jancio, eldarkurtic, the-great-shazbot, doctorcolossus, gducharme, cclauss, Daniel-Mietchen, hoonose, biagiom, abhinavsp0730, jonathanhrandall, ysraell, Nodar Okroshiashvili, UgurKap, Jiyang Kang, StevenJokes, Tomer Kaftan, liweiwp, netyster, ypandya, NishantTharani, heiligerl, SportsTHU, Hoa Nguyen, manuel-arno-korfmann-webentwicklung, aterzis-personal, nxby, Xiaoting He, Josiah Yoder, mathresearch, mzz2017, jroberayalas, iluu, ghejc, BSharmi, vkramdev, simonwardjones, LakshKD, TalNeoran, djliden, Nikhil95, Oren Barkan, guoweis, haozhu233, pratikhack, Yue Ying, tayfununal, steinsag, charleybeller, Andrew Lumsdaine, Jiekui Zhang, Deepak Pathak, Florian Donhauser, Tim Gates, Adriaan Tijsseling, Ron Medina, Gaurav Saha, Murat Semerci, Lei Mao, Levi McClenny, Joshua Broyde, jake221, jonbally, zyhazwraith, Brian Pulfer, Nick Tomasino, Lefan Zhang, Hongshen Yang, Vinney Cavallo, yuntai, Yuanxiang Zhu, amarazov, pasricha, Ben Greenawald, Shivam Upadhyay, Quanshangze Du, Biswajit Sahoo, Parthe Pandit, Ishan Kumar, HomunculusK, Lane Schwartz, varadgunjal, Jason Wiener, Armin Gholampoor, Shreshtha13, eigen-arnav, Hyeonggyu Kim, EmilyOng, Bálint Mucsányi, Chase DuBois, Juntian Tao, Wenxiang Xu, Lifu Huang, filevich, quake2005, nils-werner, Yiming Li, Marsel Khisamutdinov, Francesco “Fuma” Fumagalli, Peilin Sun, Vincent Gurgul, qingfengtommy, Janmey Shukla, Mo Shan, Kaan Sancak, regob, AlexSauer, Gopalakrishna Ramachandra, Tobias Uelwer, Chao Wang, Tian Cao, Nicolas Corthorn, akash5474, kxxt, zxydi1992, Jacob Britton, Shuangchi He, zhmou, krahets, Jie-Han Chen, Atishay Garg, Marcel Flygare, adtygan, Nik Vaessen, bolded, Louis Schlessinger, Balaji Varatharajan, atgctg, Kaixin Li, Victor Barbaros, Riccardo Musto, Elizabeth Ho, azimjonn, Guilherme Miotto, Alessandro Finamore, Joji Joseph, Anthony Biel, Zeming Zhao, shjustinbaek, gab-chen, nantekoto, Yutaro Nishiyama, Oren Amsalem, Tian-MaoMao, Amin Allahyar, Gijs van Tulder, Mikhail Berkov, iamorphen, Matthew Caseres, Andrew Walsh, pggPL, RohanKarthikeyan, Ryan Choi, and Likun Lei.
+We thank Amazon Web Services, especially Wen-Ming Ye, George Karypis, Swami Sivasubramanian, Peter DeSantis, Adam Selipsky, and Andrew Jassy for their generous support in writing this book. Without the available time, resources, discussions with colleagues, and continuous encouragement, this book would not have happened. During the preparation of the book for publication, Cambridge University Press has offered excellent support. We thank our commissioning editor David Tranah for his help and professionalism.
+Second Edition Contributors
+We are also grateful to the many community members who reported errata, suggested mathematical and pedagogical clarifications, fixed broken links and code bugs, or contributed pull requests across GitHub and the discussion forum over the past four years, including Abhishek Gupta (@abhishek-gupta2707), Akshaya Bali (@akshayabali), Alankrit (@alankrit02), Alexhead (@Alexhead), Amirhossein (@amirhosein-mesbah), Andrey (@v4lproik), Andrii Oriekhov (@andriyor), Ankit Kumar Singh (@ankitkumarsingh19091995), Ashwinpathak20 (@ashwinpathak20), Avinash (@avinashscs), Baptiste (@baptiste-pasquier), Basti564 (@Basti564), Berke (@berkeoral), Bhavesh Laddagiri (@bhaveshladdagiri), Bjoernenz (@bjoernenz), Brian Bartoldson (@bartoldson), Catalin (@catalin-sipos), Chaitanya (@chaitanyab2001), Cuong V. Nguyen (@ncv), Daniel (@dakenf), Daniel (@dani2442), Danishjeet Singh (@danishjeet), dark_master (@Dark_Master), Dd3607 (@Dd3607), Denis Kazakov (@Denis-Kazakov), Dilip (@DilipSCU), doc_karl (@Doc_Karl), DomonkosNagy (@DomonkosNagy), Dongryeol Lee (@dongryeol-lee), Dr.rer.nat (@Dr.rer.nat), Duc (@nguyenduc1102), Ebad Sayed (@ebadsayed), Elvis (@elvisesp), Emmett (@emmett9001), EnesBerkSak (@EnesBerkSak), Eurus (@Eurus-Holmes), Evan (@evanmiller), Evgenii (@kaiser179), Fardin (@fardinabbasi), Fenilgandhi (@fenilgandhi), Fredrick (@FriskyFred), Fzyzcjy (@fzyzcjy), Georgy (@goshik92), Glenn (@glennmatlin), GoodMan (@GoodMan666), Hannes (@hannesdornbusch), Haocong Wang (@HaocongWang), HappyB1rd (@HappyB1rd), Harsh (@Harsh8604), HenryJia (@HenryJia), Himanshu (@himanshurawlani), HyeongjinKim (@HyeongjinKim), Inaki (@InakiLPP), James (@james-Howard), Jayanth (@jayanthjayanth), Jcbl1 (@jcbl1), Jiawei He (@h-jiawei), Jinyang (@jinyangyuan), Joe (@joekakone), Jon (@jontonsoup4), Jonathan (@JonathanRayner), Juanlu (@Juanlu001), Juha (@kamiju), kishan_kc (@Kishan_KC), L. Jia (@L.Jia), Legin (@Legin2022), Lieven (@lievengovaerts), Lin (@Lin13579), Lockon (@Lockon007), Lorenzoh (@lorenzoh), Luohao (@luohao-brian), Mahmood (@mahmood-taghavi), Manimaran (@Manimaran-T), Marc (@MarcBresson), Mark (@Mark1001), Martin (@mjirik), Matthieu (@matthieubulte), Mhamed (@mhamedbenhadj), Michael (@michael-fonder), Mieszko (@Mieszko4), Minato (@Minato-namikaze), Moises (@moises-b2), MrDiver (@MrDiver), Noam (@noamgot), Notplus (@notplus), OvO (@OvO), Pan (@pan-x-c), Phumtawan (@Phumtawan), Piotrek (@piotrek-k), prajwal_pitlehra (@Prajwal_Pitlehra), Qaq (@qaq), Ranis (@ranisalt), Robert (@robert-abc), Saketh (@sakethram), Sam (@SamFancher), Satvik (@Satvik-Garg), Sepehr (@sepehr-gh), Sepehr (@sepehrnoey), Shichao (@shichaoy), Shiva (@shiva-sankaran), Smsxgz (@smsxgz), Sravan (@sravan-s), Stest2012 (@stest2012), Tirth (@Tirth27), Tushar (@tusharmaurya), Verify (@verify-code), Victor (@victor-iyi), Wj (@wj-Mcat), Xinyu (@xinyu-dev), and Yibo (@yibotongxue).
+We also thank the following readers for their active engagement, feedback, and technical discussions on the forum and repository:
+Amritansh (@Amritansh), Angad (@Angad_Sandhu), anh_tuan_bui (@Anh_Tuan_Bui), arijit_das (@Arijit_Das), Artyom (@artyompal), carlos_arriaga (@Carlos_Arriaga), Daniel, David (@d_c), Fan (@Fan_Gu), Hanker (@Hanker), Igor (@igormorgado), Jeet (@Jeet), Jonathan (@jonathan-code-r), mahmoud_taha (@Mahmoud_Taha), Marios (@marios_g), Mark (@Mark_Hall), max_ah (@Max_Ah), Maxe (@Maxe), Mugen (@Mugen), Nishant (@Nishant_Thakur), Porter (@Porter), Raj (@Raj), Rling (@Rling), and Sansui (@Sansui).
+PyTorch
+TensorFlow
+JAX
+MXNet
+Discussions
+Discussions
+Discussions
+Discussions
+Bishop, Christopher M. 2006. Pattern Recognition and Machine Learning. Springer. https://doi.org/10.1007/978-0-387-45528-0.
+Bollobás, B. 1999. Linear Analysis. Cambridge University Press. https://doi.org/10.1017/CBO9780511626296.
+Goodfellow, Ian, Yoshua Bengio, and Aaron Courville. 2016. Deep Learning. MIT Press.
+Wasserman, Larry. 2013. All of Statistics: A Concise Course in Statistical Inference. Springer. https://link.springer.com/book/10.1007/978-0-387-21736-9.
+index.html
+Installation
+Cookie Preferences

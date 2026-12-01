@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:attention-kv-cache-and-transformers",
+  "kind": "domain_synthesis",
+  "domain_id": "d2l-dive-into-deep-learning-concepts-research",
+  "title": "Why do big language models spend more time moving past notes than doing math?",
+  "question_and_purpose": "Why does generating each new word in a long conversation bottleneck on hauling saved notes from memory rather than multiplying numbers?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "notes",
+    "desk",
+    "hallway",
+    "shelf",
+    "bundle"
+  ],
+  "layer_1_plain_answer": "Every time a model writes one new word, it must re-read its saved notes for every earlier word from a distant shelf. Hauling those notes down a narrow hallway takes far longer than doing the math on the desk. Shrinking notes into a compact bundle or keeping work on the desk speeds up replies, unless the conversation is tiny and math dominates.",
+  "why_ladder": {
+    "what_changed": "FlashAttention-3/4 tiles attention inside fast on-chip SRAM with asynchronous pipelining, while Multi-head Latent Attention (MLA) and sparse MoE shrink KV-cache bytes and active weights per token.",
+    "why_it_helps": "Keeping score tiles on-chip eliminates writing and re-reading quadratic attention matrices from slow HBM, while compressing keys and values into a low-rank latent vector and activating only a small subset of experts (37B of 671B in DeepSeek-V3) cuts the bytes moved per generated token.",
+    "why_that_matters": "It directly relieves the memory-bandwidth waiting wall that leaves GPU tensor cores idle during long-context training and autoregressive decoding.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A chef who finishes chopping in two seconds but waits twenty seconds every dish while an assistant walks to a warehouse down the street to fetch old recipe cards, fixed by keeping a small notepad on the counter and condensing old cards.",
+    "disproof_test": "Profile autoregressive decode latency across context lengths from 512 to 32768 tokens under MHA, GQA, and MLA on fixed HBM bandwidth; if cutting KV-cache bytes moved per token did not raise decode tokens/sec proportionally in the memory-bound regime, this explanation would be falsified."
+  },
+  "familiar_situation": {
+    "example": "A legal clerk drafting one sentence at a time who must wheel every prior binder from the basement archive up a single elevator for each new sentence, unless the binders are condensed into a slim index.",
+    "what_analogy_does_not_preserve": "Unlike paper binders, GPU hardware can overlap data fetching with arithmetic asynchronously across warp groups, and low-rank latent projections can be mathematically absorbed into query weight matrices."
+  },
+  "concepts": [
+    {
+      "word": "notes",
+      "meaning": "Saved key and value summaries of every earlier token needed to compute attention."
+    },
+    {
+      "word": "desk",
+      "meaning": "Tiny, ultra-fast on-chip memory right next to the math units."
+    },
+    {
+      "word": "hallway",
+      "meaning": "The limited memory-bandwidth pipe connecting main GPU memory to the math units."
+    },
+    {
+      "word": "shelf",
+      "meaning": "Large but slower main GPU memory (HBM) holding weights and saved notes."
+    },
+    {
+      "word": "bundle",
+      "meaning": "A compressed shared summary of past keys and values that takes far fewer bytes to haul."
+    }
+  ],
+  "relationships": [
+    "Writing one token requires reading the entire shelf of past notes down the narrow hallway.",
+    "Keeping intermediate attention tiles on the desk avoids round-trips to the shelf.",
+    "Compressing notes into a smaller bundle reduces hallway traffic proportionally, raising token speed."
+  ],
+  "mechanism": [
+    "During prefill, FlashAttention loads small Q, K, V tiles onto on-chip SRAM, computes online softmax, and never writes the full L x L score matrix to HBM.",
+    "On Hopper and Blackwell GPUs (FA-3/FA-4), asynchronous memory copies and warp specialization overlap hallway transfers with matrix math.",
+    "During decode, each step generates only one query per sequence, so reading the growing KV cache from HBM dominates wall-clock time.",
+    "MLA compresses KV caches into a compact latent vector and MoE activates only a slice of weights per token, shrinking total bytes hauled."
+  ],
+  "boundary": "Once KV-cache compression and batching push arithmetic intensity above the GPU roofline ridge point, compute FLOPs—not memory movement—becomes the bottleneck again.",
+  "precise_terms": [
+    {
+      "term": "KV Cache (Key-Value Cache)",
+      "plain_anchor": "saved notes of past tokens stored on the main memory shelf so they are not recomputed"
+    },
+    {
+      "term": "IO-Aware Tiled Attention (FlashAttention-3/4)",
+      "plain_anchor": "doing attention in small chunks on the fast desk so full score tables never cross the hallway"
+    },
+    {
+      "term": "Multi-head Latent Attention (MLA)",
+      "plain_anchor": "compressing all heads' past notes into one compact bundle before storing them on the shelf"
+    },
+    {
+      "term": "Sparse Mixture of Experts (MoE)",
+      "plain_anchor": "keeping many specialist sub-networks on the shelf but loading only a small active slice per token"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/attention-kv-cache-and-transformers.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Peak kernel TFLOPs (740 TFLOPs/s FP16 H100 in FA-3; 1613 TFLOPs/s BF16 B200 in FA-4) measure prefill/training attention kernels, not end-to-end low-batch decode throughput.",
+    "source_sha256": "b4aab3a1992ed6be4f83027450b747f6d853afcac17e51eed3017881819f73ea"
+  },
+  "challenge": "If attention is quadratic in length, why isn't math always the bottleneck? Because modern GPUs multiply numbers hundreds of times faster per second than they can fetch bytes from HBM, so moving O(L^2) intermediate matrices or O(L) KV caches stalls the math units first.",
+  "transfer": {
+    "scenario": "A warehouse robot can sort 1000 packages per minute at its packing table, but a narrow conveyor belt only delivers 20 packages per minute from storage.",
+    "question": "Will upgrading the robot's sorting arm to 2000 packages per minute double shipments, and what change actually raises throughput?"
+  },
+  "rubric": {
+    "strong": "Predicts zero throughput gain from a faster arm because the conveyor belt (movement) is the bottleneck; prescribes batching/compressing items per trip or widening the belt.",
+    "partial": "Recognizes the conveyor is slow but still expects a faster arm to help noticeably.",
+    "misconception": "Assumes doubling local processing speed always doubles end-to-end output."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
