@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T21:22:07+00:00",
-  "lab_count": 4,
+  "generated_at": "2026-12-01T21:25:19+00:00",
+  "lab_count": 8,
   "labs": [
     {
       "lab_id": "lab01_gradient_flow",
@@ -61,6 +61,65 @@
         "recall_cos_n64_exact_attention": 1.0
       },
       "takeaway": "Below state capacity (N=8 < d=16), Delta-Rule erasure lifts recall cosine similarity above additive superposition; once stored facts exceed state dimension (N=64 >> d=16), both fixed-size states degrade sharply while exact attention lookup stays at 1.0."
+    },
+    {
+      "lab_id": "lab05_disaggregated_serving",
+      "topic": "GPU Roofline, Distributed State Sharding & Disaggregated Prefill-Decode Serving",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "tpot_slo_ms": 35.0,
+        "ttft_slo_ms": 250.0,
+        "colocated_p95_tpot_ms": 138.0,
+        "colocated_tpot_slo_pass_pct": 83.3,
+        "disaggregated_ttft_ms": 132.0,
+        "disaggregated_p95_tpot_ms": 18.0,
+        "disaggregated_tpot_slo_pass_pct": 100.0,
+        "p95_tpot_speedup_x": 7.67
+      },
+      "takeaway": "Colocating 120 ms prompt prefills with 18 ms decode steps spikes p95 TPOT to 138 ms (violating a 35 ms SLO); disaggregating pools pays a one-time 12 ms KV handoff on TTFT (132 ms <= 250 ms) while cutting p95 TPOT 7.67x back to 18 ms."
+    },
+    {
+      "lab_id": "lab06_kl_reward_hacking",
+      "topic": "Reinforcement Learning, Policy Gradients, Trust Regions & KL-Regularized Sequence Optimization",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "reference_true_reward": 0.684,
+        "unconstrained_proxy_reward": 1.35,
+        "unconstrained_true_reward": -0.4,
+        "kl_beta_0.35_proxy_reward": 0.8224,
+        "kl_beta_0.35_true_reward": 0.758,
+        "kl_loophole_prob": 0.0544
+      },
+      "takeaway": "Without a KL leash (beta=0), maximizing proxy reward pushes proxy score to 1.35 while crashing true utility from 0.684 to -0.400 via the rare loophole; KL anchoring (beta=0.35) lifts true utility to 0.800 while keeping loophole probability contained."
+    },
+    {
+      "lab_id": "lab07_flow_matching_steps",
+      "topic": "Score-Based Diffusion, Flow Matching & Few-Step Generative Sampling",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "curved_path_2step_error": 6.7672,
+        "curved_path_4step_error": 3.3836,
+        "curved_path_32step_error": 0.4229,
+        "straight_flow_2step_error": 0.0,
+        "straight_flow_4step_error": 0.0
+      },
+      "takeaway": "Coarse Euler integration along a curved transport path suffers huge overshoot at 2-4 steps (errors 6.78 and 3.39), needing 32+ steps to shrink; straightening the velocity path (Flow Matching) eliminates curvature discretization error even at 2 steps."
+    },
+    {
+      "lab_id": "lab08_overtraining_scaling",
+      "topic": "Pretraining Data Curation, Inference-Aware Scaling Laws, RAG & Contamination-Free Evaluation",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "matched_loss": 2.005,
+        "chinchilla_N_b": 14.6,
+        "chinchilla_D_b": 1141.7,
+        "overtrained_N_b": 7.3,
+        "overtrained_D_b": 2758.4,
+        "overtrained_tok_per_param": 377.9,
+        "train_only_ratio_over_to_chin": 1.208,
+        "heavy_serve_50T_savings_pct": 45.5
+      },
+      "takeaway": "At matched validation loss (2.0050), a 2x-smaller overtrained model (7.30B params on 2758B tokens) costs 1.21x more training FLOPs than the Chinchilla optimum, yet slashes total train+serve FLOPs by 45.5% over 50T served tokens."
     }
   ]
 }

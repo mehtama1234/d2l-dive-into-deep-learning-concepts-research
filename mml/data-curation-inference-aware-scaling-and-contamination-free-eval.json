@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:data-curation-inference-aware-scaling-and-contamination-free-eval",
+  "kind": "domain_synthesis",
+  "domain_id": "d2l-dive-into-deep-learning-concepts-research",
+  "title": "Why do real teams overtrain smaller models and throw away static leaderboards?",
+  "question_and_purpose": "Why does optimizing for one-time training cost and static public tests produce models that are too expensive to run and fail on fresh real-world problems?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "shortcut",
+    "textbook",
+    "exam",
+    "rent",
+    "fresh"
+  ],
+  "layer_1_plain_answer": "Training-only sizing rules ignore the ongoing rent you pay every time millions of users query the model or sample extra tries. Overtraining a smaller model costs more upfront yet slashes lifetime rent, provided the training textbook is clean and deduplicated. Meanwhile, static public exams leak into web textbooks, so only fresh, unseen tests tell real skill from a memorized shortcut.",
+  "why_ladder": {
+    "what_changed": "Inference-aware and Train-to-Test (T^2) scaling laws optimize joint train-plus-serving/sampling budgets (pushing into heavy overtraining), paired with deduplication/decontamination and timestamped dynamic evals (LiveCodeBench).",
+    "why_it_helps": "Accounting for serving demand and repeated test-time sampling (pass@k) penalizes oversized parameter counts whose per-token inference cost dwarfs training savings, while continuous timestamped benchmarks block web-crawl leakage from inflating scores.",
+    "why_that_matters": "It closes two major incentive/proxy gaps: training-only FLOP laws misallocate compute away from deployment economics (arXiv:2401.00448, arXiv:2604.01411), and static benchmarks measure memorization instead of generalization (arXiv:2403.07974).",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Buying a gas-guzzling truck because it was cheap at the dealership while ignoring ten years of fuel bills, and grading drivers on a memorized paper map instead of fresh live road tests.",
+    "disproof_test": "Compute total lifecycle FLOPs (training 6*N*D plus serving 2*N*T_infer) for a Chinchilla-balanced model versus a 3x smaller overtrained model matching the same validation loss across serving volumes from 0 to 10^15 tokens; if heavy serving demand did not flip total cost strongly in favor of the smaller overtrained model, this explanation would be falsified."
+  },
+  "familiar_situation": {
+    "example": "A factory spending extra engineering weeks to simplify a part so each stamped unit costs half as much to manufacture across a million-unit run, while testing parts on newly ordered stress rigs instead of an old worn-out gauge.",
+    "what_analogy_does_not_preserve": "Physical parts wear out linearly, whereas overtraining a neural network eventually hits diminishing returns and data-repetition saturation unless the training corpus is diverse, filtered, and deduplicated."
+  },
+  "concepts": [
+    {
+      "word": "shortcut",
+      "meaning": "Memorizing leaked test answers instead of learning transferable problem solving."
+    },
+    {
+      "word": "textbook",
+      "meaning": "The curated, filtered, and deduplicated web corpus used during pretraining."
+    },
+    {
+      "word": "exam",
+      "meaning": "An evaluation benchmark or LLM judge suite used to score model quality."
+    },
+    {
+      "word": "rent",
+      "meaning": "The recurring inference compute cost paid for every token served or sampled at test time."
+    },
+    {
+      "word": "fresh",
+      "meaning": "Timestamped, newly created evaluation problems published after a model's training cutoff."
+    }
+  ],
+  "relationships": [
+    "Ignoring ongoing serving rent causes training-only scaling laws to pick models that are too large to run cheaply.",
+    "Heavy overtraining lowers serving rent only when the training textbook stays clean and deduplicated.",
+    "Static exams leak into web textbooks over time, so only fresh timestamped tests block the memorization shortcut."
+  ],
+  "mechanism": [
+    "Filter, deduplicate, and decontaminate web crawls so extra training tokens add new signal instead of verbatim repeats.",
+    "Model joint train-plus-inference (or train-plus-test-time pass@k) compute to choose a smaller parameter count trained on far more tokens than Chinchilla's 20x ratio.",
+    "Evaluate models on continuously updated timestamped benchmarks (like LiveCodeBench's 400 contest problems) with paired confidence intervals and option rotations to defeat judge bias.",
+    "In RAG pipelines, diagnose retrieval recall separately from generator faithfulness so missed documents are not blamed on reasoning."
+  ],
+  "boundary": "If a model is only run a handful of times (near-zero serving demand) or if unique high-quality tokens are exhausted, extreme overtraining wastes training FLOPs instead of saving lifecycle cost.",
+  "precise_terms": [
+    {
+      "term": "Inference-Aware / T^2 Scaling Laws",
+      "plain_anchor": "sizing a model for upfront training plus lifetime serving and test-time sampling rent"
+    },
+    {
+      "term": "Data Deduplication & Decontamination",
+      "plain_anchor": "cleaning duplicate pages and leaked exam answers out of the pretraining textbook"
+    },
+    {
+      "term": "Dynamic Contamination-Free Evaluation (LiveCodeBench)",
+      "plain_anchor": "grading models on fresh timestamped problems published after training"
+    },
+    {
+      "term": "RAG Retrieval vs. Generation Failure Separation",
+      "plain_anchor": "checking whether a wrong answer came from missing source notes or misreading them"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/data-curation-inference-aware-scaling-and-contamination-free-eval.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Observed overtraining gains up to 10,000 tokens/parameter (arXiv:2401.00448) and T^2 pass@k shifts (arXiv:2604.01411) assume sufficient fresh data quality and do not eliminate model-capacity ceilings on hard tasks.",
+    "source_sha256": "d2a3c31a74fd6057e8f9e4ee9d553a5120861815fc5326cb4e6bfb0e360db409"
+  },
+  "challenge": "If smaller overtrained models are cheaper to serve, why not train a tiny 100M model on 100T tokens? Because capacity-limited models plateau on complex reasoning regardless of token count, so optimal sizing balances capacity floor against serving rent.",
+  "transfer": {
+    "scenario": "A school district buys a reading curriculum because students score 98% on a decade-old practice test posted online, while ignoring that the program requires three full-time tutors per classroom to operate.",
+    "question": "Which two proxy traps did the district fall into, and what measurement change exposes both?"
+  },
+  "rubric": {
+    "strong": "Identifies both benchmark contamination (old leaked test rewarding memorization) and omitted operational cost (ignoring ongoing tutor 'rent'), prescribing fresh unseen assessments and total-cost-per-student accounting.",
+    "partial": "Spots either the leaked test or the high tutor cost, but misses the second proxy gap.",
+    "misconception": "Assumes a 98% score on a public practice test guarantees both real student skill and cost-effective deployment."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

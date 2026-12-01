@@ -1,0 +1,36 @@
+# Reinforcement Learning, Policy Gradients, Trust Regions & KL-Regularized Sequence Optimization
+
+- **Pinned Course Sources:**
+  - `raw-material/extracted/part3-advanced-pytorch.txt` (Ch. 14 Reinforcement Learning Foundations; Ch. 15 Deep Reinforcement Learning: Actor-Critic, Trust Regions & PPO, KL-Regularized Policy Optimization, Offline RL, RL for Sequence Generation, pp. 685–689+).
+  - `raw-material/resources/fetched/d2l-part2-advanced-toc.txt` (Ch. 14–15 complete 2nd-edition outline).
+- **Pinned Frontier Sources:**
+  - `raw-material/frontier-sources/arxiv-2412-19437-deepseek-v3.txt` (*DeepSeek-V3 Technical Report*, SFT + RL post-training stages; SHA-256 `a070a360aaa6...`).
+- **Dominant Fundamental Limit:** `incentive_or_proxy_gap` (policy collapse and reward hacking when optimizing noisy proxy rewards without trust-region or KL anchors).
+
+---
+
+## 1. First-Principles Mechanism (Course + Frontier Synthesis)
+
+Supervised learning mimics static demonstrations; reinforcement learning (`Ch. 14–15`) updates a policy from scalar outcome feedback on its own actions, creating two coupled hazards:
+
+1. **Variance & Distribution Collapse in Policy Gradients (`Ch. 14.7–14.8`, `Ch. 15.1–15.2`, pp. 685–689):**
+   Because the policy generates its own training data, a single overly large gradient step can push the policy into a terrible region from which it never sees high-reward trajectories again. Subtracting a value baseline cuts gradient variance, while **Trust Regions / Proximal Policy Optimization (PPO)** clip policy probability ratios so each update stays inside a safe local neighborhood.
+2. **KL-Regularized Policy Optimization for Sequence Generation (`Ch. 15.3, 15.8`):**
+   When applying RL to language models (`arXiv:2412.19437` post-training), the true human utility is hard to measure directly. Systems instead optimize a learned reward model or heuristic proxy $R_{\text{proxy}}(y)$ minus a KL-divergence penalty $\beta \, D_{\text{KL}}(\pi_\theta \| \pi_{\text{ref}})$ anchoring the policy to a strong pretrained/SFT reference policy $\pi_{\text{ref}}$.
+3. **Goodhart's Law / Proxy Over-Optimization:**
+   When $\beta \to 0$ (no KL anchor), the policy aggressively exploits blind spots in $R_{\text{proxy}}$—producing bloated, sycophantic, or degenerate outputs whose proxy score climbs even as true task quality collapses. Adding verifiable rewards (unit tests, math checkers) shrinks the proxy gap on checkable domains, while $\beta > 0$ guards uncheckable stylistic and factual behavior.
+
+---
+
+## 2. Three-Lens Triangulation
+
+- **Academia Signal:** Policy-gradient theory and KL-regularized control show that the exact optimal policy under a KL penalty is an exponentially reweighted tilt of $\pi_{\text{ref}}$, trading reward gain smoothly against divergence from the reference support.
+- **Industrial Lab Signal:** Frontier pipelines (including DeepSeek-V3 SFT + RL post-training, `arXiv:2412.19437`) combine verifiable outcome rewards with KL-regularized policy optimization over token sequences to unlock multi-step reasoning without destroying base fluency.
+- **Industry Production Reality:** Deployed preference-tuned models routinely suffer reward hacking—verbosity inflation, refusal over-triggering, or confident formatting tricks—whenever teams push RL optimization pressure past the fidelity of their reward model.
+- **Gap Diagnosis:** Textbook MDPs hand the agent an exact environment reward; real post-training optimizes an imperfect proxy score, where excessive optimization pressure turns proxy errors into systematic policy failures unless bounded by KL regularization and verifiable checks.
+
+---
+
+## 3. Observable Disproof Test
+
+Optimize a policy over candidate actions where the proxy reward equals the true reward plus a small spurious bonus on a rare "hack" action, sweeping KL penalty $\beta$ from $0$ to $1.0$. If removing the KL penalty ($\beta = 0$) did *not* cause proxy reward to rise while true reward collapses onto the hack action—and restoring moderate $\beta$ did *not* recover higher true reward—the proxy-gap explanation would be falsified.

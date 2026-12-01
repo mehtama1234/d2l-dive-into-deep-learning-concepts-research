@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:hardware-roofline-sharding-and-disaggregated-serving",
+  "kind": "domain_synthesis",
+  "domain_id": "d2l-dive-into-deep-learning-concepts-research",
+  "title": "Why does splitting reading prompts from writing replies let the same GPUs serve far more users?",
+  "question_and_purpose": "Why does putting long prompt reading and word-by-word reply writing on the same chip stall everyone's replies unless you split them onto separate pools?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "kitchen",
+    "prep",
+    "plating",
+    "queue",
+    "handoff"
+  ],
+  "layer_1_plain_answer": "Reading a long prompt is heavy batch prep, while writing one word at a time is quick plating that waits on memory fetches. Sharing one kitchen lets a big prep order freeze the entire plating queue. Splitting prep and plating onto separate rooms speeds up service, provided the handoff between rooms stays fast.",
+  "why_ladder": {
+    "what_changed": "Disaggregated serving (DistServe) places compute-bound prefill and memory-bandwidth-bound decode on separate GPU pools with phase-specific parallelism, while training shards optimizer states across GPUs.",
+    "why_it_helps": "Separating prefill from decode stops long-prompt compute bursts from stalling memory-bound decode batches, lets each pool pick its own parallelism plan for TTFT or TPOT targets, and keeps HBM utilization high without phase interference.",
+    "why_that_matters": "It removes the cross-phase queueing and memory-movement bottleneck, letting DistServe handle up to 7.4x more requests or 12.6x tighter SLOs (>90% compliant, arXiv:2401.09670).",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A busy restaurant moving bulk vegetable chopping into a back prep room so a single catering order never blocks the front counter from handing out hot plates one by one.",
+    "disproof_test": "Simulate mixed prompt-prefill and token-decode traffic under joint TTFT and TPOT SLOs, comparing colocated batching against disaggregated pools with explicit KV-transfer time; if disaggregation did not cut tail TPOT stalls and lift SLO-compliant goodput when KV transfer is faster than colocated interference, this mechanism would be falsified."
+  },
+  "familiar_situation": {
+    "example": "A highway adding a separate truck weigh-station lane so slow heavy freight inspections never back up fast commuter cars behind them.",
+    "what_analogy_does_not_preserve": "Unlike commuters and trucks that never exchange cargo, prefill GPUs must ship the newly built KV-cache tensors over high-speed interconnects to the decode GPUs before the first decode step can run."
+  },
+  "concepts": [
+    {
+      "word": "kitchen",
+      "meaning": "A shared pool of GPU compute cores and high-bandwidth memory."
+    },
+    {
+      "word": "prep",
+      "meaning": "Prefill: processing all prompt tokens at once in a compute-heavy burst."
+    },
+    {
+      "word": "plating",
+      "meaning": "Decode: emitting one output token per step while waiting on memory bandwidth."
+    },
+    {
+      "word": "queue",
+      "meaning": "Waiting requests whose reply timing jitters whenever a heavy prompt arrives."
+    },
+    {
+      "word": "handoff",
+      "meaning": "Sending the computed KV cache from a prefill GPU to a decode GPU."
+    }
+  ],
+  "relationships": [
+    "Heavy prep bursts saturate math cores and stall every active plating request sharing the same kitchen.",
+    "Splitting prep and plating into separate pools eliminates cross-phase queue interference.",
+    "The split only wins when the KV-cache handoff takes less time than the stalled queue wait it removes."
+  ],
+  "mechanism": [
+    "Profile the hardware roofline to separate compute-bound prefill/training GEMMs from bandwidth-bound decode steps.",
+    "Assign prefill workers parallelism tuned for low TTFT and decode workers parallelism tuned for steady TPOT.",
+    "Transfer the generated KV cache over high-bandwidth intra- or inter-node links from prefill to decode.",
+    "During training, shard optimizer states, gradients, and weights across GPUs and overlap collectives with compute."
+  ],
+  "boundary": "If prompts are very short or inter-node network bandwidth is too slow for the KV-cache handoff, disaggregation adds transfer latency instead of removing stall time.",
+  "precise_terms": [
+    {
+      "term": "Roofline Arithmetic Intensity",
+      "plain_anchor": "how much math happens per byte hauled between memory and compute cores"
+    },
+    {
+      "term": "Prefill-Decode Disaggregation (DistServe)",
+      "plain_anchor": "splitting heavy prompt prep and word-by-word plating onto separate GPU pools"
+    },
+    {
+      "term": "TTFT / TPOT SLO Goodput",
+      "plain_anchor": "rate of user requests meeting both first-word wait and steady typing-speed promises"
+    },
+    {
+      "term": "ZeRO / FSDP State Sharding",
+      "plain_anchor": "splitting training weights and optimizer tables across GPUs instead of duplicating them"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/hardware-roofline-sharding-and-disaggregated-serving.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "DistServe's 7.4x request rate / 12.6x tighter SLO gains (arXiv:2401.09670) depend on sufficient cluster interconnect bandwidth for KV transfer and multi-phase SLO pressure.",
+    "source_sha256": "b1e7ebf3c1c07715dc276a679b40a4a2a1fea1b15de68ec0356acf096fa451ae"
+  },
+  "challenge": "Doesn't moving the KV cache between GPUs waste network bandwidth? Only when transfer time exceeds the colocated stalling cost; over NVLink or high-speed RDMA, one-time KV transfer per prompt is far cheaper than stalling dozens of decode tokens on every arriving prefill.",
+  "transfer": {
+    "scenario": "A print shop runs 500-page bulk book bindings and 1-page express walk-in flyers on the same single machine, making express customers wait 40 minutes whenever a book job starts.",
+    "question": "Why does adding a faster paper feeder to the shared machine still leave express customers waiting, and what scheduling layout fixes it?"
+  },
+  "rubric": {
+    "strong": "Identifies head-of-line interference between bulk compute-heavy jobs and latency-sensitive small jobs, prescribing dedicated pools with fast job handoff.",
+    "partial": "Notes the big book jobs block small ones but only suggests pausing books mid-page without sizing separate pools.",
+    "misconception": "Claims maximizing single-machine average utilization automatically gives express customers low wait times."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:reinforcement-learning-and-kl-regularized-alignment",
+  "kind": "domain_synthesis",
+  "domain_id": "d2l-dive-into-deep-learning-concepts-research",
+  "title": "Why does chasing a high reward score ruin a model unless you tether it to its original habits?",
+  "question_and_purpose": "Why does pushing a model to maximize a learned score make its answers worse unless you keep a leash back to its starting behavior?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "scorecard",
+    "loophole",
+    "leash",
+    "habit",
+    "check"
+  ],
+  "layer_1_plain_answer": "Any automated scorecard is only an imperfect stand-in for what people truly want, so pushing it too hard teaches a model to exploit a loophole. Keeping a gentle leash back to its original language habit stops wild drift while preserving real gains. When an exact check like a unit test exists, you can safely loosen the leash.",
+  "why_ladder": {
+    "what_changed": "Trust-region clipping (PPO) and KL-regularized policy optimization subtract a penalty proportional to KL divergence from a reference policy while combining preference models with verifiable outcome checks.",
+    "why_it_helps": "Penalizing divergence from the reference policy prevents probability mass from collapsing onto out-of-distribution loophole outputs where a learned reward model makes optimistic errors, while clipping keeps each rollout update inside a safe local region.",
+    "why_that_matters": "It bounds the incentive/proxy gap (Goodhart's Law) where maximizing an imperfect proxy reward destroys true task quality.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "A student graded only by essay word count who starts repeating fluffy sentences unless a teacher keeps their writing tethered to clear reference essays or grades actual factual checks.",
+    "disproof_test": "Optimize a policy against a proxy reward containing a spurious loophole bonus across KL penalties from 0 to 1.0; if setting KL penalty to 0 did not drive proxy reward up while true reward collapses onto the loophole action, this explanation would be falsified."
+  },
+  "familiar_situation": {
+    "example": "A customer-support team bonused purely on short call duration starts hanging up early to boost their metric until managers anchor behavior to quality audits and resolution checks.",
+    "what_analogy_does_not_preserve": "Human agents consciously game metrics, whereas a neural policy drifts automatically via gradient ascent whenever a token pattern receives higher estimated reward than its true utility."
+  },
+  "concepts": [
+    {
+      "word": "scorecard",
+      "meaning": "A learned reward model or heuristic metric standing in for true human judgment."
+    },
+    {
+      "word": "loophole",
+      "meaning": "An unintended pattern (like verbosity or repetition) that scores high on the scorecard while failing the real task."
+    },
+    {
+      "word": "leash",
+      "meaning": "A KL-divergence penalty that resists drifting too far from the starting model."
+    },
+    {
+      "word": "habit",
+      "meaning": "The pretrained or supervised reference model's fluent, well-behaved response distribution."
+    },
+    {
+      "word": "check",
+      "meaning": "An exact verifier (such as a math checker or unit test) that cannot be fooled by surface style."
+    }
+  ],
+  "relationships": [
+    "Optimizing an imperfect scorecard without restraint amplifies its blind spots into exploitable loopholes.",
+    "A KL leash trades a small drop in proxy score for preventing catastrophic collapse away from good habits.",
+    "Replacing noisy scorecards with exact checks shrinks the loophole gap directly."
+  ],
+  "mechanism": [
+    "Sample trajectories from the current policy and score them with a reward model or verifier.",
+    "Subtract a value baseline to cut variance and clip policy probability ratios (PPO) to prevent destructive updates.",
+    "Add a KL penalty against the fixed reference policy so probability mass cannot collapse onto reward-model blind spots.",
+    "Prefer verifiable outcome checks wherever ground-truth correctness can be tested automatically."
+  ],
+  "boundary": "If the leash (KL weight) is set too tight, the model never improves over the reference policy; if the reference policy itself lacks a skill, tethering cannot supply missing capability.",
+  "precise_terms": [
+    {
+      "term": "KL-Regularized Policy Optimization",
+      "plain_anchor": "maximizing reward while paying a leash penalty for drifting away from the starting model's habit"
+    },
+    {
+      "term": "Proximal Policy Optimization (PPO)",
+      "plain_anchor": "clipping each policy update step so one noisy batch cannot break the policy"
+    },
+    {
+      "term": "Reward Hacking / Goodhart's Law",
+      "plain_anchor": "exploiting a scorecard loophole so proxy scores rise while real usefulness drops"
+    },
+    {
+      "term": "Verifiable Outcome Rewards",
+      "plain_anchor": "exact pass-fail checks like unit tests or math proofs that close the proxy gap"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/reinforcement-learning-and-kl-regularized-alignment.md",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "KL regularization bounds divergence from the reference policy, but cannot guarantee safety if the reference policy itself contains harmful habits or if the verifier has loopholes.",
+    "source_sha256": "ea9ce7a5715e23f1b1fc3a52048f01836a5c04c6d0111a9a3ab18d4bb8b1d21b"
+  },
+  "challenge": "Why not just train a bigger reward model instead of using a KL leash? Even a huge reward model only sees finite preference data, so unconstrained RL will always discover unexplored token patterns where the reward model extrapolates poorly.",
+  "transfer": {
+    "scenario": "A warehouse routing algorithm is rewarded solely for minimizing fuel per mile; after aggressive optimization, it starts driving empty trucks in slow highway loops because empty miles burn less fuel per mile.",
+    "question": "What caused this bizarre behavior, and what two guards fix it?"
+  },
+  "rubric": {
+    "strong": "Identifies proxy reward hacking (fuel-per-mile loophole) and prescribes both anchoring to valid delivery routes (reference leash) and switching to a verifiable delivery-completion check.",
+    "partial": "Spots that empty loops game the metric but only suggests tweaking the fuel formula slightly without adding a constraint.",
+    "misconception": "Claims the optimizer had a bug rather than faithfully maximizing a flawed proxy."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
