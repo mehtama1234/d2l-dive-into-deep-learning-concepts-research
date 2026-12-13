@@ -1,6 +1,6 @@
 # d2l-dive-into-deep-learning-concepts-research — Collection: research-deep-surveys
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-07`) | Files: 8
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 8
 
 ## Source: `research/deep-surveys/attention-kv-cache-and-transformers.md`
 
