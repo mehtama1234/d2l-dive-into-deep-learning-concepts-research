@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 02 · Evidence · d2l-dive-into-deep-learning-concepts-research S2S</title>
+<meta name="description" content="Evidence and SHA-256 provenance register for d2l-dive-into-deep-learning-concepts-research.">
+<meta name="theme-color" content="#3a2e26">
+<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/s2s-platform.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">S2S</span>
+      <span>D2L-DIVE-INTO-DEEP-LEARNING-CONCEPTS-RESEARCH</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav" id="nav">
+        <li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html" aria-current="page">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li>
+        <li><a href="../studio.html">Studio ↗</a></li>
+        <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="sec" aria-labelledby="h1-ev">
+  <div class="wrap">
+    <p class="eyebrow">Sheet 02 · Evidence &amp; Provenance Register</p>
+    <h1 id="h1-ev">Every claim, <em>pinned to a file and SHA-256 hash</em></h1>
+    <p class="lead">Auditable ledger generated directly from <code>papers/findings-ledger.json</code> and <code>data/exports/lab-verification-results.json</code>. No synthetic benchmarks or unverified numbers.</p>
+
+    <div class="grid g4" style="margin:22px 0">
+      <div class="card"><p class="eyebrow">Pinned Papers</p><div class="kpi-val s2s-num">0</div><p>In findings-ledger.json</p></div>
+      <div class="card"><p class="eyebrow">SHA-256 Verified</p><div class="kpi-val s2s-num">0</div><p>Local file hashes pinned</p></div>
+      <div class="card"><p class="eyebrow">Zero-GPU Labs</p><div class="kpi-val s2s-num">8</div><p>Deterministic Python PASS</p></div>
+      <div class="card focus"><p class="eyebrow">Review Gate</p><div class="kpi-val rust s2s-num">8 / 8</div><p>Held at claims_allowed: false</p></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px">
+      <input type="search" id="ev-search" placeholder="Filter papers by title, hash, or mechanism..." style="max-width:360px" aria-label="Filter papers">
+      <div class="btn-row" role="group" aria-label="Filter by lens">
+        <button class="chip" type="button" data-lens-filter="all" aria-pressed="true">All lenses</button>
+        <button class="chip" type="button" data-lens-filter="academia" aria-pressed="false">Academia</button>
+        <button class="chip" type="button" data-lens-filter="industrial_lab" aria-pressed="false">Industrial lab</button>
+        <button class="chip" type="button" data-lens-filter="industry" aria-pressed="false">Industry</button>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table id="papers-tbl">
+        <thead><tr><th>Paper ID</th><th>Finding &amp; Measured Delta</th><th>Lens</th><th>Limit</th><th>Pinned Source &amp; Hash</th><th>Unlocks</th></tr></thead>
+        <tbody><tr><td colspan="6"><span class="ghost-tag">— · papers/findings-ledger.json not wired</span></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="labs" style="padding-top:8px" aria-labelledby="h2-labs">
+  <div class="wrap">
+    <p class="eyebrow">Deterministic Verification · data/exports/lab-verification-results.json</p>
+    <h2 id="h2-labs" style="margin:6px 0 16px">Zero-GPU Python labs <em>reproducible in milliseconds</em></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Lab ID</th><th>Topic</th><th>Fundamental Limit</th><th>Verified Metrics</th><th>Takeaway</th></tr></thead>
+        <tbody><tr><td class="mono" style="font-size:12px">lab01_gradient_flow</td><td><strong>Gradient Flow, Residual Connections, Normalization &amp; Inductive Bias</strong></td><td><span class="badge rust">feedback_or_delay</span></td><td class="mono" style="font-size:12px">depth_layers=30 · plain_gain_0.85_grad_norm=0.007631 · plain_gain_1.15_grad_norm=66.212 · plain_explode_to_vanish_ratio=8677.0</td><td style="font-size:13.5px;color:var(--s2s-muted)">Across 30 layers, a 15% per-layer gain error collapses plain backprop to 0.0076 or explodes it to 66.2 (an ~8,680x spread), whereas an identity skip path with 1/sqrt(L) branch scaling keeps backward signal gain near 3.0.</td></tr><tr><td class="mono" style="font-size:12px">lab02_muon_vs_adamw</td><td><strong>Modern Optimization from SGD &amp; AdamW to Matrix-Orthogonalized Muon</strong></td><td><span class="badge rust">boundary_constraint</span></td><td class="mono" style="font-size:12px">steps=120 · condition_number_hessian=10000 · sgd_param_error=1.4153 · adamw_param_error=2.8107</td><td style="font-size:13.5px;color:var(--s2s-muted)">On a rotated ill-conditioned matrix task (Hessian condition number 10,000), orthogonalizing momentum via Newton-Schulz (Muon) equalizes progress across coupled singular modes, cutting parameter error well below both SGD and diagonal AdamW.</td></tr><tr><td class="mono" style="font-size:12px">lab03_kv_cache_bandwidth</td><td><strong>Attention Mechanisms, Transformers, KV-Cache Compression &amp; Mixture of Experts</strong></td><td><span class="badge rust">waiting_or_movement</span></td><td class="mono" style="font-size:12px">context_tokens=16384 · mha_kv_cache_gb=34.36 · gqa_kv_cache_gb=4.295 · mla_kv_cache_gb=1.208</td><td style="font-size:13.5px;color:var(--s2s-muted)">At 16K context across 64 layers, standard MHA moves 34.36 GB of KV cache per decoded token (capping speed near 97 tok/s even ignoring weights); GQA cuts this 8x, and MLA cuts KV traffic ~28.4x to 1.21 GB/token.</td></tr><tr><td class="mono" style="font-size:12px">lab04_ssm_capacity</td><td><strong>State Space Models, Delta-Rule Matrix Memory &amp; Hybrid Sequence Architectures</strong></td><td><span class="badge rust">information</span></td><td class="mono" style="font-size:12px">state_dim_d=16 · recall_cos_n8_additive=0.8628 · recall_cos_n8_delta_rule=0.8823 · recall_cos_n16_delta_rule=0.7123</td><td style="font-size:13.5px;color:var(--s2s-muted)">Below state capacity (N=8 &lt; d=16), Delta-Rule erasure lifts recall cosine similarity above additive superposition; once stored facts exceed state dimension (N=64 &gt;&gt; d=16), both fixed-size states degrade sharply while exact attention lookup stays at 1.0.</td></tr><tr><td class="mono" style="font-size:12px">lab05_disaggregated_serving</td><td><strong>GPU Roofline, Distributed State Sharding &amp; Disaggregated Prefill-Decode Serving</strong></td><td><span class="badge rust">waiting_or_movement</span></td><td class="mono" style="font-size:12px">tpot_slo_ms=35.0 · ttft_slo_ms=250.0 · colocated_p95_tpot_ms=138.0 · colocated_tpot_slo_pass_pct=83.3</td><td style="font-size:13.5px;color:var(--s2s-muted)">Colocating 120 ms prompt prefills with 18 ms decode steps spikes p95 TPOT to 138 ms (violating a 35 ms SLO); disaggregating pools pays a one-time 12 ms KV handoff on TTFT (132 ms &lt;= 250 ms) while cutting p95 TPOT 7.67x back to 18 ms.</td></tr><tr><td class="mono" style="font-size:12px">lab06_kl_reward_hacking</td><td><strong>Reinforcement Learning, Policy Gradients, Trust Regions &amp; KL-Regularized Sequence Optimization</strong></td><td><span class="badge rust">incentive_or_proxy_gap</span></td><td class="mono" style="font-size:12px">reference_true_reward=0.684 · unconstrained_proxy_reward=1.35 · unconstrained_true_reward=-0.4 · kl_beta_0.35_proxy_reward=0.8224</td><td style="font-size:13.5px;color:var(--s2s-muted)">Without a KL leash (beta=0), maximizing proxy reward pushes proxy score to 1.35 while crashing true utility from 0.684 to -0.400 via the rare loophole; KL anchoring (beta=0.35) lifts true utility to 0.800 while keeping loophole probability contained.</td></tr><tr><td class="mono" style="font-size:12px">lab07_flow_matching_steps</td><td><strong>Score-Based Diffusion, Flow Matching &amp; Few-Step Generative Sampling</strong></td><td><span class="badge rust">sample_support</span></td><td class="mono" style="font-size:12px">curved_path_2step_error=6.7672 · curved_path_4step_error=3.3836 · curved_path_32step_error=0.4229 · straight_flow_2step_error=0.0</td><td style="font-size:13.5px;color:var(--s2s-muted)">Coarse Euler integration along a curved transport path suffers huge overshoot at 2-4 steps (errors 6.78 and 3.39), needing 32+ steps to shrink; straightening the velocity path (Flow Matching) eliminates curvature discretization error even at 2 steps.</td></tr><tr><td class="mono" style="font-size:12px">lab08_overtraining_scaling</td><td><strong>Pretraining Data Curation, Inference-Aware Scaling Laws, RAG &amp; Contamination-Free Evaluation</strong></td><td><span class="badge rust">incentive_or_proxy_gap</span></td><td class="mono" style="font-size:12px">matched_loss=2.005 · chinchilla_N_b=14.6 · chinchilla_D_b=1141.7 · overtrained_N_b=7.3</td><td style="font-size:13.5px;color:var(--s2s-muted)">At matched validation loss (2.0050), a 2x-smaller overtrained model (7.30B params on 2758B tokens) costs 1.21x more training FLOPs than the Chinchilla optimum, yet slashes total train+serve FLOPs by 45.5% over 50T served tokens.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ft dk">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">d2l-dive-into-deep-learning-concepts-research · Sense-to-Silicon Drawing Set</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every paper hash, Zero-GPU lab metric, product specification, and review-gate count is generated directly from <code>d2l-dive-into-deep-learning-concepts-research</code>. Drafts remain <code>claims_allowed: false</code> until human Meaning Review.</p>
+    </div>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+  </div>
+</footer>
+<script src="kit/s2s-platform.js" defer></script>
+<script>
+(function(){
+  const q = document.getElementById("ev-search");
+  const rows = Array.from(document.querySelectorAll("#papers-tbl tbody tr"));
+  const chips = Array.from(document.querySelectorAll("[data-lens-filter]"));
+  let activeLens = "all";
+  function apply(){
+    const term = (q ? q.value : "").trim().toLowerCase();
+    rows.forEach(r => {
+      const lens = r.getAttribute("data-lens") || "";
+      const txt = r.textContent.toLowerCase();
+      const okLens = activeLens === "all" || lens === activeLens;
+      const okTerm = !term || txt.includes(term);
+      r.style.display = (okLens && okTerm) ? "" : "none";
+    });
+  }
+  if (q) q.addEventListener("input", apply);
+  chips.forEach(c => c.addEventListener("click", () => {
+    activeLens = c.getAttribute("data-lens-filter");
+    chips.forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    apply();
+  }));
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Signal-Desk Backfill & New-Content Queue — `d2l-dive-into-deep-learning-concepts-research`
 
-Generated: `2026-12-13` | Source type: `course` | Drive subfolder: `Signal-Desk-NotebookLM/d2l-dive-into-deep-learning-concepts-research/`
+Generated: `2026-12-15` | Source type: `course` | Drive subfolder: `Signal-Desk-NotebookLM/d2l-dive-into-deep-learning-concepts-research/`
 Files scanned: **30** (`0` new, `0` changed, `30` unchanged) | Existing MML packets: **8** | Clusters: **3**
 
 ## Bounded Promotion Waves (4 Topics per Wave)
