@@ -1,6 +1,6 @@
 # d2l-dive-into-deep-learning-concepts-research — Collection: raw-material
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 21
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-21`) | Files: 21
 
 ## Source: `raw-material/extracted/part1-basics-pytorch.txt`
 
