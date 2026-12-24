@@ -1,7 +1,7 @@
 {
   "handoff": {
     "schema_version": "mission-spec-handoff.v1",
-    "mission_id": "mission-d2l-dive-into-deep-learning-concepts-research-s2s",
+    "mission_id": "mission-d2l-dive-into-deep-learning-concepts-research-guide",
     "source_repo": "d2l-dive-into-deep-learning-concepts-research",
     "source_path": "signal-desk.json",
     "source_sha256": "bcaee9cbfc4b905f745f5022f850f07a4e570a7ceed3854aab4c47de2e0bebf1",
