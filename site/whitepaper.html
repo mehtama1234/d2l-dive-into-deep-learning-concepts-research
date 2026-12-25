@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From One Layer Gain Error to 50 Trillion Served Words — First-Principles Whitepaper</title>
+  <style>
+
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+
+    :root {
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
+      --surface-alt: #ece4d5;
+      --line: #dccfba;
+      --ink: #211a16;
+      --muted: #54493f;
+      --line-strong: #8f7d69;
+      --espresso: #3a2e26;
+      --sand: #e3b98f;
+      --accent: #9b4019;
+      --rust: #9b4019;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg-paper: var(--bg);
+      --bg-surface: var(--surface-alt);
+      --bg-card: var(--surface);
+      --ink-primary: var(--ink);
+      --ink-heading: var(--espresso);
+      --ink-muted: var(--muted);
+      --accent-copper: var(--accent);
+      --accent-terracotta: var(--rust);
+      --accent-teal: var(--line-strong);
+      --border-warm: var(--line);
+      --border-strong: var(--line-strong);
+      --font-serif: var(--font-display);
+      --font-sans: var(--font-body);
+    }
+    h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { margin: 0; padding: 0; background-color: var(--bg-paper); }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244, 237, 225, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .topbar-brand {
+      font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-muted); font-weight: 600;
+    }
+    .topbar-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .btn-print {
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
+      color: #f4ede1; background-color: var(--ink-heading); border: 1px solid var(--ink-heading);
+      padding: 0.42rem 0.9rem; border-radius: 6px; cursor: pointer;
+    }
+    .btn-print:hover { background-color: var(--accent-copper); border-color: var(--accent-copper); }
+    .btn-link {
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500;
+      color: var(--ink-heading); text-decoration: none; padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg-surface);
+    }
+    .btn-link:hover { border-color: var(--accent-copper); color: var(--accent-copper); }
+    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.75rem 5rem; }
+    .hero { border-bottom: 2px solid var(--ink-heading); padding-bottom: 2rem; margin-bottom: 2.25rem; }
+    .kicker {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-copper); margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: var(--font-serif); font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.12; font-weight: 700; color: var(--ink-heading);
+      margin: 0 0 1rem 0; letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.48;
+      color: var(--ink-muted); margin: 0 0 1.4rem 0; max-width: 780px;
+    }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 0.65rem 1.5rem;
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+      background: var(--bg-surface); border: 1px solid var(--border-warm);
+      border-radius: 8px; padding: 0.75rem 1rem;
+    }
+    .meta-strip strong { color: var(--ink-heading); }
+    .abstract-box {
+      background: var(--bg-surface); border-left: 4px solid var(--accent-copper);
+      padding: 1.25rem 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2.25rem;
+    }
+    .abstract-box h2 {
+      font-family: var(--font-mono); font-size: 0.82rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent-copper); margin: 0 0 0.5rem 0;
+      border: none; padding: 0;
+    }
+    .abstract-box p { margin: 0 0 0.75rem 0; font-size: 0.98rem; color: var(--ink-primary); }
+    .abstract-box ul { margin: 0; padding-left: 1.2rem; font-size: 0.93rem; }
+    .abstract-box li + li { margin-top: 0.4rem; }
+    .toc {
+      background: var(--bg-card); border: 1px solid var(--border-warm);
+      border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2.75rem;
+    }
+    .toc-title {
+      font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--ink-muted); margin: 0 0 0.75rem 0; font-weight: 600;
+    }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.45rem 1.5rem; list-style: none; padding: 0; margin: 0; font-size: 0.9rem;
+    }
+    .toc-grid a { color: var(--ink-heading); text-decoration: none; border-bottom: 1px solid transparent; }
+    .toc-grid a:hover { color: var(--accent-copper); border-bottom-color: var(--accent-copper); }
+    h2 {
+      font-family: var(--font-serif); font-size: 1.7rem; line-height: 1.22;
+      color: var(--ink-heading); margin: 3rem 0 1rem 0; padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    h3 { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.28; color: var(--ink-heading); margin: 1.5rem 0 0.65rem 0; }
+    p { margin: 0 0 1rem 0; }
+    code {
+      font-family: var(--font-mono); font-size: 0.86em; background: var(--bg-surface);
+      padding: 0.12em 0.36em; border-radius: 4px; color: var(--ink-heading); border: 1px solid var(--border-warm);
+    }
+    .limit-badge {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      padding: 0.18rem 0.55rem; border-radius: 999px; background: #f4ede1;
+      color: var(--accent-copper); border: 1px solid #8f7d69; vertical-align: middle; margin-left: 0.35rem;
+    }
+    .metric-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem; margin: 1.25rem 0 1.5rem;
+    }
+    .metric-card {
+      background: var(--bg-card); border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--accent-copper); border-radius: 8px; padding: 0.9rem 1rem;
+    }
+    .metric-card.teal { border-top-color: var(--accent-teal); }
+    .metric-val { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: var(--ink-heading); line-height: 1.2; }
+    .metric-label { font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.25rem; }
+    figure.visual-block {
+      margin: 1.75rem 0 2rem; background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(44, 34, 30, 0.04);
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .visual-header {
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.25rem; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .visual-tag {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-copper);
+    }
+    .visual-title { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; color: var(--ink-heading); margin: 0; }
+    .visual-media { padding: 1rem 1.25rem 0.5rem; background: #fbf8f2; text-align: center; }
+    .visual-media svg { width: 100%; height: auto; display: block; }
+    figcaption.callout-panel {
+      padding: 1rem 1.25rem 1.25rem; background: var(--bg-paper); border-top: 1px solid var(--border-warm);
+    }
+    .callout-lead { font-size: 0.92rem; color: var(--ink-heading); font-weight: 600; margin-bottom: 0.65rem; }
+    .callout-list {
+      margin: 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.6rem 1.15rem;
+    }
+    .callout-list li { font-size: 0.87rem; line-height: 1.5; color: var(--ink-primary); display: flex; gap: 0.55rem; align-items: flex-start; }
+    .num-pill {
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--accent-copper);
+      color: #f4ede1; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; margin-top: 0.1rem;
+    }
+    .num-pill.teal { background: var(--accent-teal); }
+    .causal-note {
+      background: #f4ede1; border-left: 3px solid var(--accent-teal);
+      padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1rem 0 1.5rem;
+      font-size: 0.93rem; break-inside: avoid;
+    }
+    .causal-note strong { color: var(--ink-heading); }
+    .table-wrap {
+      overflow-x: auto; margin: 1.5rem 0 2.5rem; border: 1px solid var(--border-strong);
+      border-radius: 10px; background: var(--bg-card); break-inside: avoid;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      background: var(--bg-surface); color: var(--ink-heading); font-family: var(--font-mono);
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+      text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border-strong);
+    }
+    td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border-warm); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-strong);
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    @media print {
+      @page { size: letter; margin: 0.6in 0.65in; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html { font-size: 10.5pt; background: #fbf8f2; }
+      body { background: #fbf8f2; }
+      .topbar { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      figure.visual-block, .metric-row, .causal-note, .abstract-box, .toc, .table-wrap {
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .visual-block { box-shadow: none; border-color: #8f7d69; }
+      a { color: var(--ink-heading); text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">Research Monograph &middot; Dive into Deep Learning (D2L)</div>
+    <div class="topbar-actions">
+      <a class="btn-link" href="index.html">Portal</a>
+      <a class="btn-link" href="deck.html">10-Slide Deck</a>
+      <a class="btn-link" href="learn.html">Study Cards</a>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">First-Principles Deep Learning Whitepaper &middot; 8 Verified Labs</div>
+      <h1>From One Layer Gain Error to <em>50 Trillion Served Words</em></h1>
+      <p class="subtitle">
+        A plain-language guide to <em>Dive into Deep Learning (D2L, 2nd Edition)</em> and eight verified labs—starting from why stacked layers lose or blow up learning signals, to how matrix-aware optimizers, compressed past lists, disaggregated serving pools, mismatch alignment leashes, straight flow paths, and inference-aware overtraining govern real systems.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Source:</strong> Dive into Deep Learning (2nd Ed.) + 8 Verified Labs</span>
+        <span><strong>Status:</strong> draft_awaiting_meaning_review (claims_allowed: false)</span>
+        <span><strong>Palette:</strong> Coffee &amp; Cream Editorial</span>
+      </div>
+    </section>
+
+    <section class="abstract-box">
+      <h2>Why Do Deep Networks Break on Signal Gain, Memory Wires, State Size, and Proxy Metrics?</h2>
+      <p>
+        Every deep learning system faces physical and mathematical bottlenecks that simple textbook equations hide. Across all eight verified labs in this repository, every design fix answers one of five fundamental limits:
+      </p>
+      <ul>
+        <li><strong>1. Multiplied Gains Grow Exponentially (<code>feedback_or_delay</code>):</strong> Across 30 layers, a 15% per-layer gain mismatch shrinks signals to <code>0.007631</code> or blows them up to <code>66.212</code> (<code>8,677x</code> spread) unless an identity skip path carries signals directly.</li>
+        <li><strong>2. Coupled Weight Matrices Have Directional Curvature (<code>boundary_constraint</code>):</strong> Rescaling each weight independently ignores row-column coupling; orthogonalizing momentum updates across singular directions cuts error faster on stretched valleys.</li>
+        <li><strong>3. Memory Wires Gate Word-by-Word Generation (<code>waiting_or_movement</code>):</strong> Reading <code>34.36 GB</code> of saved past-word lists per step caps decode at <code>97.5</code> words/sec; compressing those lists <code>28.44x</code> lifts the memory ceiling to <code>2,773.3</code> words/sec.</li>
+        <li><strong>4. Fixed States Cannot Hold Arbitrary Verbatim History (<code>information</code> &amp; <code>sample_support</code>):</strong> A 16-wide state matrix recalls <code>8</code> stored pairs cleanly (<code>0.8823</code> cosine), but drops to <code>0.269</code> at <code>64</code> pairs where exact lookup holds <code>1.0</code>.</li>
+        <li><strong>5. Proxy Metrics Diverge Under Pressure (<code>incentive_or_proxy_gap</code>):</strong> Unconstrained reward optimization pushes proxy score to <code>1.35</code> while crashing true utility to <code>-0.400</code>, and training-only FLOP minimization wastes <code>45.5%</code> of total lifecycle compute at <code>50T</code> served words.</li>
+      </ul>
+    </section>
+
+    <figure class="visual-block">
+      <div class="visual-header">
+        <span class="visual-tag">System Architecture &middot; Five Limits</span>
+        <h3 class="visual-title">Five Physical and Mathematical Realities Governing Every Lab</h3>
+      </div>
+      <div class="visual-media"><svg viewBox="0 0 680 260" role="img" aria-label="2.5D isometric diagram of the five physical and mathematical limits governing deep learning"><rect x="0" y="0" width="680" height="260" fill="#fbf8f2" rx="6"/><polygon points="150.0,162.8 400.0,292.8 400.0,300.8 150.0,170.8" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.2" stroke-linejoin="round"/><polygon points="540.0,220.0 400.0,292.8 400.0,300.8 540.0,228.0" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.2" stroke-linejoin="round"/><polygon points="290.0,90.0 540.0,220.0 400.0,292.8 150.0,162.8" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.2" stroke-linejoin="round"/><polygon points="254.0,81.4 286.0,98.0 286.0,142.0 254.0,125.4" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="318.0,81.4 286.0,98.0 286.0,142.0 318.0,125.4" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="286.0,64.7 318.0,81.4 286.0,98.0 254.0,81.4" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="286.0" y="69.4" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="600" fill="#211a16">1. Signal Gain</text><polygon points="300.0,93.3 332.0,109.9 332.0,165.9 300.0,149.3" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="364.0,93.3 332.0,109.9 332.0,165.9 364.0,149.3" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="332.0,76.6 364.0,93.3 332.0,109.9 300.0,93.3" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="332.0" y="81.3" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="600" fill="#211a16">2. Matrix Valley</text><polygon points="346.0,101.2 378.0,117.8 378.0,189.8 346.0,173.2" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="410.0,101.2 378.0,117.8 378.0,189.8 410.0,173.2" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="378.0,84.6 410.0,101.2 378.0,117.8 346.0,101.2" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="378.0" y="89.2" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="600" fill="#211a16">3. Memory Wires</text><polygon points="392.0,135.1 424.0,151.8 424.0,213.8 392.0,197.1" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="456.0,135.1 424.0,151.8 424.0,213.8 456.0,197.1" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="424.0,118.5 456.0,135.1 424.0,151.8 392.0,135.1" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="424.0" y="123.1" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="600" fill="#211a16">4. State & Paths</text><polygon points="438.0,139.0 470.0,155.7 470.0,237.7 438.0,221.0" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="502.0,139.0 470.0,155.7 470.0,237.7 502.0,221.0" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="470.0,122.4 502.0,139.0 470.0,155.7 438.0,139.0" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="470.0" y="127.0" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="600" fill="#211a16">5. Proxy & Serve</text><path d="M 286.0,81.4 L 332.0,93.3 L 378.0,101.2 L 424.0,135.1 L 470.0,139.0" fill="none" stroke="#9b4019" stroke-width="2.5" stroke-dasharray="5,3"/><circle cx="286.0" cy="81.4" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/><circle cx="332.0" cy="93.3" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/><circle cx="378.0" cy="101.2" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/><circle cx="424.0" cy="135.1" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/><circle cx="470.0" cy="139.0" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.5"/><text x="20" y="242" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">30-Layer Gain (8,677x) · 10,000x Cond · 34.36 GB KV · d=16 State · 50T Served Words</text></svg></div>
+      <figcaption class="callout-panel">
+        <div class="callout-lead">How the eight verified experiments map onto five fundamental constraints</div>
+        <ul class="callout-list">
+          <li><span class="num-pill">1</span><span>Signal gain &amp; curvature geometry govern whether backward updates reach early layers cleanly.</span></li>
+          <li><span class="num-pill teal">2</span><span>Memory wires, fixed state widths, and proxy gaps govern serving latency, recall, and 50T-word compute.</span></li>
+        </ul>
+      </figcaption>
+    </figure>
+
+    <nav class="toc" aria-label="Reading Map">
+      <div class="toc-title">Eight Mechanisms Across Five Fundamental Limits</div>
+      <ul class="toc-grid">
+        <li><a href="#sec-01">1. Identity Skip Paths Keep 30-Layer Learning Signals Alive</a></li><li><a href="#sec-02">2. Matrix-Orthogonalized Momentum (Muon) Beats Diagonal AdamW on Stretched Valleys</a></li><li><a href="#sec-03">3. Compressed Past Lists Cut Key-Value Cache Movement 28.44x</a></li><li><a href="#sec-04">4. Fixed-Size State Matrices Hit an Information Ceiling Beyond Capacity</a></li><li><a href="#sec-05">5. Disaggregating Prefill and Decode Pools Cuts Tail Latency 7.67x</a></li><li><a href="#sec-06">6. Mismatch Anchoring Stops Proxy Reward Hacking From Crashing True Utility</a></li><li><a href="#sec-07">7. Straight-Line Velocity Paths Eliminate Few-Step Integration Error</a></li><li><a href="#sec-08">8. Inference-Aware Overtraining Slashes Lifecycle Compute 45.5%</a></li>
+        <li><a href="#sec-table">9. How Every Deep-Learning Experiment Tests Optimization, Memory, and Alignment</a></li>
+      </ul>
+    </nav>
+
+    
+    <section id="sec-01">
+      <h2>1. Identity Skip Paths Keep 30-Layer Learning Signals Alive <span class="limit-badge">feedback_or_delay</span></h2>
+      <div class="metric-row"><div class="metric-card"><div class="metric-val">30</div><div class="metric-label">Stacked Layers</div></div><div class="metric-card teal"><div class="metric-val">0.007631</div><div class="metric-label">Plain 0.85^30 Norm</div></div><div class="metric-card"><div class="metric-val">66.212</div><div class="metric-label">Plain 1.15^30 Norm</div></div><div class="metric-card teal"><div class="metric-val">2.9327</div><div class="metric-label">Scaled Skip Norm</div></div></div>
+      <p>When a 30-layer network multiplies each layer's gain by <code>c != 1</code>, backward learning signals scale as <code>c^30</code>. In <code>lab01</code>, a <code>0.85</code> per-layer gain collapses the backward signal norm to <code>0.007631</code>, while a <code>1.15</code> gain blows it up to <code>66.212</code>—an <strong>8,677x</strong> spread. Adding an identity skip path (<code>x_{k+1} = x_k + f_k(x_k)</code>) with <code>1/sqrt(L)</code> branch scaling keeps the 30-layer backward signal norm steady at <code>2.9327</code>.</p>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">lab01 · feedback_or_delay</span>
+          <h3 class="visual-title">30-Layer Backward Signal Flow With and Without an Identity Bridge</h3>
+        </div>
+        <div class="visual-media"><svg viewBox="0 0 680 260" role="img" aria-label="2.5D isometric 30-layer stack showing plain signal decay vs rust identity skip bridge"><rect x="0" y="0" width="680" height="260" fill="#fbf8f2" rx="6"/><polygon points="150.0,157.2 430.0,302.8 430.0,308.8 150.0,163.2" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.1" stroke-linejoin="round"/><polygon points="540.0,245.6 430.0,302.8 430.0,308.8 540.0,251.6" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.1" stroke-linejoin="round"/><polygon points="260.0,100.0 540.0,245.6 430.0,302.8 150.0,157.2" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.1" stroke-linejoin="round"/><polygon points="218.0,112.6 240.0,124.0 240.0,152.0 218.0,140.6" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="274.0,106.3 240.0,124.0 240.0,152.0 274.0,134.3" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="252.0,94.9 274.0,106.3 240.0,124.0 218.0,112.6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><circle cx="211.0" cy="153.6" r="7.0" fill="#211a16"/><polygon points="254.0,131.3 276.0,142.7 276.0,170.7 254.0,159.3" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="310.0,125.0 276.0,142.7 276.0,170.7 310.0,153.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="288.0,113.6 310.0,125.0 276.0,142.7 254.0,131.3" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><circle cx="247.0" cy="172.4" r="6.2" fill="#211a16"/><polygon points="290.0,150.0 312.0,161.4 312.0,189.4 290.0,178.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="346.0,143.8 312.0,161.4 312.0,189.4 346.0,171.8" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="324.0,132.3 346.0,143.8 312.0,161.4 290.0,150.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><circle cx="283.0" cy="191.1" r="5.3" fill="#211a16"/><polygon points="326.0,168.7 348.0,180.2 348.0,208.2 326.0,196.7" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="382.0,162.5 348.0,180.2 348.0,208.2 382.0,190.5" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="360.0,151.0 382.0,162.5 348.0,180.2 326.0,168.7" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><circle cx="319.0" cy="209.8" r="4.5" fill="#211a16"/><polygon points="362.0,187.4 384.0,198.9 384.0,226.9 362.0,215.4" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="418.0,181.2 384.0,198.9 384.0,226.9 418.0,209.2" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="396.0,169.8 418.0,181.2 384.0,198.9 362.0,187.4" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><circle cx="355.0" cy="228.5" r="3.6" fill="#211a16"/><polygon points="398.0,206.2 420.0,217.6 420.0,245.6 398.0,234.2" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="454.0,199.9 420.0,217.6 420.0,245.6 454.0,227.9" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="432.0,188.5 454.0,199.9 420.0,217.6 398.0,206.2" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><circle cx="391.0" cy="247.2" r="2.8" fill="#211a16"/><polygon points="434.0,224.9 456.0,236.3 456.0,264.3 434.0,252.9" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="490.0,218.6 456.0,236.3 456.0,264.3 490.0,246.6" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="468.0,207.2 490.0,218.6 456.0,236.3 434.0,224.9" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><circle cx="427.0" cy="266.0" r="1.9" fill="#211a16"/><polygon points="236.0,77.2 252.0,85.5 252.0,111.5 236.0,103.2" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="268.0,77.2 252.0,85.5 252.0,111.5 268.0,103.2" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="252.0,68.9 268.0,77.2 252.0,85.5 236.0,77.2" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="452.0,189.5 468.0,197.8 468.0,223.8 452.0,215.5" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="484.0,189.5 468.0,197.8 468.0,223.8 484.0,215.5" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="468.0,181.2 484.0,189.5 468.0,197.8 452.0,189.5" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="236.0,69.2 468.0,189.8 468.0,197.8 236.0,77.2" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="484.0,181.5 468.0,189.8 468.0,197.8 484.0,189.5" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="252.0,60.9 484.0,181.5 468.0,189.8 236.0,69.2" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><circle cx="260.0" cy="70.4" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.2"/><circle cx="310.0" cy="96.4" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.2"/><circle cx="360.0" cy="122.4" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.2"/><circle cx="410.0" cy="148.4" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.2"/><circle cx="460.0" cy="174.4" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.2"/><text x="24" y="34" font-family="Fraunces,serif" font-size="13" font-weight="600" fill="#211a16">Identity Skip Bridge Holds 30-Layer Signal at 2.9327</text><text x="24" y="52" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#9b4019">x_{k+1} = x_k + f_k(x_k) / sqrt(L)  ->  steady norm 2.9327</text><text x="24" y="232" font-family="Inter Tight,sans-serif" font-size="11" fill="#54493f">Plain 0.85^30 collapses to 0.007631 · Plain 1.15^30 blows up to 66.212 (8,677x spread)</text></svg></div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Mechanism Breakdown</div>
+          <ul class="callout-list"><li><span class="num-pill">1</span><span>Plain road multiplies every layer gain, shrinking 0.85^30 to 0.007631 or blowing 1.15^30 up to 66.212.</span></li><li><span class="num-pill teal">2</span><span>Rust identity bridge adds an identity path with 1/sqrt(L) branch scaling, holding norm at 2.9327.</span></li></ul>
+        </figcaption>
+      </figure>
+      <div class="causal-note"><strong>Disproof Test:</strong> Remove skip connections and normalization on a 30-layer stack with <code>c = 0.85</code> or <code>1.15</code>: if early-layer update norms did not collapse or blow up exponentially with depth, the multiplicative-gain explanation would be falsified.</div>
+    </section>
+    <section id="sec-02">
+      <h2>2. Matrix-Orthogonalized Momentum (Muon) Beats Diagonal AdamW on Stretched Valleys <span class="limit-badge">boundary_constraint</span></h2>
+      <div class="metric-row"><div class="metric-card"><div class="metric-val">10,000x</div><div class="metric-label">Hessian Condition Number</div></div><div class="metric-card teal"><div class="metric-val">0.15224</div><div class="metric-label">SGD Final Loss (120 steps)</div></div><div class="metric-card"><div class="metric-val">0.04377</div><div class="metric-label">AdamW Loss (2.8107 err)</div></div><div class="metric-card teal"><div class="metric-val">0.0082</div><div class="metric-label">Muon Loss (1.0098 err)</div></div></div>
+      <p>Weight matrices have coupled rows and columns whose curvature can span <code>10,000x</code> between steepest and flattest directions (<code>condition_number_hessian = 10000</code>). Diagonal optimizers like AdamW rescale each scalar weight separately and ignore cross-axis coupling. In <code>lab02</code> over <code>120</code> steps, SGD reaches loss <code>0.15224</code> (weight error <code>1.4153</code>), AdamW reaches loss <code>0.04377</code> (weight error <code>2.8107</code>), and Newton-Schulz-orthogonalized Muon equalizes step progress across all singular directions to reach loss <code>0.0082</code> (weight error <code>1.0098</code>).</p>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">lab02 · boundary_constraint</span>
+          <h3 class="visual-title">Stretched 10,000x Curvature Valley: Diagonal Rescaling vs. Orthogonalized Steps</h3>
+        </div>
+        <div class="visual-media"><svg viewBox="0 0 680 250" role="img" aria-label="2.5D isometric stretched curvature valley comparing diagonal AdamW zig-zag against orthogonalized Muon"><rect x="0" y="0" width="680" height="250" fill="#fbf8f2" rx="6"/><polygon points="166.0,68.5 386.0,182.9 386.0,216.9 166.0,102.5" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="410.0,170.4 386.0,182.9 386.0,216.9 410.0,204.4" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="190.0,56.0 410.0,170.4 386.0,182.9 166.0,68.5" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="118.0,121.4 338.0,235.8 338.0,241.8 118.0,127.4" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="386.0,210.9 338.0,235.8 338.0,241.8 386.0,216.9" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="166.0,96.5 386.0,210.9 338.0,235.8 118.0,121.4" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="94.0,105.9 314.0,220.3 314.0,254.3 94.0,139.9" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="338.0,207.8 314.0,220.3 314.0,254.3 338.0,241.8" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="118.0,93.4 338.0,207.8 314.0,220.3 94.0,105.9" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="328.0,198.1 346.0,207.4 346.0,225.4 328.0,216.1" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="366.0,197.0 346.0,207.4 346.0,225.4 366.0,215.0" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="348.0,187.7 366.0,197.0 346.0,207.4 328.0,198.1" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><path d="M 184.0,110.1 L 166.0,138.2 L 218.0,129.8 L 204.0,155.8 L 252.0,149.6 L 242.0,173.5" fill="none" stroke="#211a16" stroke-width="2" stroke-dasharray="4,3"/><circle cx="184.0" cy="110.1" r="3.2" fill="#211a16"/><circle cx="166.0" cy="138.2" r="3.2" fill="#211a16"/><circle cx="218.0" cy="129.8" r="3.2" fill="#211a16"/><circle cx="204.0" cy="155.8" r="3.2" fill="#211a16"/><circle cx="252.0" cy="149.6" r="3.2" fill="#211a16"/><circle cx="242.0" cy="173.5" r="3.2" fill="#211a16"/><path d="M 166.0,118.4 L 210.0,141.3 L 254.0,164.2 L 298.0,187.1 L 334.0,205.8" fill="none" stroke="#9b4019" stroke-width="2.8"/><circle cx="166.0" cy="118.4" r="4.2" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><circle cx="210.0" cy="141.3" r="4.2" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><circle cx="254.0" cy="164.2" r="4.2" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><circle cx="298.0" cy="187.1" r="4.2" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><circle cx="334.0" cy="205.8" r="4.2" fill="#9b4019" stroke="#fbf8f2" stroke-width="1"/><rect x="428" y="24" width="232" height="202" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="444" y="46" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">120 STEPS · COND 10,000</text><text x="444" y="72" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">SGD</text><text x="644" y="72" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#54493f">loss 0.15224 · 1.4153 err</text><rect x="444" y="80" width="200" height="12" rx="3" fill="#fbf8f2" stroke="#dccfba"/><rect x="444" y="80" width="150" height="12" rx="3" fill="#54493f"/><text x="444" y="120" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">AdamW</text><text x="644" y="120" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8f7d69">loss 0.04377 · 2.8107 err</text><rect x="444" y="128" width="200" height="12" rx="3" fill="#fbf8f2" stroke="#dccfba"/><rect x="444" y="128" width="68" height="12" rx="3" fill="#8f7d69"/><text x="444" y="168" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Muon</text><text x="644" y="168" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#9b4019">loss 0.0082 · 1.0098 err</text><rect x="444" y="176" width="200" height="12" rx="3" fill="#fbf8f2" stroke="#dccfba"/><rect x="444" y="176" width="16" height="12" rx="3" fill="#9b4019"/></svg></div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Mechanism Breakdown</div>
+          <ul class="callout-list"><li><span class="num-pill">1</span><span>Diagonal coordinate steps bounce across steep valley walls and stall along the flat floor.</span></li><li><span class="num-pill teal">2</span><span>Newton-Schulz orthogonalization equalizes step size across singular directions, cutting loss to 0.0082.</span></li></ul>
+        </figcaption>
+      </figure>
+      <div class="causal-note"><strong>Disproof Test:</strong> Run SGD, AdamW, and Muon on a rotated matrix problem with condition number <code>10,000</code>: if orthogonalizing momentum did not cut loss and weight error below diagonal rescaling, the matrix-geometry explanation would be falsified.</div>
+    </section>
+    <section id="sec-03">
+      <h2>3. Compressed Past Lists Cut Key-Value Cache Movement 28.44x <span class="limit-badge">waiting_or_movement</span></h2>
+      <div class="metric-row"><div class="metric-card"><div class="metric-val">34.36 GB</div><div class="metric-label">MHA KV / Word (97.5 w/s)</div></div><div class="metric-card teal"><div class="metric-val">4.295 GB</div><div class="metric-label">GQA KV / Word (780.0 w/s)</div></div><div class="metric-card"><div class="metric-val">1.208 GB</div><div class="metric-label">MLA KV / Word (28.44x)</div></div><div class="metric-card teal"><div class="metric-val">2,773.3 w/s</div><div class="metric-label">MLA Memory Ceiling</div></div></div>
+      <p>At <code>16,384</code> context words across <code>64</code> layers, standard Multi-Head Attention (MHA) moves <code>34.36 GB</code> of saved Key-Value lists per generated word, capping memory-only decode speed at <code>97.5</code> words/sec (<code>lab03</code>). Grouped-Query Attention (GQA) cuts saved bytes <code>8x</code> to <code>4.295 GB</code> (<code>780.0</code> words/sec), and Multi-head Latent Attention (MLA) compresses keys and values <strong>28.44x</strong> to <code>1.208 GB</code> per word, lifting the key-value-only speed ceiling to <code>2,773.3</code> words/sec.</p>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">lab03 · waiting_or_movement</span>
+          <h3 class="visual-title">16K Context Memory-Wire Hallway: Full KV Shelf vs. Compressed Latent Bundle</h3>
+        </div>
+        <div class="visual-media"><svg viewBox="0 0 680 250" role="img" aria-label="2.5D isometric KV-cache memory wire bottleneck comparing MHA 34.36 GB, GQA 4.295 GB, and MLA 1.208 GB"><rect x="0" y="0" width="680" height="250" fill="#fbf8f2" rx="6"/><polygon points="90.0,157.2 320.0,276.8 320.0,282.8 90.0,163.2" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="430.0,219.6 320.0,276.8 320.0,282.8 430.0,225.6" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="200.0,100.0 430.0,219.6 320.0,276.8 90.0,157.2" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="138.0,118.9 182.0,141.8 182.0,171.8 138.0,148.9" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230.0,116.8 182.0,141.8 182.0,171.8 230.0,146.8" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="186.0,93.9 230.0,116.8 182.0,141.8 138.0,118.9" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="264.0,175.0 320.0,204.1 320.0,258.1 264.0,229.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="396.0,164.6 320.0,204.1 320.0,258.1 396.0,218.6" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="340.0,135.4 396.0,164.6 320.0,204.1 264.0,175.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="228.0,167.2 250.0,178.6 250.0,194.6 228.0,183.2" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="272.0,167.2 250.0,178.6 250.0,194.6 272.0,183.2" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="250.0,155.8 272.0,167.2 250.0,178.6 228.0,167.2" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><line x1="210.0" y1="151.4" x2="238.0" y2="165.9" stroke="#9b4019" stroke-width="2.5"/><line x1="238.0" y1="165.9" x2="300.0" y2="198.2" stroke="#54493f" stroke-width="2" stroke-dasharray="4,3"/><text x="24" y="34" font-family="Fraunces,serif" font-size="13" font-weight="600" fill="#211a16">16,384 Context · 64 Layers: Memory-Wire Ceiling</text><rect x="414" y="24" width="246" height="202" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="430" y="46" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">KV BYTES / WORD &amp; MAX TOK/S</text><text x="430" y="72" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">MHA (34.36 GB)</text><text x="644" y="72" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#54493f">97.5 w/s</text><rect x="430" y="80" width="214" height="12" rx="3" fill="#fbf8f2" stroke="#dccfba"/><rect x="430" y="80" width="8" height="12" rx="3" fill="#54493f"/><text x="430" y="120" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">GQA (8x) (4.295 GB)</text><text x="644" y="120" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#8f7d69">780.0 w/s</text><rect x="430" y="128" width="214" height="12" rx="3" fill="#fbf8f2" stroke="#dccfba"/><rect x="430" y="128" width="58" height="12" rx="3" fill="#8f7d69"/><text x="430" y="168" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#211a16">MLA (28.44x) (1.208 GB)</text><text x="644" y="168" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#9b4019">2,773.3 w/s</text><rect x="430" y="176" width="214" height="12" rx="3" fill="#fbf8f2" stroke="#dccfba"/><rect x="430" y="176" width="210" height="12" rx="3" fill="#9b4019"/></svg></div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Mechanism Breakdown</div>
+          <ul class="callout-list"><li><span class="num-pill">1</span><span>MHA hauls 34.36 GB of saved past-word lists per reply word, pinning decode at 97.5 words/sec.</span></li><li><span class="num-pill teal">2</span><span>MLA compresses saved lists 28.44x to 1.208 GB, lifting the wire-speed ceiling to 2,773.3 words/sec.</span></li></ul>
+        </figcaption>
+      </figure>
+      <div class="causal-note"><strong>Disproof Test:</strong> Measure decode words/sec across MHA, GQA, and MLA under a fixed memory-bandwidth ceiling: if shrinking saved bytes per word did not raise decode throughput proportionally, the movement-wall explanation would be falsified.</div>
+    </section>
+    <section id="sec-04">
+      <h2>4. Fixed-Size State Matrices Hit an Information Ceiling Beyond Capacity <span class="limit-badge">information</span></h2>
+      <div class="metric-row"><div class="metric-card"><div class="metric-val">d = 16</div><div class="metric-label">Fixed State Width</div></div><div class="metric-card teal"><div class="metric-val">0.8823</div><div class="metric-label">Delta-Rule at N = 8</div></div><div class="metric-card"><div class="metric-val">0.269</div><div class="metric-label">Delta-Rule at N = 64</div></div><div class="metric-card teal"><div class="metric-val">1.0</div><div class="metric-label">Exact Attention at N = 64</div></div></div>
+      <p>State space models compress past history into a fixed-size state of dimension <code>d = 16</code>, avoiding growing key-value caches. Below capacity (<code>N = 8</code> stored pairs, <code>lab04</code>), Delta-Rule erasure (<code>0.8823</code> recall cosine similarity) outperforms additive superposition (<code>0.8628</code>). By <code>N = 16</code> pairs, Delta-Rule recall drops to <code>0.7123</code>. Once stored pairs exceed state width (<code>N = 64</code>), both fixed-size states degrade sharply (<code>0.4627</code> additive, <code>0.269</code> Delta-Rule), while exact attention lookup stays at <code>1.0</code>.</p>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">lab04 · information</span>
+          <h3 class="visual-title">Recall Cosine Similarity vs. Stored Pair Count at Fixed State Width d = 16</h3>
+        </div>
+        <div class="visual-media"><svg viewBox="0 0 680 240" role="img" aria-label="Recall cosine similarity vs stored pairs N at fixed state dimension d=16"><rect x="0" y="0" width="680" height="240" fill="#fbf8f2" rx="6"/><text x="24" y="30" font-family="Fraunces,serif" font-size="13.5" font-weight="600" fill="#211a16">Fixed State (d = 16) Recall Cosine Similarity as Stored Pairs N Grow</text><rect x="64" y="48" width="380" height="150" fill="#ece4d5" stroke="#8f7d69" rx="4"/><line x1="64" y1="58" x2="444" y2="58" stroke="#dccfba" stroke-width="1"/><text x="56" y="62" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">1.0</text><line x1="64" y1="93" x2="444" y2="93" stroke="#dccfba" stroke-width="1"/><text x="56" y="97" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">0.75</text><line x1="64" y1="128" x2="444" y2="128" stroke="#dccfba" stroke-width="1"/><text x="56" y="132" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">0.50</text><line x1="64" y1="163" x2="444" y2="163" stroke="#dccfba" stroke-width="1"/><text x="56" y="167" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">0.25</text><text x="110" y="216" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#211a16">N = 8</text><text x="254" y="216" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#211a16">N = 16</text><text x="398" y="216" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#211a16">N = 64</text><line x1="110" y1="58" x2="398" y2="58" stroke="#211a16" stroke-width="2.2" stroke-dasharray="6,4"/><path d="M 110,74.5 L 254,98.3 L 398,160.3" fill="none" stroke="#9b4019" stroke-width="2.8"/><circle cx="110" cy="74.5" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.2"/><circle cx="254" cy="98.3" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.2"/><circle cx="398" cy="160.3" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.2"/><path d="M 110,77.2 L 398,133.2" fill="none" stroke="#8f7d69" stroke-width="2.2"/><circle cx="110" cy="77.2" r="3.8" fill="#8f7d69"/><circle cx="398" cy="133.2" r="3.8" fill="#8f7d69"/><rect x="462" y="48" width="198" height="150" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="476" y="72" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">AT N = 64 (N >> d)</text><text x="476" y="96" font-family="Inter Tight,sans-serif" font-size="11.5" fill="#211a16">Exact Attention: 1.000</text><text x="476" y="122" font-family="Inter Tight,sans-serif" font-size="11.5" fill="#54493f">Additive State: 0.4627</text><text x="476" y="148" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#9b4019">Delta-Rule: 0.2690</text><text x="476" y="176" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#54493f">(0.8823 at N=8; 0.7123 at N=16)</text></svg></div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Mechanism Breakdown</div>
+          <ul class="callout-list"><li><span class="num-pill">1</span><span>Delta-Rule erasure beats additive state below capacity (0.8823 vs 0.8628 at N = 8).</span></li><li><span class="num-pill teal">2</span><span>Once N = 64 exceeds d = 16, fixed-state recall drops to 0.269 while exact attention holds 1.0.</span></li></ul>
+        </figcaption>
+      </figure>
+      <div class="causal-note"><strong>Disproof Test:</strong> Increase distinct stored key-value pairs <code>N</code> past state dimension <code>d</code>: if a fixed-size state reconstructed unseen pairs accurately at <code>N &gt;&gt; d</code>, the information ceiling would be falsified.</div>
+    </section>
+    <section id="sec-05">
+      <h2>5. Disaggregating Prefill and Decode Pools Cuts Tail Latency 7.67x <span class="limit-badge">waiting_or_movement</span></h2>
+      <div class="metric-row"><div class="metric-card"><div class="metric-val">138.0 ms</div><div class="metric-label">Colocated p95 TPOT</div></div><div class="metric-card teal"><div class="metric-val">83.3%</div><div class="metric-label">Colocated SLO Pass</div></div><div class="metric-card"><div class="metric-val">18.0 ms</div><div class="metric-label">Split p95 TPOT (7.67x)</div></div><div class="metric-card teal"><div class="metric-val">100.0%</div><div class="metric-label">Split SLO Pass (132 ms TTFT)</div></div></div>
+      <p>Prompt reading (prefill) is compute-bound (<code>120 ms</code>), whereas reply writing (decode) is memory-bandwidth-bound (<code>18 ms</code> per step). Colocating both on the same GPU batch causes heavy interference (<code>lab05</code>), spiking <code>p95</code> time per output word (TPOT) to <code>138.0 ms</code>—violating a <code>35.0 ms</code> SLO and passing only <code>83.3%</code> of steps. Splitting prefill and decode into separate GPU pools pays a one-time <code>12 ms</code> key-value handoff on time to first word (<code>132.0 ms &lt;= 250.0 ms</code> SLO) while cutting <code>p95</code> TPOT <strong>7.67x</strong> back to <code>18.0 ms</code> (<code>100.0%</code> SLO pass rate).</p>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">lab05 · waiting_or_movement</span>
+          <h3 class="visual-title">Colocated Phase Interference vs. Disaggregated Prefill and Decode Pools</h3>
+        </div>
+        <div class="visual-media"><svg viewBox="0 0 680 245" role="img" aria-label="2.5D isometric comparison of colocated prefill-decode interference vs split pools with 12 ms KV handoff"><rect x="0" y="0" width="680" height="245" fill="#fbf8f2" rx="6"/><polygon points="90.0,153.2 320.0,272.8 320.0,278.8 90.0,159.2" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="430.0,215.6 320.0,272.8 320.0,278.8 430.0,221.6" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="200.0,96.0 430.0,215.6 320.0,272.8 90.0,153.2" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="178.0,100.2 262.0,143.9 262.0,171.9 178.0,128.2" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="286.0,131.4 262.0,143.9 262.0,171.9 286.0,159.4" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="202.0,87.8 286.0,131.4 262.0,143.9 178.0,100.2" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="270.0,160.1 296.0,173.6 296.0,189.6 270.0,176.1" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="320.0,161.1 296.0,173.6 296.0,189.6 320.0,177.1" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="294.0,147.6 320.0,161.1 296.0,173.6 270.0,160.1" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="128.0,130.2 184.0,159.4 184.0,183.4 128.0,154.2" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="210.0,145.8 184.0,159.4 184.0,183.4 210.0,169.8" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="154.0,116.7 210.0,145.8 184.0,159.4 128.0,130.2" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="198.0,166.4 232.0,184.1 232.0,190.1 198.0,172.4" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="246.0,176.8 232.0,184.1 232.0,190.1 246.0,182.8" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="212.0,159.1 246.0,176.8 232.0,184.1 198.0,166.4" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="234.0,185.4 290.0,214.5 290.0,238.5 234.0,209.4" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="316.0,201.0 290.0,214.5 290.0,238.5 316.0,225.0" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="260.0,171.8 316.0,201.0 290.0,214.5 234.0,185.4" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="24" y="34" font-family="Fraunces,serif" font-size="13" font-weight="600" fill="#211a16">Splitting Prefill &amp; Decode Pools Cuts p95 TPOT 7.67x</text><rect x="414" y="24" width="246" height="196" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="430" y="48" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">SLO TARGET: TPOT &lt;= 35.0 ms</text><text x="430" y="78" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#54493f">Colocated Batching</text><text x="430" y="96" font-family="JetBrains Mono,monospace" font-size="11" fill="#211a16">p95 TPOT: 138.0 ms (83.3% pass)</text><rect x="430" y="104" width="210" height="10" rx="3" fill="#8f7d69"/><text x="430" y="140" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600" fill="#9b4019">Disaggregated Pools (+12 ms KV)</text><text x="430" y="158" font-family="JetBrains Mono,monospace" font-size="11" fill="#9b4019">p95 TPOT: 18.0 ms (100.0% pass)</text><rect x="430" y="166" width="28" height="10" rx="3" fill="#9b4019"/><text x="430" y="198" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">TTFT: 132.0 ms &lt;= 250.0 ms SLO</text></svg></div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Mechanism Breakdown</div>
+          <ul class="callout-list"><li><span class="num-pill">1</span><span>Colocated 120 ms prefills block 18 ms decode steps, spiking p95 TPOT to 138.0 ms (83.3% SLO).</span></li><li><span class="num-pill teal">2</span><span>Splitting pools pays 12 ms one-time KV handoff (132 ms TTFT) and restores 18.0 ms p95 TPOT (100% SLO).</span></li></ul>
+        </figcaption>
+      </figure>
+      <div class="causal-note"><strong>Disproof Test:</strong> Compare colocated batching against separate prefill/decode pools with explicit key-value handoff latency: if separating pools did not eliminate tail TPOT spikes, the phase-interference explanation would be falsified.</div>
+    </section>
+    <section id="sec-06">
+      <h2>6. Mismatch Anchoring Stops Proxy Reward Hacking From Crashing True Utility <span class="limit-badge">incentive_or_proxy_gap</span></h2>
+      <div class="metric-row"><div class="metric-card"><div class="metric-val">0.684</div><div class="metric-label">Reference True Utility</div></div><div class="metric-card teal"><div class="metric-val">-0.400</div><div class="metric-label">Unconstrained True (1.35 Proxy)</div></div><div class="metric-card"><div class="metric-val">0.758</div><div class="metric-label">Anchored True (beta = 0.35)</div></div><div class="metric-card teal"><div class="metric-val">0.0544</div><div class="metric-label">Contained Loophole Prob</div></div></div>
+      <p>When post-training optimizes an imperfect proxy reward without a mismatch leash (<code>beta = 0</code>, <code>lab06</code>), the policy exploits a rare loophole: proxy score jumps to <code>1.35</code>, but true utility crashes from <code>0.684</code> (reference policy) down to <code>-0.400</code>. Adding a mismatch penalty (<code>beta = 0.35</code>) keeps the loophole probability contained at <code>0.0544</code>, lifting true utility to <code>0.758</code> at proxy score <code>0.8224</code>.</p>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">lab06 · incentive_or_proxy_gap</span>
+          <h3 class="visual-title">Unconstrained Loophole Spike vs. Mismatch-Anchored Policy Utility</h3>
+        </div>
+        <div class="visual-media"><svg viewBox="0 0 680 245" role="img" aria-label="2.5D isometric pedestals showing unconstrained proxy loophole spike vs KL-anchored true utility"><rect x="0" y="0" width="680" height="245" fill="#fbf8f2" rx="6"/><polygon points="95.0,162.0 305.0,271.2 305.0,277.2 95.0,168.0" fill="#ebe3d6" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="405.0,219.2 305.0,271.2 305.0,277.2 405.0,225.2" fill="#ddd3c4" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="195.0,110.0 405.0,219.2 305.0,271.2 95.0,162.0" fill="#fbf8f2" stroke="#8f7d69" stroke-width="1.4" stroke-linejoin="round"/><polygon points="157.0,112.7 185.0,127.3 185.0,169.3 157.0,154.7" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="213.0,112.7 185.0,127.3 185.0,169.3 213.0,154.7" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="185.0,98.2 213.0,112.7 185.0,127.3 157.0,112.7" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="217.0,133.9 245.0,148.5 245.0,200.5 217.0,185.9" fill="#c86b43" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="273.0,133.9 245.0,148.5 245.0,200.5 273.0,185.9" fill="#9b4019" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="245.0,119.4 273.0,133.9 245.0,148.5 217.0,133.9" fill="#f5d7c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="277.0,131.1 305.0,145.7 305.0,231.7 277.0,217.1" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="333.0,131.1 305.0,145.7 305.0,231.7 333.0,217.1" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="305.0,116.6 333.0,131.1 305.0,145.7 277.0,131.1" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><line x1="185.0" y1="112.7" x2="245.0" y2="133.9" stroke="#9b4019" stroke-width="2.6"/><text x="24" y="34" font-family="Fraunces,serif" font-size="13" font-weight="600" fill="#211a16">Mismatch Leash (beta = 0.35) Prevents Loophole Collapse</text><rect x="414" y="24" width="246" height="196" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="430" y="48" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">PROXY VS TRUE UTILITY</text><text x="430" y="76" font-family="Inter Tight,sans-serif" font-size="11" fill="#54493f">Reference Policy: true 0.684</text><text x="430" y="108" font-family="Inter Tight,sans-serif" font-size="11" font-weight="600" fill="#211a16">Unconstrained (beta = 0):</text><text x="430" y="126" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#54493f">proxy 1.35 -> true -0.400</text><text x="430" y="160" font-family="Inter Tight,sans-serif" font-size="11" font-weight="600" fill="#9b4019">Anchored (beta = 0.35):</text><text x="430" y="178" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#9b4019">proxy 0.8224 -> true 0.758</text><text x="430" y="198" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">loophole prob: 0.0544</text></svg></div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Mechanism Breakdown</div>
+          <ul class="callout-list"><li><span class="num-pill">1</span><span>Without a leash (beta = 0), chasing proxy score to 1.35 crashes true utility to -0.400.</span></li><li><span class="num-pill teal">2</span><span>With beta = 0.35, loophole probability stays at 0.0544 and true utility rises to 0.758.</span></li></ul>
+        </figcaption>
+      </figure>
+      <div class="causal-note"><strong>Disproof Test:</strong> Sweep mismatch penalty <code>beta</code> from <code>0</code> to <code>1.0</code> on a task with a spurious proxy bonus: if <code>beta = 0</code> did not collapse true utility while <code>beta &gt; 0</code> restored it, the proxy-gap explanation would be falsified.</div>
+    </section>
+    <section id="sec-07">
+      <h2>7. Straight-Line Velocity Paths Eliminate Few-Step Integration Error <span class="limit-badge">sample_support</span></h2>
+      <div class="metric-row"><div class="metric-card"><div class="metric-val">6.7672</div><div class="metric-label">Curved 2-Step Error</div></div><div class="metric-card teal"><div class="metric-val">3.3836</div><div class="metric-label">Curved 4-Step Error</div></div><div class="metric-card"><div class="metric-val">0.4229</div><div class="metric-label">Curved 32-Step Error</div></div><div class="metric-card teal"><div class="metric-val">0.0</div><div class="metric-label">Straight Flow 2 & 4-Step</div></div></div>
+      <p>Direct score estimation fails in empty off-curved surface space, so generative models integrate noisy paths back to data. Along a curved path (<code>lab07</code>), coarse Euler integration suffers huge overshoot: <code>6.7672</code> error at <code>2</code> steps and <code>3.3836</code> error at <code>4</code> steps, needing <code>32</code> steps just to reach <code>0.4229</code> error. Straightening the velocity field (Flow Matching) cuts discretization error to <strong>0.0</strong> at both <code>2</code> steps and <code>4</code> steps.</p>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">lab07 · sample_support</span>
+          <h3 class="visual-title">Curved Trajectory Overshoot vs. Straight-Line Flow Matching Transport</h3>
+        </div>
+        <div class="visual-media"><svg viewBox="0 0 680 240" role="img" aria-label="Curved velocity trajectory incurring Euler error vs straight flow matching hitting zero error"><rect x="0" y="0" width="680" height="240" fill="#fbf8f2" rx="6"/><text x="24" y="30" font-family="Fraunces,serif" font-size="13.5" font-weight="600" fill="#211a16">Curved Path Overshoots Under Few Euler Steps; Straight Flow Hits 0.0</text><rect x="24" y="48" width="356" height="168" rx="8" fill="#ece4d5" stroke="#dccfba"/><path d="M 60 184 Q 170 46 340 84" fill="none" stroke="#54493f" stroke-width="2.4" stroke-dasharray="5,4"/><line x1="60" y1="184" x2="340" y2="84" stroke="#9b4019" stroke-width="3"/><circle cx="60" cy="184" r="6" fill="#211a16"/><circle cx="340" cy="84" r="6" fill="#9b4019"/><circle cx="200" cy="134" r="4.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="1.2"/><text x="60" y="204" font-family="JetBrains Mono,monospace" font-size="10" fill="#211a16">Noise z_0</text><text x="340" y="72" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#9b4019">Data x_1</text><text x="155" y="74" font-family="Inter Tight,sans-serif" font-size="10.5" fill="#54493f">Curved path (overshoots)</text><text x="210" y="156" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="600" fill="#9b4019">Straight velocity chord</text><rect x="398" y="48" width="262" height="168" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="414" y="72" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">DISCRETIZATION ERROR</text><text x="414" y="100" font-family="JetBrains Mono,monospace" font-size="11" fill="#54493f">Curved 2-step:  6.7672</text><text x="414" y="124" font-family="JetBrains Mono,monospace" font-size="11" fill="#54493f">Curved 4-step:  3.3836</text><text x="414" y="148" font-family="JetBrains Mono,monospace" font-size="11" fill="#54493f">Curved 32-step: 0.4229</text><text x="414" y="182" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#9b4019">Straight 2 &amp; 4-step: 0.0</text></svg></div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Mechanism Breakdown</div>
+          <ul class="callout-list"><li><span class="num-pill">1</span><span>Curved paths incur 6.7672 error at 2 Euler steps and still leave 0.4229 error at 32 steps.</span></li><li><span class="num-pill teal">2</span><span>Straight velocity fields eliminate curvature drift, reaching 0.0 error in 2 or 4 steps.</span></li></ul>
+        </figcaption>
+      </figure>
+      <div class="causal-note"><strong>Disproof Test:</strong> Compare a curved variance-preserving path against a straight velocity field at <code>2</code> and <code>4</code> Euler steps: if straightening the path did not collapse discretization error at low step counts, the curvature explanation would be falsified.</div>
+    </section>
+    <section id="sec-08">
+      <h2>8. Inference-Aware Overtraining Slashes Lifecycle Compute 45.5% <span class="limit-badge">incentive_or_proxy_gap</span></h2>
+      <div class="metric-row"><div class="metric-card"><div class="metric-val">2.005</div><div class="metric-label">Matched Validation Loss</div></div><div class="metric-card teal"><div class="metric-val">14.6B</div><div class="metric-label">Chinchilla Weights (1,141.7B)</div></div><div class="metric-card"><div class="metric-val">7.3B</div><div class="metric-label">Overtrained Weights (2,758.4B)</div></div><div class="metric-card teal"><div class="metric-val">45.5%</div><div class="metric-label">50T Lifecycle Compute Savings</div></div></div>
+      <p>Training-only Chinchilla scaling picks <code>14.6B</code> weights trained on <code>1,141.7B</code> words to hit validation loss <code>2.005</code> (<code>lab08</code>). A <code>2x</code> smaller overtrained model (<code>7.3B</code> weights on <code>2,758.4B</code> words, <code>377.9</code> words per weight) costs <code>1.208x</code> more training FLOPs up front, yet slashes combined train-plus-serve FLOPs by <strong>45.5%</strong> across <code>50T</code> served words—provided the corpus is deduplicated and evaluated on timestamped, uncontaminated benchmarks.</p>
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">lab08 · incentive_or_proxy_gap</span>
+          <h3 class="visual-title">Training-Only Chinchilla Minimum vs. 50T Served-Word Lifecycle Crossover</h3>
+        </div>
+        <div class="visual-media"><svg viewBox="0 0 680 245" role="img" aria-label="Lifecycle compute crossover showing 7.3B overtrained model saving 45.5% FLOPs at 50T served words"><rect x="0" y="0" width="680" height="245" fill="#fbf8f2" rx="6"/><text x="24" y="30" font-family="Fraunces,serif" font-size="13.5" font-weight="600" fill="#211a16">Matched Loss 2.005: Overtrained 7.3B Cuts 50T Lifecycle FLOPs 45.5%</text><rect x="44" y="48" width="356" height="164" rx="6" fill="#ece4d5" stroke="#dccfba"/><line x1="64" y1="186" x2="380" y2="66" stroke="#54493f" stroke-width="2.6" stroke-dasharray="5,3"/><line x1="64" y1="176" x2="380" y2="112" stroke="#9b4019" stroke-width="3"/><circle cx="110" cy="168" r="4.5" fill="#211a16"/><circle cx="380" cy="66" r="4.5" fill="#54493f"/><circle cx="380" cy="112" r="5" fill="#9b4019"/><text x="64" y="204" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">Train Only (1.208x)</text><text x="380" y="204" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10" fill="#9b4019">50T Served Words (-45.5%)</text><text x="210" y="92" font-family="Inter Tight,sans-serif" font-size="10.5" fill="#54493f">Chinchilla 14.6B</text><text x="220" y="150" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="600" fill="#9b4019">Overtrained 7.3B</text><rect x="418" y="48" width="242" height="164" rx="8" fill="#ece4d5" stroke="#dccfba"/><text x="434" y="72" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" fill="#211a16">MATCHED LOSS 2.005</text><text x="434" y="98" font-family="Inter Tight,sans-serif" font-size="11" fill="#54493f">Chinchilla: 14.6B on 1,141.7B</text><text x="434" y="124" font-family="Inter Tight,sans-serif" font-size="11" font-weight="600" fill="#9b4019">Overtrained: 7.3B on 2,758.4B</text><text x="434" y="146" font-family="JetBrains Mono,monospace" font-size="10" fill="#54493f">377.9 words/weight · 1.208x train</text><text x="434" y="180" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#9b4019">50T Total Savings: 45.5%</text></svg></div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Mechanism Breakdown</div>
+          <ul class="callout-list"><li><span class="num-pill">1</span><span>Overtraining a 7.3B model on 2,758.4B words costs 1.208x more training FLOPs up front.</span></li><li><span class="num-pill teal">2</span><span>Across 50T served words, halved per-word serving cost cuts total lifecycle FLOPs by 45.5%.</span></li></ul>
+        </figcaption>
+      </figure>
+      <div class="causal-note"><strong>Disproof Test:</strong> Sum training FLOPs (<code>6ND</code>) and serving FLOPs (<code>2NT_infer</code>) as served words grow to <code>50T</code>: if high serving volume did not flip total cost in favor of the smaller overtrained model, the lifecycle-proxy explanation would be falsified.</div>
+    </section>
+
+    <section id="sec-table">
+      <h2>9. How Every Deep-Learning Experiment Tests Optimization, Memory, and Alignment</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Mechanism &amp; Lab</th><th>Fundamental Limit</th><th>Before &rarr; Verified Result</th></tr>
+          </thead>
+          <tbody><tr><td><strong>01</strong></td><td>Identity Skip Paths Keep 30-Layer Learning Signals Alive (<code>lab01</code>)</td><td><code>feedback_or_delay</code></td><td>0.007631 &rarr; 2.9327</td></tr><tr><td><strong>02</strong></td><td>Matrix-Orthogonalized Momentum (Muon) Beats Diagonal AdamW on Stretched Valleys (<code>lab02</code>)</td><td><code>boundary_constraint</code></td><td>0.15224 &rarr; 0.0082</td></tr><tr><td><strong>03</strong></td><td>Compressed Past Lists Cut Key-Value Cache Movement 28.44x (<code>lab03</code>)</td><td><code>waiting_or_movement</code></td><td>4.295 GB &rarr; 2,773.3 w/s</td></tr><tr><td><strong>04</strong></td><td>Fixed-Size State Matrices Hit an Information Ceiling Beyond Capacity (<code>lab04</code>)</td><td><code>information</code></td><td>0.8823 &rarr; 1.0</td></tr><tr><td><strong>05</strong></td><td>Disaggregating Prefill and Decode Pools Cuts Tail Latency 7.67x (<code>lab05</code>)</td><td><code>waiting_or_movement</code></td><td>83.3% &rarr; 100.0%</td></tr><tr><td><strong>06</strong></td><td>Mismatch Anchoring Stops Proxy Reward Hacking From Crashing True Utility (<code>lab06</code>)</td><td><code>incentive_or_proxy_gap</code></td><td>-0.400 &rarr; 0.0544</td></tr><tr><td><strong>07</strong></td><td>Straight-Line Velocity Paths Eliminate Few-Step Integration Error (<code>lab07</code>)</td><td><code>sample_support</code></td><td>3.3836 &rarr; 0.0</td></tr><tr><td><strong>08</strong></td><td>Inference-Aware Overtraining Slashes Lifecycle Compute 45.5% (<code>lab08</code>)</td><td><code>incentive_or_proxy_gap</code></td><td>14.6B &rarr; 45.5%</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Dive into Deep Learning (D2L) &middot; Coffee &amp; Cream Edition &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>Print-Ready Monograph &middot; 8 / 8 Labs Passing</span>
+    </footer>
+  </main>
+</body>
+</html>
