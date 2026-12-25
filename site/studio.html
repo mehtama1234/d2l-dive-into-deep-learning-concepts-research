@@ -378,10 +378,10 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
         <h1><em>Dive into Deep Learning</em> — Papers, Live Experiments &amp; Design</h1>
         <p class="st-dek">How attention, gradient flow, generative transport, and hardware limits govern deep learning.</p>
       </div>
-      <div class="st-figure" aria-label="Pinned findings overview">
-        <div style="font-family: Fraunces, Georgia, serif; font-size: 2rem; line-height: 1;">0 <span style="font-size: 0.95rem; color: #c8c1b4;">pinned findings</span></div>
+      <div class="st-figure" aria-label="Key quantitative insights">
+        <div style="font-family: Fraunces, Georgia, serif; font-size: 2rem; line-height: 1;">28.44x <span style="font-size: 0.95rem; color: #c8c1b4;">KV bandwidth cut</span></div>
         <div class="st-squares"></div>
-        <div class="st-meta" style="color: #d5cfc3;">■ Acad 0 · ■ Lab 0 · ■ Industry 0</div>
+        <div class="st-meta" style="color: #d5cfc3;">8,677x 30-layer spread · 7.67x tail-latency cut · 45.5% 50T-word savings</div>
       </div>
     </div>
   </header>
@@ -394,10 +394,10 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
 
   <div class="st-tabs" role="tablist" aria-label="Course Studio Views">
     <div class="st-tabs-inner">
-      <button type="button" class="st-tab" role="tab" aria-selected="true" data-tab="papers">1. Papers &amp; Proof (0)</button>
-      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="labs">2. Interactive Labs (8)</button>
-      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="vision">3. Platform Visionary (0)</button>
-      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="review">4. Study &amp; Meaning Review (8)</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="true" data-tab="papers">1. Papers &amp; Proof</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="labs">2. Interactive Labs</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="vision">3. System Patterns</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="review">4. Study &amp; Meaning Review</button>
       <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="deck">5. Executive Deck &amp; Podcast</button>
     </div>
   </div>
@@ -406,10 +406,10 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
     <!-- TAB 1: PAPERS & PROOF -->
     <section class="st-panel active" id="panel-papers" role="tabpanel">
       <div class="st-controls">
-        <button type="button" class="st-btn st-btn--light active" data-lens="all">All (0)</button>
-        <button type="button" class="st-btn st-btn--light" data-lens="academia">Academia (0)</button>
-        <button type="button" class="st-btn st-btn--light" data-lens="industrial_lab">Industrial Lab (0)</button>
-        <button type="button" class="st-btn st-btn--light" data-lens="industry">Industry (0)</button>
+        <button type="button" class="st-btn st-btn--light active" data-lens="all">All</button>
+        <button type="button" class="st-btn st-btn--light" data-lens="academia">Academia</button>
+        <button type="button" class="st-btn st-btn--light" data-lens="industrial_lab">Industrial Lab</button>
+        <button type="button" class="st-btn st-btn--light" data-lens="industry">Industry</button>
         <select id="limit-filter" aria-label="Filter by fundamental limit">
           <option value="all">All Fundamental Limits</option>
           <option value="information">information</option>
@@ -492,7 +492,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
   <!-- CMD+K COMMAND PALETTE -->
   <div class="st-modal-bg st-cmd-bg" id="cmd-bg" role="dialog" aria-modal="true" aria-label="Command Palette">
     <div class="st-cmd">
-      <input type="text" id="cmd-input" placeholder="Search papers, 5-Rung Why-Ladders, labs, or Products A–D..." autocomplete="off" />
+      <input type="text" id="cmd-input" placeholder="Search papers, mechanisms, labs, or patterns..." autocomplete="off" />
       <div class="st-cmd-list" id="cmd-list"></div>
     </div>
   </div>
@@ -595,7 +595,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
           <div class="st-meta">SHA-256 SOURCE: ${esc(p.source_path)} (${esc((p.source_sha256 || '').slice(0, 16))}…)</div>
         </div>
         ${wl ? `<div class="st-card" style="margin-bottom:12px;">
-          <div class="st-meta">5-RUNG WHY-LADDER · ${esc(p.linked_mml_slug)}</div>
+          <div class="st-meta">CAUSAL CHAIN · ${esc(p.linked_mml_slug)}</div>
           <p style="margin:0;"><strong>Plain Answer:</strong> ${esc(mml.layer_1_plain_answer)}</p>
           <p style="margin:0;"><strong>Everyday Words:</strong> ${esc((mml.everyday_words || []).join(', '))}</p>
           <p style="margin:0;"><strong>Why It Helps:</strong> ${esc(wl.why_it_helps)}</p>
@@ -1053,7 +1053,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
       ...(STUDIO.ledger.papers || []).map(p => ({ type: 'Paper', title: p.title, sub: p.fundamental_limit, run: () => { activateTab('papers'); openDrawer(p.paper_id); } })),
       ...STUDIO.products.map(p => ({ type: p.code, title: p.name + ' — ' + p.subtitle, sub: p.limits, run: () => activateTab('vision') })),
       ...STUDIO.labs.map(l => ({ type: 'Lab', title: l.lab_id, sub: l.fundamental_limit, run: () => activateTab('labs') })),
-      ...STUDIO.mml_list.map(m => ({ type: 'MML', title: m.title, sub: m._slug, run: () => activateTab('review') })),
+      ...STUDIO.mml_list.map(m => ({ type: 'Concept', title: m.title, sub: m._slug, run: () => activateTab('review') })),
     ];
     function openCmd() {
       document.getElementById('cmd-bg').classList.add('open');
