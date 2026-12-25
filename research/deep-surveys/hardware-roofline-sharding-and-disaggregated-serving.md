@@ -29,7 +29,7 @@ Deep learning systems speed is governed not by peak FLOPs alone, but by the **ro
 ## 2. Three-Lens Triangulation
 
 - **Academia Signal:** Roofline modeling and communication-avoiding collective analysis predict exactly when a workload shifts from compute-bound (large-batch GEMMs, prefill) to movement-bound (unfused ops, small-batch decode, straggler collectives).
-- **Industrial Lab Signal:** `arXiv:2401.09670` (DistServe) proves that decoupling prefill and decode pools unlocks dramatic goodput gains under joint TTFT + TPOT SLOs, while `arXiv:2603.05451` shows modern kernel engineering must explicitly co-design for asymmetric silicon scaling.
+- **Industrial Lab Signal:** `arXiv:2401.09670` (DistServe) proves that decoupling prefill and decode pools enables dramatic goodput gains under joint TTFT + TPOT SLOs, while `arXiv:2603.05451` shows modern kernel engineering must explicitly co-design for asymmetric silicon scaling.
 - **Industry Production Reality:** Production inference clusters face strict per-request tail-latency SLOs, limited inter-node KV-cache transfer bandwidth, and hard data-center power/energy ceilings (`Ch. 22.8`). Mixing long-prompt prefills into interactive decode batches causes visible streaming stutters unless disaggregated.
 - **Gap Diagnosis:** Treating GPU FLOPs as a fungible pool hides phase interference and memory movement; real serving goodput rises only when compute-heavy prefills and bandwidth-heavy decodes get separate, right-sized hardware plans.
 
