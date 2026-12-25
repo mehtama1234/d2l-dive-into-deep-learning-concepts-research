@@ -12,9 +12,9 @@ Eight verified labs from *Dive into Deep Learning (D2L, 2nd Edition)* and fronti
 
 ## Why Do Textbook Equations Break When Models Scale to Real Hardware and Deployment?
 - **Signal Gain (`lab01`):** A 15% per-layer gain error across 30 layers creates an **8,677x** spread (`0.007631` vs `66.212`); identity skips hold gain at `2.9327`.
-- **Memory Wires (`lab03`, `lab05`):** MLA cuts 16K KV reads **28.44x** (`34.36 GB` → `1.208 GB`), and disaggregated pools cut `p95` decode latency **7.67x** (`138 ms` → `18 ms`).
+- **Memory Wires (`lab03`, `lab05`):** MLA cuts 16K key-value reads **28.44x** (`34.36 GB` → `1.208 GB`), and disaggregated pools cut `p95` decode latency **7.67x** (`138 ms` → `18 ms`).
 - **State Capacity (`lab04`):** Fixed `d=16` matrix states drop to `0.269` recall at `N=64` pairs while exact attention holds `1.0`.
-- **Proxy Traps (`lab06`, `lab08`):** KL anchoring stops true utility from crashing to `-0.400`, and `2x`-smaller overtraining cuts `50T`-word lifecycle compute by **45.5%**.
+- **Proxy Traps (`lab06`, `lab08`):** mismatch anchoring stops true utility from crashing to `-0.400`, and `2x`-smaller overtraining cuts `50T`-word lifecycle compute by **45.5%**.
 
 ---
 
@@ -76,7 +76,7 @@ Run SGD, AdamW, and Muon on a rotated `10,000`-condition matrix problem: if orth
 
 Mechanism 03 · Memory Bandwidth · Slide 05
 
-## Compressed Past Lists Cut KV-Cache Movement 28.44x at 16K Context
+## Compressed Past Lists Cut key-value-Cache Movement 28.44x at 16K Context
 
 Why fast chips stall reading past-word lists—and how latent compression lifts the memory-bandwidth ceiling.
 
@@ -87,7 +87,7 @@ Why fast chips stall reading past-word lists—and how latent compression lifts 
   - **MLA:** **1.208 GB** moved/word (**28.44x** smaller) → **2,773.3** words/sec max
 
 ### Disproof Test
-Measure decode words/sec under a fixed memory-bandwidth ceiling: if shrinking saved KV bytes did not raise decode speed proportionally, the movement-wall explanation would be falsified.
+Measure decode words/sec under a fixed memory-bandwidth ceiling: if shrinking saved key-value bytes did not raise decode speed proportionally, the movement-wall explanation would be falsified.
 
 ---
 
@@ -120,10 +120,10 @@ Why mixing prompt reading and reply writing on the same chip spikes tail latency
 
 ### Exact Mechanism (`lab05`)
 - **Colocated:** `120 ms` prefills stall `18 ms` decode steps, spiking `p95` TPOT to **138.0 ms** (`83.3%` SLO pass vs `35.0 ms` target).
-- **Disaggregated:** Pays a one-time `12 ms` KV handoff on TTFT (**132.0 ms** <= `250.0 ms` SLO) while cutting `p95` TPOT **7.67x** to **18.0 ms** (**100.0%** SLO pass).
+- **Disaggregated:** Pays a one-time `12 ms` key-value handoff on TTFT (**132.0 ms** <= `250.0 ms` SLO) while cutting `p95` TPOT **7.67x** to **18.0 ms** (**100.0%** SLO pass).
 
 ### Disproof Test
-Compare colocated batching vs. split pools with explicit KV transfer delay: if splitting pools did not remove tail TPOT spikes, the phase-interference explanation would be falsified.
+Compare colocated batching vs. split pools with explicit key-value transfer delay: if splitting pools did not remove tail TPOT spikes, the phase-interference explanation would be falsified.
 
 ---
 
@@ -131,14 +131,14 @@ Compare colocated batching vs. split pools with explicit KV transfer delay: if s
 
 Mechanism 06 · Alignment Leash · Slide 08
 
-## KL Anchoring Stops Proxy Reward Hacking From Crashing True Utility
+## mismatch Anchoring Stops Proxy Reward Hacking From Crashing True Utility
 
-Why pushing an imperfect proxy score higher ruins real quality—and how a KL leash stops the collapse.
+Why pushing an imperfect proxy score higher ruins real quality—and how a mismatch leash stops the collapse.
 
 ### Exact Mechanism (`lab06`)
 - Reference policy true utility: **0.684**.
 - **Unconstrained (`beta = 0`):** Policy exploits a rare loophole, driving proxy reward to **1.35** while true utility crashes to **-0.400**.
-- **KL-Anchored (`beta = 0.35`):** Contains loophole probability at **0.0544**, lifting true utility to **0.758** (proxy **0.8224**).
+- **mismatch-Anchored (`beta = 0.35`):** Contains loophole probability at **0.0544**, lifting true utility to **0.758** (proxy **0.8224**).
 
 ### Disproof Test
 Sweep $\beta$ from `0` to `1.0` with a spurious proxy bonus: if $\beta = 0$ did not crash true utility while $\beta > 0$ restored it, the proxy-gap explanation would be falsified.

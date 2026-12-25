@@ -25,7 +25,7 @@ A deep neural network composes many parameterized transformations $x_{k+1} = g_k
 
 ## Three-Lens Triangulation
 
-- **Academia Signal:** Mean-field signal-propagation theory and residual Jacobian analysis establish that trainable depth requires unit forward/backward variance gain; skip connections turn a multiplicative product of matrices into an additive perturbation around the identity.
+- **Academia Signal:** Mean-field signal-propagation theory and residual first-derivative table analysis establish that trainable depth requires unit forward/backward variance gain; skip connections turn a multiplicative product of matrices into an additive perturbation around the identity.
 - **Industrial Lab Signal:** Frontier backbones standardize on Pre-Norm residual blocks (RMSNorm before sublayers) and residual branch scaling ($1/\sqrt{2L}$), allowing 50–100+ layer networks to train stably from scratch without hand-tuned per-layer schedules.
 - **Industry Production Reality:** In real BF16/FP8 training clusters, activation outliers, small-microbatch BatchNorm statistics, and unscaled residual accumulation still trigger sudden loss spikes and NaN divergence, costing expensive checkpoint rollbacks.
 - **Gap Diagnosis:** Introductory backprop treats derivatives as exact real numbers; production deep learning succeeds only when architecture (skips + normalization + initialization) actively constrains both floating-point dynamic range and backward feedback attenuation.

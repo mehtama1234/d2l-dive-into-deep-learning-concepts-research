@@ -31,7 +31,7 @@ Training and evaluating modern language models (`Ch. 18–21`) exposes two perva
 
 - **Academia Signal:** `arXiv:2401.00448` and `arXiv:2604.01411` prove that "compute-optimal" depends on the full train-plus-inference objective—not training FLOPs alone.
 - **Industrial Lab Signal:** Frontier labs systematically train far past Chinchilla (e.g., 5.7T–14.8T curated words on smaller active weight counts) and rely on aggressive filtering, deduplication, and synthetic rephrasing (`Ch. 20.2–20.5`).
-- **Industry Production Reality:** `arXiv:2403.07974` demonstrates that static public benchmarks quickly turn into memorization proxies; production teams need timestamped, contamination-free evals, paired confidence intervals (`Ch. 18.5`), and end-to-end RAG retrieval diagnostics (`Ch. 19.6`).
+- **Industry Production Reality:** `arXiv:2403.07974` demonstrates that static public benchmarks quickly turn into memorization proxies; production teams need timestamped, contamination-free evals, paired confidence intervals (`Ch. 18.5`), and all-in-one RAG retrieval diagnostics (`Ch. 19.6`).
 - **Gap Diagnosis:** Optimizing training-only FLOPs or static leaderboard scores creates a classic proxy gap: models look strong on leaked benchmarks while costing too much to serve or failing on fresh real-world queries.
 
 ---

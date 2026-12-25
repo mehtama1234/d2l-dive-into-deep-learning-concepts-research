@@ -31,7 +31,7 @@ Neural network loss landscapes are severely stretched: curvature along one direc
 
 - **Academia Signal:** Non-Euclidean steepest descent connects optimizer choice to norm geometry: SGD uses $\ell_2$, SignSGD/Adam approximate $\ell_\infty$, and Muon approximates spectral/nuclear matrix geometry, preventing dominant singular vectors from drowning out subtle feature directions.
 - **Industrial Lab Signal:** `arXiv:2502.16982` demonstrates that matrix orthogonalization works at scale: with weight decay and RMS update-scale matching, Muon cuts training FLOPs by ~2x over AdamW across multi-trillion-word runs.
-- **Industry Production Reality:** Adopting a new optimizer in production clusters hinges on memory and communication overhead. Heavy second-order preconditioners fail when they inflate optimizer-state HBM or block distributed all-gather; Muon succeeds in production only because Newton-Schulz uses matrix multiplies on momentum without storing full second-order covariance matrices.
+- **Industry Production Reality:** Adopting a new optimizer in production clusters hinges on memory and communication overhead. Heavy second-order preconditioners fail when they inflate optimizer-state off-chip main memory or block distributed all-gather; Muon succeeds in production only because Newton-Schulz uses matrix multiplies on momentum without storing full second-order covariance matrices.
 - **Gap Diagnosis:** Textbook optimization treats weights as a flat vector of independent scalars; real deep networks are compositions of linear maps whose singular-value spread governs training speed, yet matrix-aware updates only pay off when their distributed state and communication stay lean.
 
 ---

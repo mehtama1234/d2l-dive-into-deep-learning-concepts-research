@@ -30,7 +30,7 @@ Classical RNNs (`Ch. 8.4–8.5`, `part1-basics-pytorch.txt` pp. 575–577) compr
 
 - **Academia Signal:** `arXiv:2402.01032` establishes a sharp separation: fixed-size latent states cannot perform arbitrary-length verbatim copying or needle-in-a-haystack recall without growing state bits linearly with sequence length.
 - **Industrial Lab Signal:** `arXiv:2603.15569` (Mamba-3) and Delta-Rule matrix recurrences substantially improve state tracking and perplexity per state byte, pushing recurrent models onto a stronger quality-vs-decode-cost frontier.
-- **Industry Production Reality:** Pure SSMs eliminate KV-cache memory blow-up during long-context serving, but real enterprise workflows (RAG citation, code editing, exact ID lookup) break if a model cannot retrieve verbatim words—driving adoption of hybrid SSM+Attention architectures.
+- **Industry Production Reality:** Pure SSMs eliminate key-value-cache memory blow-up during long-context serving, but real enterprise workflows (RAG citation, code editing, exact ID lookup) break if a model cannot retrieve verbatim words—driving adoption of hybrid SSM+Attention architectures.
 - **Gap Diagnosis:** Sub-quadratic recurrences solve the memory-bandwidth problem by compressing history into a finite sketch; whenever a task requires lossless random access to arbitrary earlier words, the information limit forces either larger state or interleaved attention.
 
 ---
