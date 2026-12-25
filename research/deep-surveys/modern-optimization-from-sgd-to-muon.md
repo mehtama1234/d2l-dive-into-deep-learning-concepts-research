@@ -4,7 +4,7 @@
 - **Pinned Course Sources:**
   - `raw-material/resources/fetched/d2l-part2-advanced-toc.txt` (SHA-256: `e81dd06f3d487d143c1d1398b90846f6ace97b2724dee9c9f5779e0aeca61781`, `inspection_scope: complete_source_read`; Ch. 9 Optimization Algorithms: 9.1 Landscapes and Gradient Descent, 9.2 SGD, 9.4 Momentum, 9.5 Adam and AdamW, 9.6 Muon, 9.7 Schedules, 9.8 Batch Size, 9.9 Scaling Up).
 - **Pinned Frontier Sources:**
-  - `raw-material/frontier-sources/arxiv-2502-16982-muon-scalable.txt` (*Muon is Scalable for LLM Training*, Liu et al., 2025; SHA-256 `fc356c6e3d99...`).
+  - `raw-material/frontier-sources/arxiv-2502-16982-muon-scalable.txt` (*Muon Scales for Large-Model Training*, Liu et al., 2025; SHA-256 `fc356c6e3d99...`).
 - **Dominant Fundamental Limit:** `boundary_constraint` (ill-conditioned curvature valleys and matrix operator-norm step geometry).
 
 ---
