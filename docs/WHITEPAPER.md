@@ -65,7 +65,7 @@ Training-only Chinchilla scaling picks `14.6B` weights trained on `1,141.7B` wor
 
 **Disproof Test:** Sum training FLOPs ($6ND$) and serving FLOPs ($2NT_{\text{infer}}$) as served words grow to $50\text{T}$: if high serving volume did not flip total cost in favor of the smaller overtrained model, the lifecycle-proxy explanation would be falsified.
 
-## Reproducible Verification Ledger Across All 8 Labs
+## How Every Deep-Learning Experiment Tests Optimization, Memory, and Alignment
 
 | # | Pillar (Plain Name & Lab) | Fundamental Limit | Key Verified Lab Result |
 | --- | --- | --- | --- |
